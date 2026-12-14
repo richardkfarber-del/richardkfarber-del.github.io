@@ -14,7 +14,7 @@ portfolio/
 │   ├── styles.css              # Compiled static CSS via Tailwind CLI
 │   ├── shell.js                # Shared header, persistent footer, navigation, provenance
 │   ├── site.json               # Canonical links and site metadata
-│   └── Richard_Farber_Resume.pdf  # Place finalized resume PDF here before publishing
+│   └── Richard_Farber_Resume.pdf  # Resume PDF
 ├── data/
 │   ├── scenarios.json          # Four invented sample triage scenarios
 │   └── eval_results.json       # Offline AI triage evaluation run (copied unchanged)
@@ -42,7 +42,7 @@ Then open `http://localhost:8080/` and `http://localhost:8080/triage/`.
 ## Data Provenance
 
 - **`data/scenarios.json` (`schema_version` 2.0.0, `as_of` 2026-12-13):** Four invented sample stakeholder requests (`SAMPLE-101` through `SAMPLE-104`) covering User Story, Bug Ticket, Tech Spike, and User Story scope pushback formats. None of these are real company tickets.
-- **`data/eval_results.json` (`schema_version` 2.0.0, `as_of` 2026-12-13):** Offline evaluation dataset of anonymized composite requests modeled on common triage patterns and written with fictional domains. No employer, customer, product, person, or real ticket identifiers appear in the file.
+- **`data/eval_results.json` (`schema_version` 2.0.0, `as_of` 2026-12-13):** Offline evaluation dataset of fictional composite requests modeled on common triage patterns and written with fictional domains. No employer, customer, product, person, or real ticket identifiers appear in the file.
 
 ## How the Offline Evaluation Was Run
 

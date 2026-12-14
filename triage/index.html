@@ -20,7 +20,7 @@
           From a messy request to a ticket a developer can build.
         </h1>
         <p class="mt-3 text-sm sm:text-base leading-relaxed text-slate-700">
-          Pick one of four sample stakeholder requests on the left. See the ticket I would write, the questions I would ask first, and where it lands on a RICE priority board you can adjust.
+          Pick one of four sample stakeholder requests in the inbox. See the ticket I would write, the questions I would ask first, and where it lands on a RICE priority board you can adjust.
         </p>
         <p class="mt-2.5 inline-flex items-center gap-2 rounded-md border border-stone-200 bg-stone-50 px-3 py-1.5 text-xs sm:text-sm text-slate-600">
           <svg class="h-4 w-4 shrink-0 text-slate-500" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
@@ -30,8 +30,16 @@
         </p>
       </div>
 
-      <div class="mt-6 border-t border-slate-100 pt-6">
-        <h2 class="text-xs font-semibold uppercase tracking-wider text-slate-500">How I triage</h2>
+      <details class="triage-steps mt-6 border-t border-slate-100 pt-4 md:pt-6" open>
+        <summary class="flex cursor-pointer items-center justify-between gap-2 min-h-11 py-1 text-xs font-semibold uppercase tracking-wider text-slate-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 focus-visible:ring-offset-2 rounded-sm md:min-h-0 md:py-0 md:cursor-default md:pointer-events-none">
+          <h2 class="text-xs font-semibold uppercase tracking-wider text-slate-500">
+            <span class="md:hidden">How I triage (3 steps)</span>
+            <span class="hidden md:inline">How I triage</span>
+          </h2>
+          <svg class="disclosure-chevron h-4 w-4 shrink-0 text-slate-500 transition-transform md:hidden" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+            <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+          </svg>
+        </summary>
         <ol class="mt-3 grid grid-cols-1 gap-3.5 md:grid-cols-3">
           <li class="rounded-lg border border-stone-200 bg-stone-50/70 p-4">
             <div class="flex items-center gap-2">
@@ -61,7 +69,7 @@
             </p>
           </li>
         </ol>
-      </div>
+      </details>
     </section>
 
     <!-- Top-Level View Switcher -->
@@ -103,9 +111,9 @@
       <div class="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-slate-200 bg-white px-4 py-3 text-sm text-slate-700">
         <p class="flex items-center gap-2 font-medium text-slate-900">
           <span class="inline-block h-2 w-2 rounded-full bg-slate-900" aria-hidden="true"></span>
-          <span>Start here: pick a sample request on the left.</span>
+          <span>Start here: pick a sample request in the inbox.</span>
         </p>
-        <p class="text-xs text-slate-500">Use Arrow keys or Tab to move across requests and ticket views.</p>
+        <p class="hidden sm:block text-xs text-slate-500">Use Arrow keys or Tab to move across requests and ticket views.</p>
       </div>
 
       <!-- Two-Column Sandbox Workspace (stacks vertically below 1024px) -->
@@ -200,7 +208,7 @@
                 tabindex="-1"
                 class="rounded-t-lg border border-transparent px-3.5 py-2 text-xs sm:text-sm font-medium text-slate-600 hover:text-slate-900 -mb-px focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 focus-visible:ring-offset-1"
               >
-                Decision Log &amp; What Changed
+                How I Would Scope It
               </button>
             </div>
 
@@ -503,8 +511,8 @@
             '  <div class="flex flex-wrap items-center justify-between gap-2">',
             '    <div class="flex flex-wrap items-center gap-1.5">',
             '      <span class="text-xs font-semibold text-slate-900 tabular-nums">' + esc(item.id) + '</span>',
-            '      <span class="inline-flex items-center rounded border border-stone-300 bg-stone-100 px-1.5 py-0.5 text-[11px] font-medium text-slate-700">' + esc(item.badge || 'Sample') + '</span>',
-            '      <span class="inline-flex items-center rounded border px-1.5 py-0.5 text-[11px] font-medium ' + ticketTypeChipClass(item.ticket_type) + '">' + esc(item.ticket_type) + '</span>',
+            '      <span class="inline-flex items-center rounded border border-stone-300 bg-stone-100 px-1.5 py-0.5 text-xs font-medium text-slate-700">' + esc(item.badge || 'Sample') + '</span>',
+            '      <span class="inline-flex items-center rounded border px-1.5 py-0.5 text-xs font-medium ' + ticketTypeChipClass(item.ticket_type) + '">' + esc(item.ticket_type) + '</span>',
             '    </div>',
             '    <span data-inbox-score="' + esc(item.id) + '" class="text-xs font-semibold text-slate-900 tabular-nums">RICE ' + esc(scoreStr) + '</span>',
             '  </div>',
@@ -569,7 +577,9 @@
         const panel = document.getElementById('subpanel-ticket');
         if (!panel) return;
 
-        const headerHtml = [
+        const noteHtml = '<p class="mb-4 rounded-md border border-slate-200 bg-slate-50 px-3 py-2 text-xs leading-relaxed text-slate-500">Targets such as response times and row limits are left open on purpose. I would confirm them with Engineering in the Clarifying Questions step.</p>';
+
+        const headerHtml = noteHtml + '\n' + [
           '<div class="border-b border-slate-100 pb-4">',
           '  <div class="flex flex-wrap items-center gap-2">',
           '    <span class="text-xs font-semibold text-slate-600 tabular-nums">' + esc(s.id) + '</span>',
@@ -726,11 +736,11 @@
             return [
               '<div class="rounded-lg border border-slate-200 bg-white overflow-hidden">',
               '  <div class="border-b border-slate-100 bg-stone-50/70 px-4 py-3">',
-              '    <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Before</p>',
+              '    <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">As requested</p>',
               '    <p class="mt-1 text-sm leading-relaxed text-slate-700">' + esc(match[1]) + '</p>',
               '  </div>',
               '  <div class="px-4 py-3">',
-              '    <p class="text-xs font-semibold uppercase tracking-wider text-slate-900">After</p>',
+              '    <p class="text-xs font-semibold uppercase tracking-wider text-slate-900">As I would scope it</p>',
               '    <p class="mt-1 text-sm leading-relaxed text-slate-900">' + esc(match[2]) + '</p>',
               '  </div>',
               '</div>'
@@ -742,7 +752,7 @@
         panel.innerHTML = [
           '<div class="space-y-6">',
           '  <div>',
-          '    <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">What changed during triage</p>',
+          '    <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">How I would scope it (illustrative, invented sample)</p>',
           '    <div class="mt-3 space-y-3">' + changesHtml + '</div>',
           '  </div>',
           '  <div class="rounded-lg border border-stone-300 bg-stone-50 p-4">',
@@ -926,8 +936,8 @@
           '        <div class="min-w-0">',
           '          <div class="flex flex-wrap items-center gap-1.5">',
           '            <span class="text-xs font-semibold text-slate-900 tabular-nums">' + esc(s.id) + '</span>',
-          '            <span class="inline-flex items-center rounded border border-stone-300 bg-stone-100 px-1.5 py-0.5 text-[11px] font-medium text-slate-700">' + esc(s.badge || 'Sample') + '</span>',
-          '            <span class="inline-flex items-center rounded border px-1.5 py-0.5 text-[11px] font-medium ' + ticketTypeChipClass(s.ticket_type) + '">' + esc(s.ticket_type) + '</span>',
+          '            <span class="inline-flex items-center rounded border border-stone-300 bg-stone-100 px-1.5 py-0.5 text-xs font-medium text-slate-700">' + esc(s.badge || 'Sample') + '</span>',
+          '            <span class="inline-flex items-center rounded border px-1.5 py-0.5 text-xs font-medium ' + ticketTypeChipClass(s.ticket_type) + '">' + esc(s.ticket_type) + '</span>',
           '          </div>',
           '          <button type="button" data-select-from-rice="' + esc(s.id) + '" class="mt-1 text-left text-sm font-medium text-slate-900 hover:underline underline-offset-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 focus-visible:ring-offset-2 rounded-sm">',
           '            ' + esc(s.title.replace(/^\[SAMPLE-\d+\]\s*/, '')),
@@ -936,7 +946,7 @@
           '      </div>',
           '      <!-- Mobile Score Badge -->',
           '      <div class="text-right lg:hidden shrink-0">',
-          '        <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">RICE</p>',
+          '        <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">RICE</p>',
           '        <p data-score-mobile class="text-lg font-semibold text-slate-900 tabular-nums">' + esc(formatRice(computeRice(m))) + '</p>',
           '      </div>',
           '    </div>',
@@ -1274,8 +1284,8 @@
         bar.innerHTML = filters.map(function (f) {
           const active = state.evalFilter === f.key;
           const cls = active
-            ? 'inline-flex items-center gap-1.5 rounded-full bg-slate-900 px-3.5 py-1.5 text-xs sm:text-sm font-medium text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 focus-visible:ring-offset-2'
-            : 'inline-flex items-center gap-1.5 rounded-full border border-slate-300 bg-white px-3.5 py-1.5 text-xs sm:text-sm font-medium text-slate-700 hover:border-slate-400 hover:bg-stone-50 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 focus-visible:ring-offset-2';
+            ? 'inline-flex items-center gap-1.5 rounded-full bg-slate-900 px-3.5 py-2 sm:py-1.5 min-h-11 sm:min-h-9 text-xs sm:text-sm font-medium text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 focus-visible:ring-offset-2'
+            : 'inline-flex items-center gap-1.5 rounded-full border border-slate-300 bg-white px-3.5 py-2 sm:py-1.5 min-h-11 sm:min-h-9 text-xs sm:text-sm font-medium text-slate-700 hover:border-slate-400 hover:bg-stone-50 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 focus-visible:ring-offset-2';
 
           return [
             '<button type="button" data-eval-filter="' + esc(f.key) + '" aria-pressed="' + (active ? 'true' : 'false') + '" class="' + cls + '">',
@@ -1349,7 +1359,7 @@
               : 'border-amber-200 bg-amber-50 text-amber-900';
             return [
               '<div class="rounded-lg border border-slate-200 bg-white p-2.5">',
-              '  <p class="text-[11px] font-medium text-slate-500">' + esc(CHECK_LABELS[k] || k) + '</p>',
+              '  <p class="text-xs font-medium text-slate-500">' + esc(CHECK_LABELS[k] || k) + '</p>',
               '  <div class="mt-1 flex items-center justify-between">',
               '    <span class="text-xs font-mono text-slate-600">' + esc(k) + '</span>',
               '    <span class="inline-flex items-center rounded border px-1.5 py-0.5 text-xs font-semibold tabular-nums ' + chipCls + '">' + esc(val) + '</span>',
@@ -1436,10 +1446,30 @@
         });
       }
 
+      function syncTriageSteps() {
+        const detailsEl = document.querySelector('details.triage-steps');
+        if (!detailsEl || typeof window.matchMedia !== 'function') return;
+        const mq = window.matchMedia('(min-width: 768px)');
+        function apply(matches) {
+          detailsEl.open = matches;
+        }
+        apply(mq.matches);
+        if (typeof mq.addEventListener === 'function') {
+          mq.addEventListener('change', function (e) {
+            apply(e.matches);
+          });
+        } else if (typeof mq.addListener === 'function') {
+          mq.addListener(function (e) {
+            apply(e.matches);
+          });
+        }
+      }
+
       /* -------------------------------------------------------------
          Bootstrap
       ------------------------------------------------------------- */
       async function init() {
+        syncTriageSteps();
         setupTablist(document.getElementById('primary-tablist'), stylePrimaryTabs);
         setupTablist(document.getElementById('ticket-subtablist'), styleSubTabs);
 

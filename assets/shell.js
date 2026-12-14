@@ -67,7 +67,7 @@
 
     const links = site.links || {};
     const resumeUrl = resolvePath(links.resume_pdf);
-    const linkClass = 'text-sm font-medium text-slate-700 underline decoration-slate-300 underline-offset-4 hover:text-slate-900 hover:decoration-slate-900 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 focus-visible:ring-offset-2 rounded-sm';
+    const linkClass = 'inline-flex items-center min-h-11 text-sm font-medium text-slate-700 underline decoration-slate-300 underline-offset-4 hover:text-slate-900 hover:decoration-slate-900 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 focus-visible:ring-offset-2 rounded-sm';
 
     footer.innerHTML = [
       '<div class="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8">',

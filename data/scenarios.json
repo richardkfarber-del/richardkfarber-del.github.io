@@ -34,7 +34,7 @@
           "steps": [
             "a. Given a partner user is logged into the onboarding portal",
             "b. When all required compliance documents have been verified by the backend",
-            "c. Then the status tracker displays 100% Complete and enables the dashboard link."
+            "c. Then the status tracker shows a Complete state and enables the dashboard link."
           ]
         },
         {
@@ -54,10 +54,10 @@
       ],
       "decision_log": {
         "changes": [
-          "Before: Requirement requested full synchronous verification polling. After: Scoped to asynchronous status caching backed by webhook events to reduce database load.",
-          "Before: Escalation path routed partners to general email support. After: Directed failed checks to an in-app document replacement flow."
+          "Before: Requirement asks for full synchronous verification polling. After: Scope to asynchronous status caching backed by webhook events to reduce database load.",
+          "Before: Escalation path routes partners to general email support. After: Direct failed checks to an in-app document replacement flow."
         ],
-        "out_of_scope": "Excluded automated email/SMS status notifications and custom partner branding from Phase 1 to protect the Q2 launch window."
+        "out_of_scope": "Exclude automated email/SMS status notifications and custom partner branding from Phase 1 to protect the Q2 launch window."
       }
     },
     {
@@ -77,14 +77,14 @@
       },
       "reproduction_steps": [
         "1. Initiate a card transaction on the hosted checkout page.",
-        "2. Simulate an upstream 504 Gateway Timeout after 15 seconds via network proxy.",
+        "2. Simulate an upstream 504 Gateway Timeout via network proxy.",
         "3. Observe the browser state and order session record."
       ],
       "observed_behavior": "Checkout hangs until timeout, clears the entered form state, and fails to log a traceable session error.",
       "expected_behavior": {
         "summary": "The checkout service must handle upstream gateway timeouts gracefully without losing cart state or creating duplicate charges.",
         "technical_requirements": [
-          "Fail over or return a clean retry prompt within 4.5 seconds while preserving cart and billing fields.",
+          "Fail over or return a clean retry prompt within the timeout target agreed with Engineering while preserving cart and billing fields.",
           "Attach payment_session_id and an idempotency key to every retry attempt to prevent double billing.",
           "Emit a structured error event to monitoring logs with gateway response code and latency."
         ]
@@ -97,10 +97,10 @@
       ],
       "decision_log": {
         "changes": [
-          "Before: Client retried automatically every 5 seconds indefinitely. After: Added a single client retry with an idempotency token followed by a user-facing retry button.",
-          "Before: Errors logged as generic 500 internal server exceptions. After: Log entries now require upstream latency timings and payment session IDs."
+          "Before: Client retries automatically in a tight loop indefinitely. After: Add a single client retry with an idempotency token followed by a user-facing retry button.",
+          "Before: Errors are logged as generic 500 internal server exceptions. After: Log entries require upstream latency timings and payment session IDs."
         ],
-        "out_of_scope": "Excluded full multi-gateway routing redesign; scoped to timeout handling, idempotency protection, and structured logging first."
+        "out_of_scope": "Exclude full multi-gateway routing redesign; scope to timeout handling, idempotency protection, and structured logging first."
       }
     },
     {
@@ -131,8 +131,8 @@
       ],
       "decision_log": {
         "changes": [
-          "Before: Engineering requested a full rewrite of the ingestion worker. After: Scoped research to a 2-day proof of concept evaluating native batch delivery first.",
-          "Before: Evaluated two alternate vendor options simultaneously. After: Locked research focus specifically to current upstream provider API v3."
+          "Before: Engineering asks for a full rewrite of the ingestion worker. After: Scope research to a 2-day proof of concept evaluating native batch delivery first.",
+          "Before: Evaluate two alternate vendor options simultaneously. After: Lock research focus specifically to current upstream provider API v3."
         ],
         "out_of_scope": "No production code changes or schema migrations; output is strictly a timeboxed feasibility decision."
       }
@@ -165,14 +165,14 @@
           "scenario_name": "Standard date-range CSV export",
           "steps": [
             "a. Given an authenticated compliance administrator is on the SLA reporting page",
-            "b. When the administrator selects a date range of 90 days or less and clicks Export CSV",
-            "c. Then the system generates a signed download link within 10 seconds containing the filtered records."
+            "b. When the administrator selects a date range within the agreed maximum and clicks Export CSV",
+            "c. Then the system generates a signed download link within the agreed response target containing the filtered records."
           ]
         },
         {
           "scenario_name": "Large export asynchronous fallback",
           "steps": [
-            "a. Given an authenticated compliance administrator requests more than 50,000 incident rows",
+            "a. Given an authenticated compliance administrator requests more rows than the agreed synchronous export limit",
             "b. When the administrator triggers the export",
             "c. Then the system queues the job asynchronously and notifies the administrator when the file is ready."
           ]
@@ -186,10 +186,10 @@
       ],
       "decision_log": {
         "changes": [
-          "Before: Sales requested an emergency same-sprint release of custom CSV reporting. After: Provided a secure ad-hoc SQL export for the prospect deal and slotted standard productization into the upcoming backlog.",
-          "Before: Synchronous file download that crashed on large data sets. After: Enforced asynchronous export processing for query results exceeding 50,000 rows."
+          "Before: Sales wants custom CSV reporting released this sprint. After: Offer a secure ad-hoc SQL export for the prospect and slot the self-service export into the backlog.",
+          "Before: A single synchronous download for any result size. After: Process large results asynchronously, above the agreed row limit."
         ],
-        "out_of_scope": "Rejected rushing an untested self-service UI export into the active sprint; decoupled deal closure via a safe interim SQL export."
+        "out_of_scope": "Do not rush an untested self-service export into the active sprint; decouple deal closure with a safe interim SQL export."
       }
     }
   ]

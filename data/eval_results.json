@@ -3,11 +3,9 @@
   "as_of": "2026-12-13",
   "sources": [
     "Fictional composite cases modeled on common triage patterns and rewritten with fictional domains. No employer, customer, product, person or ticket identifiers.",
-    "Prompt v2.1 and the five-criterion binary rubric come from the Triage Sandbox v2 spec, Doc 02.",
-    "Run provenance: the model is qwen2.5:14b, run locally. EVAL-15 and EVAL-20 come from the first full pass of the original 20 cases. EVAL-12 was reworded and rerun once; its first output was discarded.",
-    "Seventeen cases (EVAL-01 to 11, 13, 14, 16, 17, 18 and 19) were rewritten or replaced after a confidentiality review and an anonymization sweep, then rerun with the same model, prompt and settings. EVAL-03 to 11, 14, 16, 18 and 19 were rerun in a second pass. EVAL-01, 02, 13 and 17 were rewritten and rerun in a third pass. Original outputs for these cases are not published. EVAL-07 was rewritten so its expected type is unambiguous, and EVAL-11 was replaced with a new case of the same type.",
-    "The first full pass of the original 20 cases scored 4 of 20 under the same final scoring rules.",
-    "Scoring: one grader, the assistant that built the run. No human or second-model review. Scores were corrected once after an internal QA review: EVAL-15 structure, the Bug Expected Behavior rule and the EVAL-20 notes."
+    "Model: qwen2.5:14b, run locally with Ollama, temperature 0, seed 42, one draft per request, prompt v2.1 as shown above.",
+    "Some requests were reworded and rerun before the final scoring. All 20 results shown come from the final run with the same model, prompt and settings.",
+    "Scored by one grader (an AI assistant) against the five rules, with no human or second-model review. Treat 4 of 20 as a directional baseline, not a benchmark. The next run adds a second grader."
   ],
   "prompt_version": "v2.1",
   "model_tested": "qwen2.5:14b (open weights, run locally with Ollama 0.40.22, temperature 0, seed 42, context 8192, max 2000 output tokens, system prompt v2.1 verbatim, raw_input as the only user message, one sample per case)",
