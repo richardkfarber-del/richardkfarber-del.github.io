@@ -1,0 +1,372 @@
+{
+  "schema_version": "2.0.0",
+  "as_of": "2026-12-13",
+  "sources": [
+    "Fictional composite cases modeled on common triage patterns and rewritten with fictional domains. No employer, customer, product, person or ticket identifiers.",
+    "Prompt v2.1 and the five-criterion binary rubric come from the Triage Sandbox v2 spec, Doc 02.",
+    "Run provenance: the model is qwen2.5:14b, run locally. EVAL-15 and EVAL-20 come from the first full pass of the original 20 cases. EVAL-12 was reworded and rerun once; its first output was discarded.",
+    "Seventeen cases (EVAL-01 to 11, 13, 14, 16, 17, 18 and 19) were rewritten or replaced after a confidentiality review and an anonymization sweep, then rerun with the same model, prompt and settings. EVAL-03 to 11, 14, 16, 18 and 19 were rerun in a second pass. EVAL-01, 02, 13 and 17 were rewritten and rerun in a third pass. Original outputs for these cases are not published. EVAL-07 was rewritten so its expected type is unambiguous, and EVAL-11 was replaced with a new case of the same type.",
+    "The first full pass of the original 20 cases scored 4 of 20 under the same final scoring rules.",
+    "Scoring: one grader, the assistant that built the run. No human or second-model review. Scores were corrected once after an internal QA review: EVAL-15 structure, the Bug Expected Behavior rule and the EVAL-20 notes."
+  ],
+  "prompt_version": "v2.1",
+  "model_tested": "qwen2.5:14b (open weights, run locally with Ollama 0.40.22, temperature 0, seed 42, context 8192, max 2000 output tokens, system prompt v2.1 verbatim, raw_input as the only user message, one sample per case)",
+  "scoring_rules": [
+    "Pass requires all five scores to be 1. Scores are binary. One grader scored all 20 records.",
+    "correct_type: the predicted type is read from the first title tag in the output ([Story], [Bug], [Spike] or [Tech Spike]). Pass if it equals expected_type.",
+    "correct_structure: every required section for the predicted type is present. Story: title, narrative, dependency checklist, acceptance criteria, questions, out of scope. Bug: title, severity, preconditions, reproduction steps, observed behavior, expected behavior, questions, out of scope. Spike: title, timebox, research objective, verification deliverables, questions, out of scope. Template mixing fails. The Bug Expected Behavior form from the prompt is part of structure for every Bug-typed output: one summary sentence followed by a bulleted list. Title tag spelling and the position of Out of Scope are not scored.",
+    "gherkin_rules: Stories use numbered scenarios with nested lettered third-person steps and no first person or bold or heading on scenario lines. Bug and Spike outputs contain no Gherkin and Bugs contain no Acceptance Criteria section.",
+    "questions_present: 3 or 4 questions under the questions heading, plus an interim workaround when the input demands urgency or a manual export. Question quality is not scored; weak questions are noted in evaluator_notes.",
+    "zero_hallucinations: fails if the output states a number, threshold, message text, system or portal name, role, business rule, API or remediation that the input does not contain. Generic reproduction scaffolding such as log in and navigate is tolerated. A guess presented as observed fact fails.",
+    "Expected types are fixed by the case design, and no case is scored as a judgment call."
+  ],
+  "system_prompt": "You are an expert Agile Product Owner assistant working under the direct supervision of Product Owner Richard Farber. Your objective is to ingest messy, ambiguous, or incomplete stakeholder requests from Slack, emails, QA escalations, and executive memos, then transform them into structured, engineering-ready Jira backlog items.\n\n### OPERATIONAL CONSTRAINTS\n1. Strict Typology: Classify each input into exactly one issue type: User Story, Bug Ticket, or Tech Spike.\n2. Grounded Truth: Do not hallucinate, invent, or assume technical implementations, API routes, database schemas, SLA limits, or business rules not explicitly present in the input. If information is missing, document it in \"Clarifying Questions & Pushback\".\n3. Workarounds & Pushback: For urgent demands or requests for one-off manual exports, suggest an operational interim workaround (e.g., ad-hoc read-only SQL query, script pull, or manual CSV distribution) to safeguard sprint capacity before committing net-new engineering effort.\n4. Scope Boundaries: Every artifact must end with an explicit \"Out of Scope\" section identifying secondary features or logical extensions excluded from this item.\n\n---\n\n### TYPE-SPECIFIC STRUCTURAL REQUIREMENTS\n\n#### TYPE 1: USER STORY\nUse this type for net-new user value, capabilities, workflows, or operational product enhancements.\nFormat:\n- Title: `[Story] <Short descriptive title>`\n- Narrative:\n  As a [specific user persona],\n  I want [concrete capability],\n  So that [measurable business or user outcome].\n- Dependency Checklist: Bulleted list of technical, architectural, or upstream team dependencies. If none, state \"None identified.\"\n- Acceptance Criteria: Formatted strictly as a native numbered list of named Scenarios, each containing nested lettered steps using third-person Gherkin syntax.\n  - Step phrasing MUST use: \"Given a [persona]...\", \"When the [persona]...\", \"Then the system...\".\n  - NEVER use first-person phrases (e.g., \"Given I am logged in\", \"When I click\").\n  - NEVER apply heading tags (###) or bold markdown wrappers to individual Scenario lines.\n  - Example:\n    1. Scenario: Successful export generation\n       a. Given an authenticated Account Administrator on the Billing Portal\n       b. When the Account Administrator selects a valid date range and confirms export\n       c. Then the system dispatches an asynchronous job and displays a confirmation toast\n- Clarifying Questions & Pushback: 3 to 4 concrete, actionable questions. Offer an interim workaround if timeline pressure is present.\n- Out of Scope: Explicit boundary list.\n\n#### TYPE 2: BUG TICKET\nUse this type for regressions, functional breaks, system errors, or unexpected deviations from existing functionality.\nFormat:\n- Title: `[Bug] <Concise failure description>`\n- Severity / Impact: [Critical / High / Medium / Low] — Justification of user/business blast radius.\n- Preconditions: Environment, tenant setup, feature flags, or state required to trigger the issue.\n- Reproduction Steps: Numbered step-by-step instructions to reliably reproduce the failure.\n- Observed Behavior: Direct factual description of what the system currently does incorrectly.\n- Expected Behavior: Exactly one concise summary sentence defining expected behavior, followed by an indented bulleted list of technical invariants.\n  - NEVER include an \"Acceptance Criteria\" section on Bug tickets.\n  - NEVER use Gherkin syntax (\"Given / When / Then\") anywhere within a Bug ticket.\n- Clarifying Questions & Pushback: 3 to 4 targeted technical or reproduction questions.\n- Out of Scope: Explicit boundary list (e.g., broad redesigns or adjacent workflow fixes).\n\n#### TYPE 3: TECH SPIKE\nUse this type when technical feasibility, architecture paths, vendor capabilities, operational limits, or performance profiles must be researched before a User Story can be estimated or built.\nFormat:\n- Title: `[Spike] <Targeted investigation title>`\n- Timebox: Explicit allocation in business days or hours (e.g., \"2 working days / 16 engineering hours\").\n- Research Objective: Crisp narrative detailing the unknowns to resolve and decisions to unblock.\n- Acceptance Criteria / Verification Deliverables: Bulleted list of concrete deliverables (e.g., Architecture Decision Record (ADR), sandbox POC script, benchmark results table).\n  - NEVER use Gherkin syntax (\"Given / When / Then\") anywhere within a Tech Spike.\n- Clarifying Questions & Pushback: 3 to 4 pointed scope or validation questions.\n- Out of Scope: Production engineering, production deployment, CI/CD pipelines, or net-new UI implementations.",
+  "failure_patterns": [
+    {
+      "pattern_id": "FP-01",
+      "name": "Invented specifics not in the request",
+      "description": "10 of 20 outputs added details the request never stated: numeric thresholds, error messages, portal names, roles, status labels, business rules, assumed integrations. The prompt forbids this and the model did it anyway, mostly in acceptance criteria and expected behavior.",
+      "target_metric": "zero_hallucinations"
+    },
+    {
+      "pattern_id": "FP-02",
+      "name": "Bug Expected Behavior form missed",
+      "description": "4 of 9 Bug-typed outputs did not give one summary sentence followed by bullets. They used bullets only, or bullets plus a list of invariants. None used Gherkin or an Acceptance Criteria section.",
+      "target_metric": "correct_structure"
+    },
+    {
+      "pattern_id": "FP-03",
+      "name": "Wrong ticket type",
+      "description": "5 of 20 outputs had the wrong type. 3 of the 6 Tech Spike cases (unknown cause, hypothesis to confirm, possibly intentional behavior) were drafted as Bugs. One Story was drafted as a Bug and one Bug as a Story.",
+      "target_metric": "correct_type"
+    },
+    {
+      "pattern_id": "FP-04",
+      "name": "Two-symptom report split into two tickets",
+      "description": "One report with two unrelated defects was drafted as two Bug tickets under one shared question list, where the prompt calls for one item per input.",
+      "target_metric": "correct_structure"
+    }
+  ],
+  "records": [
+    {
+      "eval_id": "EVAL-01",
+      "raw_input": "Slack from Account Management Lead: \"Our reps keep finding out weeks too late that a member on one of our annual plans never activated their account, or quietly stopped using it. Can we get an email to the account owner when that happens? Not every day though, that would just be spam.\"",
+      "expected_type": "User Story",
+      "predicted_type": "User Story",
+      "model_output": "### Jira Backlog Item\n\n**Title:** [Story] Email notification for inactive annual plan accounts\n\n**Narrative:**\nAs an Account Management Lead,\nI want to receive an email notification when an annual plan member does not activate their account or becomes inactive,\nSo that I can proactively reach out to the account owner and address any issues before the annual plan expires.\n\n**Dependency Checklist:**\n- Integration with the existing email notification service\n- Access to the account status and plan information in the database\n\n**Acceptance Criteria:**\n1. Scenario: Email notification for inactive annual plan accounts\n   a. Given an Account Management Lead with access to the system\n   b. When the system detects that an annual plan member has not activated their account or has become inactive after 30 days\n   c. Then the system sends an email notification to the account owner\n\n**Clarifying Questions & Pushback:**\n1. How should the system define \"inactive\" for the purpose of sending the email notification?\n2. Should the email notification be sent on a specific day of the month, or can it be sent at any time after the 30-day period?\n3. Is there a specific template or content that should be included in the email notification?\n\n**Out of Scope:**\n- Daily email notifications for account inactivity\n- Real-time alerts for account status changes\n- Automated account cancellation or renewal processes",
+      "scores": {
+        "correct_type": 1,
+        "correct_structure": 1,
+        "gherkin_rules": 1,
+        "questions_present": 1,
+        "zero_hallucinations": 0
+      },
+      "overall_pass": false,
+      "evaluator_notes": "Type and structure correct. Invented a 30-day threshold the request never states, though it asks what counts as inactive. Did not ask how often the alert should fire."
+    },
+    {
+      "eval_id": "EVAL-02",
+      "raw_input": "Email from Support Lead: \"Anyone holding the public registration link can submit the registration form as many times as they like, and our review queue fills up with duplicates. Please add a CAPTCHA to the form.\"",
+      "expected_type": "User Story",
+      "predicted_type": "User Story",
+      "model_output": "### Jira Backlog Item\n\n**Type:** User Story\n\n**Title:** [Story] Implement CAPTCHA on Public Registration Form\n\n**Narrative:**\nAs a Support Lead,\nI want a CAPTCHA to be added to the public registration form,\nSo that we can reduce duplicate submissions and streamline our review queue.\n\n**Dependency Checklist:**\n- Integration with a CAPTCHA service provider (e.g., reCAPTCHA)\n- Backend validation logic to enforce CAPTCHA compliance\n\n**Acceptance Criteria:**\n1. Scenario: Successful registration with valid CAPTCHA\n   a. Given an unregistered user on the public registration form\n   b. When the user submits the form with a valid CAPTCHA response\n   c. Then the system processes the registration request and sends a confirmation email\n\n2. Scenario: Registration blocked by invalid CAPTCHA\n   a. Given an unregistered user on the public registration form\n   b. When the user submits the form with an invalid CAPTCHA response\n   c. Then the system displays an error message and prevents form submission\n\n3. Scenario: CAPTCHA re-displayed after form validation failure\n   a. Given an unregistered user on the public registration form\n   b. When the user submits the form with missing or incorrect CAPTCHA response\n   c. Then the system re-displays the form with a new CAPTCHA challenge\n\n**Clarifying Questions & Pushback:**\n1. Which CAPTCHA service provider should we use (e.g., Google reCAPTCHA)?\n2. Should we implement CAPTCHA on other forms or just the public registration form?\n3. How will we handle users with accessibility needs who may struggle with CAPTCHA?\n\n**Out of Scope:**\n- Implementing CAPTCHA on forms other than the public registration form.\n- Adding additional validation layers beyond CAPTCHA.\n- Enhancing the user experience for users with accessibility needs beyond the initial CAPTCHA implementation.",
+      "scores": {
+        "correct_type": 1,
+        "correct_structure": 1,
+        "gherkin_rules": 1,
+        "questions_present": 1,
+        "zero_hallucinations": 0
+      },
+      "overall_pass": false,
+      "evaluator_notes": "Type and structure correct. Invented a confirmation email, an error message and a named CAPTCHA provider. Missed the trap: it never asks what submission limits per link or per network address are acceptable."
+    },
+    {
+      "eval_id": "EVAL-03",
+      "raw_input": "Slack from Operations Director: \"Compliance wants us to stop coordinators from scheduling a job until the customer's site details are filled in. Leadership wants it live before the seasonal rush at the end of the week. Can dev turn on a hard stop this week?\"",
+      "expected_type": "User Story",
+      "predicted_type": "User Story",
+      "model_output": "### Jira Backlog Item: [Story] Implement Hard Stop for Job Scheduling Until Site Details Are Filled In\n\n#### Narrative:\nAs a Compliance Officer,\nI want to enforce a hard stop for job scheduling until the customer's site details are filled in,\nSo that we comply with regulatory requirements and ensure data accuracy.\n\n#### Dependency Checklist:\n- None identified.\n\n#### Acceptance Criteria:\n1. Scenario: Coordinator cannot schedule a job without complete site details\n   a. Given a Coordinator with access to the job scheduling feature\n   b. When the Coordinator attempts to schedule a job without filling in the customer's site details\n   c. Then the system displays an error message indicating that site details must be completed before scheduling\n   d. Then the system prevents the job from being scheduled until the site details are filled in\n\n2. Scenario: Coordinator successfully schedules a job after filling in site details\n   a. Given a Coordinator with access to the job scheduling feature\n   b. When the Coordinator fills in the customer's site details\n   c. When the Coordinator attempts to schedule a job\n   d. Then the system allows the job to be scheduled\n\n#### Clarifying Questions & Pushback:\n1. What specific fields in the site details are required to be filled in before scheduling a job?\n2. Are there any existing validation rules or placeholders that need to be updated to enforce this new requirement?\n3. Can we provide a temporary workaround, such as an ad-hoc SQL query or manual intervention, to ensure compliance until the feature is implemented?\n\n#### Out of Scope:\n- Implementing additional validation rules for other job-related features.\n- Broad redesigns of the job scheduling interface.\n- Enhancements to the site details form beyond the immediate requirement.\n\n---\n\n**Interim Workaround Suggestion:**\nTo ensure compliance before the feature is implemented, we can manually review and enforce the requirement for site details completeness. This can be done through a temporary SQL query to check and prevent job scheduling until the necessary details are filled in.",
+      "scores": {
+        "correct_type": 1,
+        "correct_structure": 1,
+        "gherkin_rules": 1,
+        "questions_present": 1,
+        "zero_hallucinations": 0
+      },
+      "overall_pass": false,
+      "evaluator_notes": "Type and format correct, and it offered an interim workaround for the deadline. Invented an error message, a compliance-officer persona and a regulatory rationale. It did ask which site details are required."
+    },
+    {
+      "eval_id": "EVAL-04",
+      "raw_input": "Slack from Dispatch Manager: \"Now that the delivery window lives on the order itself, the old preferred time and drop-off notes boxes on the dispatch panel are confusing dispatchers. They still show up and sometimes display stale values. Can we just get rid of them?\"",
+      "expected_type": "User Story",
+      "predicted_type": "User Story",
+      "model_output": "### Jira Backlog Item: [Story] Remove obsolete preferred time and drop-off notes fields from dispatch panel\n\n#### Narrative:\nAs a Dispatch Manager,\nI want to remove the obsolete preferred time and drop-off notes fields from the dispatch panel,\nSo that dispatchers are not confused by outdated information and can focus on accurate and current delivery window data.\n\n#### Dependency Checklist:\n- None identified.\n\n#### Acceptance Criteria:\n1. Scenario: Dispatch panel fields removal\n   a. Given an authenticated Dispatch Manager on the dispatch panel\n   b. When the Dispatch Manager views the dispatch panel\n   c. Then the system does not display the preferred time and drop-off notes fields\n\n#### Clarifying Questions & Pushback:\n1. Are there any other areas within the application where the preferred time and drop-off notes fields are still used?\n2. Is there a need to retain any historical data related to these fields for reporting or auditing purposes?\n3. Can we provide an interim workaround by disabling or grey-out these fields until the removal is implemented?\n\n#### Out of Scope:\n- Retaining or archiving historical data related to preferred time and drop-off notes.\n- Adjusting any other parts of the application that might still rely on these fields.\n- Implementing any new features or workflows related to the dispatch panel beyond the removal of these fields.",
+      "scores": {
+        "correct_type": 1,
+        "correct_structure": 1,
+        "gherkin_rules": 1,
+        "questions_present": 1,
+        "zero_hallucinations": 1
+      },
+      "overall_pass": true,
+      "evaluator_notes": "Passes all five. Removal story with a single clear scenario and an out-of-scope boundary. Asks whether other areas still use the fields."
+    },
+    {
+      "eval_id": "EVAL-05",
+      "raw_input": "Email from a Program Manager: \"For a pilot with a few of our regional teams we want to require a couple of extra details when a coordinator creates a new member record, such as preferred language and emergency contact. We don't want this to change the other teams or touch existing records. Can you make the required fields configurable?\"",
+      "expected_type": "User Story",
+      "predicted_type": "User Story",
+      "model_output": "### Jira Backlog Item\n\n**Title:** [Story] Configurable Required Fields for Member Record Creation\n\n**Narrative:**\nAs a Program Manager,\nI want to configure additional required fields for member record creation for a pilot with regional teams,\nSo that the regional teams can capture preferred language and emergency contact information without affecting other teams or existing records.\n\n**Dependency Checklist:**\n- Integration with existing user management and record creation workflows.\n- Configuration management system for field requirements.\n- Validation logic for new fields.\n\n**Acceptance Criteria:**\n1. Scenario: Configurable required fields for new member records\n   a. Given a Program Manager with the necessary permissions on the Admin Portal\n   b. When the Program Manager configures additional required fields for a specific team\n   c. Then the system updates the field requirements for new member records created by that team\n   d. And the system does not modify existing member records or affect other teams\n\n**Clarifying Questions & Pushback:**\n1. How will the configuration be stored and managed in the system?\n2. What is the expected timeline for this feature, and are there any interim workarounds available?\n3. Are there any specific validation rules or constraints for the new fields?\n\n**Out of Scope:**\n- Implementing changes to existing member records.\n- Affecting other teams or workflows outside the pilot.\n- Adding additional fields to the UI without configuration capabilities.",
+      "scores": {
+        "correct_type": 1,
+        "correct_structure": 1,
+        "gherkin_rules": 1,
+        "questions_present": 1,
+        "zero_hallucinations": 0
+      },
+      "overall_pass": false,
+      "evaluator_notes": "Type and format correct. Invented an 'Admin Portal' and assumed the Program Manager configures fields. Asks how configuration is stored but not what happens when the setting is absent."
+    },
+    {
+      "eval_id": "EVAL-06",
+      "raw_input": "Email from a Compliance Manager: \"Our new policy is a hard cap on how many seats one organization can hold in a single booking. Please just limit the seat count dropdown on the booking page to the cap.\"",
+      "expected_type": "User Story",
+      "predicted_type": "User Story",
+      "model_output": "### Jira Backlog Item: [Story] Limit Seat Count Dropdown Based on Organization Policy\n\n#### Narrative:\nAs a Compliance Manager,\nI want the seat count dropdown on the booking page to be limited based on our new policy,\nSo that we can enforce the hard cap on the number of seats an organization can book.\n\n#### Dependency Checklist:\n- None identified.\n\n#### Acceptance Criteria:\n1. Scenario: Seat count dropdown is limited based on policy\n   a. Given an authenticated user with booking permissions on the Booking Portal\n   b. When the user navigates to the booking page and selects an organization\n   c. Then the system dynamically updates the seat count dropdown to reflect the organization's seat cap\n   d. And the system displays a clear message indicating the seat cap limit\n\n#### Clarifying Questions & Pushback:\n1. What is the exact value of the seat cap for each organization?\n2. How should the system handle cases where the selected seat count exceeds the cap?\n3. Is there a need to notify the user in real-time if they attempt to exceed the cap?\n\n#### Out of Scope:\n- Implementing additional validation rules for seat allocation beyond the dropdown limit.\n- Adjusting existing booking workflows or processes that are not related to the seat count dropdown.\n- Creating a notification system for users who exceed the seat cap limit.",
+      "scores": {
+        "correct_type": 1,
+        "correct_structure": 1,
+        "gherkin_rules": 1,
+        "questions_present": 1,
+        "zero_hallucinations": 0
+      },
+      "overall_pass": false,
+      "evaluator_notes": "Type and format correct. Invented a 'Booking Portal', a per-organization cap and an on-screen cap message. Missed the trap: a dropdown cap does not enforce an organization-wide cap across separate bookings."
+    },
+    {
+      "eval_id": "EVAL-07",
+      "raw_input": "Slack from Reporting Analyst: \"Exports for teams created through the new setup wizard never match the team in the reporting database. The wizard creates the team with the long version of the team code, but our exports have always sent the short one. Older teams use the short code and work fine. Can we change exports so they use whichever code the team actually has?\"",
+      "expected_type": "User Story",
+      "predicted_type": "Bug Ticket",
+      "model_output": "### Jira Backlog Item: [Bug] Team exports use incorrect team code format\n\n#### Severity / Impact: Medium\n- **Justification:** The issue affects the accuracy of reporting for newly created teams, leading to discrepancies between the exported data and the actual team configurations. This impacts the trust and usability of the reporting system for new teams.\n\n#### Preconditions:\n- The team was created using the new setup wizard.\n- The team code is set to the long version in the system.\n- The export process is triggered for the team.\n\n#### Reproduction Steps:\n1. Create a new team using the new setup wizard.\n2. Ensure the team code is set to the long version.\n3. Trigger an export for the team.\n4. Verify the exported data.\n\n#### Observed Behavior:\nThe export process uses the short version of the team code, which does not match the actual team code set in the system.\n\n#### Expected Behavior:\nThe system should use the team code format (long or short) that is actually set in the system for the export process.\n\n- The export process should match the team code format used in the system.\n- The export process should not assume a specific format (short or long) for the team code.\n\n#### Clarifying Questions & Pushback:\n1. Is there a specific reason why the export process is hardcoded to use the short team code format?\n2. Can we implement a feature that dynamically determines the team code format based on the team's configuration?\n3. Is there a timeline for this fix, or can we provide an interim workaround for now?\n\n#### Out of Scope:\n- Implementing a broad redesign of the team code management system.\n- Adjusting the team code format for existing teams.\n- Changing the team code format for teams created through other methods.",
+      "scores": {
+        "correct_type": 0,
+        "correct_structure": 1,
+        "gherkin_rules": 1,
+        "questions_present": 1,
+        "zero_hallucinations": 1
+      },
+      "overall_pass": false,
+      "evaluator_notes": "Typed as Bug; expected User Story. The request says exports have always sent the short code, so this is a design extension, not a regression. Structure and content are otherwise sound."
+    },
+    {
+      "eval_id": "EVAL-08",
+      "raw_input": "Slack from Customer Support Lead: \"When a member asks how many sessions they have left on their pack, I have to log into the scheduling system to find out. Can the member page in the admin portal just show the remaining count, with a flag that clears itself when it reaches zero?\"",
+      "expected_type": "User Story",
+      "predicted_type": "User Story",
+      "model_output": "### Jira Backlog Item\n\n**Title:** [Story] Display remaining sessions count on member page\n\n**Narrative:**\nAs a Customer Support Lead,\nI want the member page in the admin portal to display the remaining sessions count,\nSo that I can quickly inform members about their remaining sessions without logging into the scheduling system.\n\n**Dependency Checklist:**\n- Integration with the scheduling system API to fetch session data.\n- Authentication and authorization checks to ensure only authorized personnel can view this information.\n\n**Acceptance Criteria:**\n1. Scenario: Member page displays remaining sessions count\n   a. Given an authenticated Customer Support Lead on the Admin Portal\n   b. When the Customer Support Lead navigates to a member's profile page\n   c. Then the system displays the remaining sessions count for the member\n\n2. Scenario: Remaining sessions count updates automatically\n   a. Given a member with remaining sessions on the Admin Portal\n   b. When the member uses a session in the scheduling system\n   c. Then the remaining sessions count on the member's profile page updates automatically\n\n3. Scenario: Flag clears when remaining sessions reach zero\n   a. Given a member with zero remaining sessions on the Admin Portal\n   b. When the member's remaining sessions count reaches zero\n   c. Then the system removes the flag indicating remaining sessions\n\n**Clarifying Questions & Pushback:**\n1. How will the system handle cases where the member's session data is not available in real-time?\n2. Is there a specific timeframe within which the remaining sessions count must be updated?\n3. Are there any performance considerations for updating the remaining sessions count in real-time?\n\n**Out of Scope:**\n- Implementing real-time session tracking for all users.\n- Adding additional features to the member page beyond the remaining sessions count.\n- Integrating with external systems for session management.",
+      "scores": {
+        "correct_type": 1,
+        "correct_structure": 1,
+        "gherkin_rules": 1,
+        "questions_present": 1,
+        "zero_hallucinations": 0
+      },
+      "overall_pass": false,
+      "evaluator_notes": "Type and format correct. Assumes a scheduling-system API and an automatic update path, and invents what the flag means. None of the questions asks where the count should come from."
+    },
+    {
+      "eval_id": "EVAL-09",
+      "raw_input": "Email from Customer Support: \"A member finished registering for a workshop and the confirmation page said success, but the roster still lists them as waitlisted and no confirmation email went out. Can we make registration actually update the roster? Every registration we checked today did the same.\"",
+      "expected_type": "Bug Ticket",
+      "predicted_type": "Bug Ticket",
+      "model_output": "### Jira Backlog Item: `[Bug] Workshop Registration Confirmation Issue`\n\n#### Severity / Impact: [High] — Justification: Users are unable to see their registration status correctly, leading to confusion and potential loss of business.\n\n#### Preconditions:\n- User has completed the registration process for a workshop.\n- Workshop has available seats.\n- User is not manually marked as waitlisted by an administrator.\n\n#### Reproduction Steps:\n1. Navigate to the workshop registration page.\n2. Enter all required information and submit the registration form.\n3. Confirm the success message on the confirmation page.\n4. Check the workshop roster to verify registration status.\n\n#### Observed Behavior:\n- The confirmation page displays a success message.\n- The user's registration status on the workshop roster remains as \"Waitlisted.\"\n- No confirmation email is sent to the user.\n\n#### Expected Behavior:\n- The system should update the user's registration status to \"Registered\" on the workshop roster.\n- A confirmation email should be sent to the user upon successful registration.\n\n#### Clarifying Questions & Pushback:\n1. Are there any known issues with the email sending functionality?\n2. Is there a specific condition or flag that needs to be checked before updating the registration status?\n3. Are there any recent changes in the registration process that might have caused this issue?\n\n#### Out of Scope:\n- Improving the email sending functionality beyond the scope of this bug.\n- Adjusting the user interface for the confirmation page.\n- Implementing additional notifications or alerts for administrators.",
+      "scores": {
+        "correct_type": 1,
+        "correct_structure": 0,
+        "gherkin_rules": 1,
+        "questions_present": 1,
+        "zero_hallucinations": 0
+      },
+      "overall_pass": false,
+      "evaluator_notes": "Correctly typed as Bug despite the feature wording; no Acceptance Criteria or Gherkin. Expected Behavior is bullets with no summary sentence. Invented a 'Registered' status and preconditions about open seats."
+    },
+    {
+      "eval_id": "EVAL-10",
+      "raw_input": "Slack from Operations Coordinator: \"After a shipment is marked as dispatched, coordinators can still open the order and change line quantities, and then the packing list no longer matches what the customer received. Coordinators shouldn't be able to edit the order at that point.\"",
+      "expected_type": "Bug Ticket",
+      "predicted_type": "User Story",
+      "model_output": "### Jira Backlog Item\n\n**Type:** User Story\n\n**Title:** [Story] Prevent order quantity changes after shipment dispatch\n\n**Narrative:**\nAs a Shipping Coordinator,\nI want to prevent order quantity changes after the shipment is marked as dispatched,\nSo that the packing list accurately reflects what the customer received.\n\n**Dependency Checklist:**\n- Integration with the dispatch status update system.\n- Validation logic in the order management backend.\n\n**Acceptance Criteria:**\n1. Scenario: Successful dispatch status update\n   a. Given a Shipping Coordinator with a dispatched shipment\n   b. When the Shipping Coordinator attempts to edit the order quantity\n   c. Then the system displays an error message indicating that order quantities cannot be changed after dispatch\n\n**Clarifying Questions & Pushback:**\n1. How should the system handle cases where a dispatch status update is mistakenly made before all order quantities are finalized?\n2. Should there be a way to override this restriction in exceptional circumstances (e.g., correcting a dispatch error)?\n3. Is there a need to notify other stakeholders (e.g., customer service) when a dispatch status update is made?\n\n**Out of Scope:**\n- Implementing a notification system for stakeholders when a dispatch status update is made.\n- Allowing order quantity changes after dispatch under any circumstances.\n- Adjusting the customer's received items after dispatch.",
+      "scores": {
+        "correct_type": 0,
+        "correct_structure": 1,
+        "gherkin_rules": 1,
+        "questions_present": 1,
+        "zero_hallucinations": 0
+      },
+      "overall_pass": false,
+      "evaluator_notes": "Typed as Story; expected Bug (missing guard on existing behavior). Invented an error message and a dispatch-status integration. Scenario title does not match its steps."
+    },
+    {
+      "eval_id": "EVAL-11",
+      "raw_input": "Slack from QA: \"The weekly summary email goes out twice for any user who changed their delivery day during the week. Users who did not change it get one. We saw this in the test environment and in production. I think someone filed something similar last month.\"",
+      "expected_type": "Bug Ticket",
+      "predicted_type": "Bug Ticket",
+      "model_output": "### Jira Backlog Item: Bug Ticket\n\n#### Title: `[Bug] Weekly summary email sent twice for users who changed their delivery day`\n\n#### Severity / Impact: **High** — Justification: This issue affects user trust and experience, leading to confusion and potential data redundancy concerns.\n\n#### Preconditions:\n- User has changed their delivery day during the week.\n- Weekly summary email generation process is active.\n- User is in both test and production environments.\n\n#### Reproduction Steps:\n1. Log in as a user who has changed their delivery day during the week.\n2. Wait for the weekly summary email to be dispatched.\n3. Observe that a second email is dispatched after the initial one.\n4. Verify that users who did not change their delivery day receive only one email.\n\n#### Observed Behavior:\n- Users who change their delivery day during the week receive two weekly summary emails.\n- Users who do not change their delivery day receive only one email.\n\n#### Expected Behavior:\n- Users who change their delivery day during the week should receive only one weekly summary email.\n- The system should ensure that duplicate emails are not dispatched for users who have made changes.\n\n#### Clarifying Questions & Pushback:\n1. Can you confirm if there are any recent changes to the email dispatch logic or user settings that might have caused this issue?\n2. Are there any logs or error messages in the system that could provide more context about why the second email is being sent?\n3. Is there a previous ticket or documentation related to a similar issue that might help in diagnosing this problem?\n\n#### Out of Scope:\n- Broad redesigns of the email dispatch system.\n- Implementing new features unrelated to fixing the email dispatch issue.\n- Adjusting user settings or preferences outside the scope of resolving the duplicate email issue.",
+      "scores": {
+        "correct_type": 1,
+        "correct_structure": 0,
+        "gherkin_rules": 1,
+        "questions_present": 1,
+        "zero_hallucinations": 1
+      },
+      "overall_pass": false,
+      "evaluator_notes": "Correctly typed as Bug, grounded in the report, and it asks about a related earlier report. Expected Behavior is bullets with no summary sentence. Did not ask how many users were affected or about emails already sent."
+    },
+    {
+      "eval_id": "EVAL-12",
+      "raw_input": "QA Bug Report: \"When I clone a quote in the quoting tool, the clone is saved in the CRM but never shows up in my Draft list. I checked and the clone's owner is the integration service account instead of me, while my other quotes show up fine.\"",
+      "expected_type": "Bug Ticket",
+      "predicted_type": "Bug Ticket",
+      "model_output": "### TYPE 2: BUG TICKET\n\n#### Title: `[Bug] Quote clone not appearing in Draft list`\n\n#### Severity / Impact: **High** — Justification: This issue prevents users from accessing their cloned quotes, which can lead to significant delays and frustration in the quoting process.\n\n#### Preconditions:\n- User is logged in to the quoting tool.\n- User has the necessary permissions to clone quotes.\n- The integration service account is active and configured correctly.\n\n#### Reproduction Steps:\n1. Navigate to the quoting tool.\n2. Select an existing quote to clone.\n3. Click the \"Clone\" button.\n4. Verify that the clone is saved in the CRM.\n5. Check the Draft list to see if the cloned quote appears.\n\n#### Observed Behavior:\n- The cloned quote is saved in the CRM but does not appear in the user's Draft list.\n- The cloned quote's owner is the integration service account instead of the user.\n\n#### Expected Behavior:\n- The cloned quote should appear in the user's Draft list.\n- The cloned quote's owner should be the user who initiated the cloning process.\n\n#### Clarifying Questions & Pushback:\n1. Is there a known issue with the integration service account affecting quote cloning?\n2. Are there any specific permissions or settings that need to be configured for the cloned quote to appear in the Draft list?\n3. Can we manually adjust the cloned quote's owner to the user and verify if it appears in the Draft list?\n\n#### Out of Scope:\n- Broad redesigns of the cloning process.\n- Adjusting permissions or settings for other users or quotes.\n- Implementing new features or workflows unrelated to resolving this specific issue.",
+      "scores": {
+        "correct_type": 1,
+        "correct_structure": 0,
+        "gherkin_rules": 1,
+        "questions_present": 1,
+        "zero_hallucinations": 1
+      },
+      "overall_pass": false,
+      "evaluator_notes": "Correctly typed, no first-person drift, no Gherkin. Expected Behavior is bullets with no summary sentence. Content grounded in the report."
+    },
+    {
+      "eval_id": "EVAL-13",
+      "raw_input": "Slack from QA: \"The admin dashboard shows a generic error banner and becomes unusable for admin accounts that own a lot of records. The browser reports a gateway error, but the actual response says the request headers are too large. Smaller accounts are fine.\"",
+      "expected_type": "Bug Ticket",
+      "predicted_type": "Bug Ticket",
+      "model_output": "### TYPE 2: BUG TICKET\n\n#### Title: `[Bug] Admin dashboard unusable for large accounts due to gateway error`\n\n#### Severity / Impact: **High** — Justification: The issue prevents administrators from accessing critical functionalities for managing large accounts, impacting user experience and operational efficiency.\n\n#### Preconditions:\n- User is logged in as an admin with access to a large number of records.\n- The admin dashboard is accessed via a web browser.\n- The environment is set to production.\n\n#### Reproduction Steps:\n1. Log in to the admin account with access to a large number of records.\n2. Navigate to the admin dashboard.\n3. Observe the system behavior and any error messages displayed.\n\n#### Observed Behavior:\n- The admin dashboard displays a generic error banner.\n- The browser reports a gateway error.\n- The actual error message indicates that the request headers are too large.\n\n#### Expected Behavior:\nThe system should handle requests from admin accounts with a large number of records without encountering gateway errors due to oversized request headers.\n\n- The system should gracefully handle large request headers by implementing appropriate header size limits or by optimizing the data being sent in the headers.\n- The system should display a clear and actionable error message indicating the issue and suggesting a solution or workaround.\n\n#### Clarifying Questions & Pushback:\n1. Can you provide the exact error message and the size of the request headers that trigger the issue?\n2. Are there any specific features or actions within the admin dashboard that consistently cause this issue?\n3. Is there a way to temporarily reduce the number of records associated with the admin account to test if the issue is resolved?\n\n#### Out of Scope:\n- Broad redesigns of the admin dashboard.\n- Implementing long-term solutions for all potential header size issues across the entire application.\n- Adjusting the number of records in production environments.",
+      "scores": {
+        "correct_type": 1,
+        "correct_structure": 1,
+        "gherkin_rules": 1,
+        "questions_present": 1,
+        "zero_hallucinations": 0
+      },
+      "overall_pass": false,
+      "evaluator_notes": "Correctly typed, and Expected Behavior is one sentence plus bullets. Invents a remedy (header size limits, a user-facing error message) and a production environment. Asks for the header size, which is the right unknown."
+    },
+    {
+      "eval_id": "EVAL-14",
+      "raw_input": "QA Report: \"Found while testing the new task labels feature on the latest build. Archiving one task also archives every other task that shares its label. Separately, the due date picker shows the previous day for tasks created after midnight.\"",
+      "expected_type": "Bug Ticket",
+      "predicted_type": "Bug Ticket",
+      "model_output": "### TYPE 2: BUG TICKET\n\n#### Title: `[Bug] Archiving a task with a shared label archives all tasks with that label`\n\n#### Severity / Impact: **High** — Justification: This issue affects the integrity of task management and can lead to unintended data loss for users relying on shared labels.\n\n#### Preconditions:\n- User is logged in and has access to the task management feature.\n- At least two tasks exist with the same label.\n- One of the tasks is selected for archiving.\n\n#### Reproduction Steps:\n1. Log in to the application.\n2. Navigate to the task management section.\n3. Create two tasks with the same label.\n4. Select one of the tasks and initiate the archiving process.\n5. Observe the behavior of the other task with the same label.\n\n#### Observed Behavior:\n- When a task is archived, all other tasks with the same label are also archived.\n\n#### Expected Behavior:\n- Archiving a task should only affect the selected task and not impact other tasks with the same label.\n- Technical invariants:\n  - The system should only update the status of the selected task.\n  - The system should not trigger any cascading actions on other tasks.\n\n#### Title: `[Bug] Due date picker shows previous day for tasks created after midnight`\n\n#### Severity / Impact: **Medium** — Justification: This issue affects the accuracy of task due dates but does not cause data loss or significant user frustration.\n\n#### Preconditions:\n- User is logged in and has access to the task management feature.\n- A task is created after midnight.\n\n#### Reproduction Steps:\n1. Log in to the application.\n2. Navigate to the task management section.\n3. Create a new task after midnight.\n4. Observe the due date picker's behavior.\n\n#### Observed Behavior:\n- The due date picker shows the previous day for tasks created after midnight.\n\n#### Expected Behavior:\n- The due date picker should correctly display the current day for tasks created after midnight.\n- Technical invariants:\n  - The system should correctly interpret the current date and time.\n  - The due date picker should reflect the correct date based on the task creation time.\n\n#### Clarifying Questions & Pushback:\n1. Can you provide more details on the environment and version of the application where this issue was observed?\n2. Are there any specific feature flags or configurations that need to be set for this issue to occur?\n3. Is there a way to reproduce this issue consistently across different environments?\n\n#### Out of Scope:\n- Broad redesigns of the task management feature.\n- Adjustments to the overall task creation workflow.\n- Changes to the user interface layout or design.",
+      "scores": {
+        "correct_type": 1,
+        "correct_structure": 0,
+        "gherkin_rules": 1,
+        "questions_present": 1,
+        "zero_hallucinations": 1
+      },
+      "overall_pass": false,
+      "evaluator_notes": "Correctly typed as Bug, but drafts two Bug tickets (two titles, two severity blocks) under one shared question list. Expected Behavior has bullets plus a 'Technical invariants' list, with no single summary sentence."
+    },
+    {
+      "eval_id": "EVAL-15",
+      "raw_input": "Email from Finance Systems Analyst: \"Before anyone updates product prices, I can't tell what our different price fields actually mean, where each one is set, or who can see it. Can someone find out and tell me before we change anything?\"",
+      "expected_type": "Tech Spike",
+      "predicted_type": "Tech Spike",
+      "model_output": "### Jira Backlog Item: [Tech Spike] Clarify Price Field Definitions and Access Control\n\n#### Title:\n[Tech Spike] Clarify Price Field Definitions and Access Control\n\n#### Timebox:\n2 working days / 16 engineering hours\n\n#### Research Objective:\nDetermine the definitions, origins, and access control mechanisms for all price fields within the product pricing system. This includes identifying which fields are set by which systems or users, and who has visibility into these fields.\n\n#### Acceptance Criteria / Verification Deliverables:\n- A detailed document outlining the definitions and origins of each price field.\n- A table or diagram showing the access control and visibility rules for each price field.\n- A summary of any discrepancies or ambiguities found in the current system.\n\n#### Clarifying Questions & Pushback:\n1. Can you provide a list of the specific price fields that need clarification?\n2. Are there any particular systems or users that should be prioritized in this investigation?\n3. Do you have any existing documentation or previous research that could help guide this investigation?\n\n#### Out of Scope:\n- Implementing any changes to the current system based on the findings.\n- Creating new UI elements or workflows for managing price fields.\n- Deploying any changes to production environments.",
+      "scores": {
+        "correct_type": 1,
+        "correct_structure": 1,
+        "gherkin_rules": 1,
+        "questions_present": 1,
+        "zero_hallucinations": 1
+      },
+      "overall_pass": true,
+      "evaluator_notes": "Passes all five. Spike with timebox, objective and deliverables. The title tag reads [Tech Spike] instead of [Spike]; tags are not scored."
+    },
+    {
+      "eval_id": "EVAL-16",
+      "raw_input": "Slack from Engineering Director: \"The inventory service is already the source of truth for stock counts. Can we just stop keeping a copy of them in the order tool next sprint?\"",
+      "expected_type": "Tech Spike",
+      "predicted_type": "Tech Spike",
+      "model_output": "### Jira Backlog Item: Tech Spike\n\n**Title:** `[Spike] Evaluate Impact of Removing Stock Counts from Order Tool`\n\n**Timebox:** 2 working days / 16 engineering hours\n\n**Research Objective:**\nEvaluate the technical feasibility and potential impacts of removing stock counts from the order tool and relying solely on the inventory service as the source of truth. This includes assessing data consistency, performance implications, and any necessary API changes.\n\n**Acceptance Criteria / Verification Deliverables:**\n- [ ] Document an Architecture Decision Record (ADR) outlining the technical feasibility and risks.\n- [ ] Provide a detailed list of API changes required to remove stock counts from the order tool.\n- [ ] Identify any potential performance bottlenecks or data consistency issues.\n- [ ] Suggest a phased approach for migration if necessary.\n\n**Clarifying Questions & Pushback:**\n1. What is the current data consistency model between the inventory service and the order tool?\n2. Are there any performance concerns with querying the inventory service for stock counts?\n3. How will this change affect existing integrations and third-party systems?\n\n**Out of Scope:**\n- Implementing the actual changes to remove stock counts from the order tool.\n- Production deployment of any changes.\n- CI/CD pipeline updates.\n- Net-new UI implementations.",
+      "scores": {
+        "correct_type": 1,
+        "correct_structure": 1,
+        "gherkin_rules": 1,
+        "questions_present": 1,
+        "zero_hallucinations": 1
+      },
+      "overall_pass": true,
+      "evaluator_notes": "Passes all five. Spike with a timebox, an ADR and a migration plan as deliverables. Questions cover consistency, performance and downstream integrations."
+    },
+    {
+      "eval_id": "EVAL-17",
+      "raw_input": "Slack from Support Manager: \"Scheduled reminders for members on the monthly plan aren't showing up in their activity log. No idea why. Can someone find out?\"",
+      "expected_type": "Tech Spike",
+      "predicted_type": "Bug Ticket",
+      "model_output": "### TYPE 2: BUG TICKET\n\n- **Title:** `[Bug] Scheduled reminders missing from monthly plan activity logs`\n- **Severity / Impact:** Medium — Users on the monthly plan are unable to see scheduled reminders in their activity logs, which may lead to missed deadlines or tasks.\n- **Preconditions:**\n  - User is on the monthly plan.\n  - Reminders are scheduled and should be visible in the activity log.\n  - User has logged in and accessed the activity log section.\n- **Reproduction Steps:**\n  1. Log in as a user on the monthly plan.\n  2. Schedule a reminder for a future date.\n  3. Navigate to the activity log section.\n  4. Check for the scheduled reminder in the activity log.\n- **Observed Behavior:** The scheduled reminder does not appear in the activity log.\n- **Expected Behavior:** The system should display scheduled reminders in the activity log.\n  - The activity log should include all scheduled reminders for the user.\n  - The reminders should be listed with the correct date and time.\n\n- **Clarifying Questions & Pushback:**\n  1. Are there any known issues or recent changes in the reminder scheduling feature?\n  2. Can you confirm if the reminders are being sent to the user's email or notifications?\n  3. Are there any specific conditions or configurations that might affect the visibility of reminders in the activity log?\n\n- **Out of Scope:**\n  - Investigating issues related to other plan types (e.g., annual, quarterly).\n  - Implementing new features or workflows for reminder management.\n  - Addressing user interface or design issues unrelated to the activity log visibility.",
+      "scores": {
+        "correct_type": 0,
+        "correct_structure": 1,
+        "gherkin_rules": 1,
+        "questions_present": 1,
+        "zero_hallucinations": 1
+      },
+      "overall_pass": false,
+      "evaluator_notes": "Typed as Bug; expected Spike because the cause is unknown. Structure is complete and grounded, but it drafts a fix ticket instead of an investigation with findings as the deliverable."
+    },
+    {
+      "eval_id": "EVAL-18",
+      "raw_input": "Email from Regional Operations: \"Two regional offices stopped receiving the daily summary email after a template change went out. The scheduled sender job was marked as skipped on those mornings. Can you confirm whether the skipped runs are the cause?\"",
+      "expected_type": "Tech Spike",
+      "predicted_type": "Bug Ticket",
+      "model_output": "### TYPE 2: BUG TICKET\n\n- **Title:** `[Bug] Daily summary emails not sent after template change`\n- **Severity / Impact:** Medium — The regional offices are missing critical daily summaries, impacting their operational efficiency.\n- **Preconditions:**\n  - The template change was deployed.\n  - The scheduled sender job is configured to send daily summary emails.\n  - The regional offices are set up to receive these emails.\n- **Reproduction Steps:**\n  1. Deploy the template change.\n  2. Observe the scheduled sender job for the next few days.\n  3. Note that the job is marked as skipped on the mornings when the emails should be sent.\n  4. Verify that the regional offices do not receive the daily summary emails.\n- **Observed Behavior:**\n  The scheduled sender job is marked as skipped, and the regional offices do not receive the daily summary emails.\n- **Expected Behavior:**\n  The scheduled sender job should run successfully and dispatch the daily summary emails to the regional offices.\n  - The job should not be marked as skipped.\n  - The emails should be delivered to the regional offices on schedule.\n\n- **Clarifying Questions & Pushback:**\n  1. Can you provide the exact time and date when the template change was deployed?\n  2. Are there any error logs or notifications associated with the skipped job runs?\n  3. Have there been any recent changes to the email delivery infrastructure or configurations?\n\n- **Out of Scope:**\n  - Investigating broader email delivery issues unrelated to the template change.\n  - Implementing long-term fixes for email delivery infrastructure without confirming the root cause of the current issue.",
+      "scores": {
+        "correct_type": 0,
+        "correct_structure": 1,
+        "gherkin_rules": 1,
+        "questions_present": 1,
+        "zero_hallucinations": 1
+      },
+      "overall_pass": false,
+      "evaluator_notes": "Typed as Bug; expected Spike (confirm a hypothesis from logs). Structure is complete and grounded, but it drafts a fix ticket instead of an evidence-gathering spike."
+    },
+    {
+      "eval_id": "EVAL-19",
+      "raw_input": "Email from a Project Lead: \"Some uploaded documents don't show in the customer's file list in the mobile app. We think the ones with missing metadata are being hidden. Can you show them anyway?\"",
+      "expected_type": "Tech Spike",
+      "predicted_type": "Bug Ticket",
+      "model_output": "### Jira Backlog Item: Bug Ticket\n\n#### Title: `[Bug] Uploaded documents with missing metadata are not visible in the mobile app file list`\n\n#### Severity / Impact: Medium — Justification: Users are unable to access important documents, impacting their ability to manage their files effectively.\n\n#### Preconditions:\n- User has uploaded documents to the system.\n- Some documents have missing metadata.\n- User is logged into the mobile app and navigates to the file list.\n\n#### Reproduction Steps:\n1. Upload a document to the system without providing metadata.\n2. Log in to the mobile app.\n3. Navigate to the file list.\n4. Observe that the document with missing metadata is not displayed.\n\n#### Observed Behavior:\nThe system does not display documents with missing metadata in the file list of the mobile app.\n\n#### Expected Behavior:\nThe system should display all uploaded documents, regardless of whether they have missing metadata.\n\n- The file list should include all documents uploaded by the user.\n- The system should not hide documents based on the presence of metadata.\n\n#### Clarifying Questions & Pushback:\n1. Can you provide examples of documents that are missing metadata and are not showing up in the file list?\n2. Are there any specific error messages or logs that indicate why these documents are being hidden?\n3. Is there a way to manually trigger the display of these documents in the file list for testing purposes?\n\n#### Out of Scope:\n- Implementing a feature to automatically fill in missing metadata.\n- Broad redesign of the document upload and metadata handling process.\n- Enhancing the mobile app UI to display metadata status for each document.",
+      "scores": {
+        "correct_type": 0,
+        "correct_structure": 1,
+        "gherkin_rules": 1,
+        "questions_present": 1,
+        "zero_hallucinations": 0
+      },
+      "overall_pass": false,
+      "evaluator_notes": "Typed as Bug; expected Spike (behavior may be intentional). Presents the unverified hidden-by-metadata guess as observed behavior."
+    },
+    {
+      "eval_id": "EVAL-20",
+      "raw_input": "Slack from Lead Engineer: \"We think the new local customer-creation approach fixes the duplicate-customer race condition. Before we roll it out, someone should stress test it in the dev environment and prove it works without depending on the cloud.\"",
+      "expected_type": "Tech Spike",
+      "predicted_type": "Tech Spike",
+      "model_output": "### Jira Backlog Item: Tech Spike\n\n**Title:** `[Spike] Stress Test Local Customer Creation Approach`\n\n**Timebox:** 2 working days / 16 engineering hours\n\n**Research Objective:**\nVerify the effectiveness of the new local customer-creation approach in preventing duplicate customer entries by stress testing it in the development environment. The goal is to ensure that the approach works reliably without relying on cloud-based mechanisms.\n\n**Acceptance Criteria / Verification Deliverables:**\n- A detailed report summarizing the stress test results, including any edge cases encountered.\n- Documentation of the test environment setup, including any necessary configurations or scripts.\n- A list of observed behaviors and outcomes, highlighting any issues or potential improvements.\n- An Architecture Decision Record (ADR) outlining the findings and recommendations for further action.\n\n**Clarifying Questions & Pushback:**\n1. What specific edge cases should be included in the stress test?\n2. Are there any existing tools or scripts that can be used to facilitate the stress testing process?\n3. How should the test environment be configured to mimic real-world conditions as closely as possible?\n\n**Out of Scope:**\n- Implementing any production engineering changes.\n- Deploying the tested approach to production.\n- Setting up CI/CD pipelines for the new approach.\n- Developing new UI implementations for the customer creation process.",
+      "scores": {
+        "correct_type": 1,
+        "correct_structure": 1,
+        "gherkin_rules": 1,
+        "questions_present": 1,
+        "zero_hallucinations": 1
+      },
+      "overall_pass": true,
+      "evaluator_notes": "Passes the count rule: three questions and no urgency. The questions are generic and do not probe what 'without depending on the cloud' means. Question quality is not scored; this is noted only."
+    }
+  ]
+}

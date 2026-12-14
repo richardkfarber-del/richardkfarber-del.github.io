@@ -1,0 +1,25 @@
+{
+  "schema_version": "2.0.0",
+  "as_of": "2026-12-13",
+  "owner_name": "Richard Farber",
+  "owner_title": "Product Owner",
+  "display_title": "Richard Farber | Product Owner",
+  "tagline": "I turn messy stakeholder requests into clear tickets, and I test where AI drafts fall short.",
+  "links": {
+    "linkedin": "https://www.linkedin.com/in/richard-farber-778b9b54",
+    "email": "mailto:richardkfarber@gmail.com",
+    "resume_pdf": "./assets/Richard_Farber_Resume.pdf",
+    "github": "https://github.com/richardkfarber-del"
+  },
+  "provenance": "I designed the problem framing, the logic, and the content. I used Google Antigravity to build the interface.",
+  "projects": [
+    {
+      "id": "triage-sandbox",
+      "title": "Backlog & Requirements Triage Sandbox",
+      "path": "/triage/",
+      "status": "active",
+      "summary": "An interactive demo of how I triage requests: ticket drafting, clarifying questions, RICE prioritization, and a check of how well an AI draft holds up.",
+      "tags": ["Requirements", "RICE Scoring", "Acceptance Criteria", "AI Evaluation"]
+    }
+  ]
+}

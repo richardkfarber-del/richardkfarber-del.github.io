@@ -1,0 +1,196 @@
+{
+  "schema_version": "2.0.0",
+  "as_of": "2026-12-13",
+  "sources": [
+    "Invented sample scenarios written for this portfolio demo. They are not real company tickets."
+  ],
+  "records": [
+    {
+      "id": "SAMPLE-101",
+      "ticket_type": "User Story",
+      "source_channel": "Executive Email",
+      "title": "[SAMPLE-101] Partner Self-Service Onboarding Status Tracker",
+      "raw_input": "Can we add a quick partner self-service status tracker to the onboarding portal before Q2?",
+      "badge": "Sample",
+      "metrics": {
+        "reach": 500,
+        "impact": 2.0,
+        "confidence": 0.8,
+        "effort": 3.0,
+        "rice_score": 266.7
+      },
+      "story": {
+        "as_a": "newly registered partner",
+        "i_want": "to view my onboarding and compliance verification status in the portal",
+        "so_that": "I can submit missing documents without contacting support"
+      },
+      "dependencies": [
+        "Identity verification webhook status mapping",
+        "Portal authentication session scope"
+      ],
+      "acceptance_criteria": [
+        {
+          "scenario_name": "Completed verification display",
+          "steps": [
+            "a. Given a partner user is logged into the onboarding portal",
+            "b. When all required compliance documents have been verified by the backend",
+            "c. Then the status tracker displays 100% Complete and enables the dashboard link."
+          ]
+        },
+        {
+          "scenario_name": "Missing compliance document state",
+          "steps": [
+            "a. Given a partner user has one or more unverified compliance items",
+            "b. When the partner user views the onboarding summary page",
+            "c. Then the system highlights each missing item with a direct document upload action."
+          ]
+        }
+      ],
+      "clarifying_questions": [
+        "Which exact verification failure states does the upstream identity provider return?",
+        "Can we ship an MVP with 3 core status states before Q2 rather than real-time sub-step polling?",
+        "Who owns the customer-facing copy when a compliance check fails permanently?",
+        "Do internal support reps need read-only visibility into the same status view?"
+      ],
+      "decision_log": {
+        "changes": [
+          "Before: Requirement requested full synchronous verification polling. After: Scoped to asynchronous status caching backed by webhook events to reduce database load.",
+          "Before: Escalation path routed partners to general email support. After: Directed failed checks to an in-app document replacement flow."
+        ],
+        "out_of_scope": "Excluded automated email/SMS status notifications and custom partner branding from Phase 1 to protect the Q2 launch window."
+      }
+    },
+    {
+      "id": "SAMPLE-102",
+      "ticket_type": "Bug Ticket",
+      "source_channel": "Support Escalation",
+      "title": "[SAMPLE-102] Intermittent checkout drop-off during payment gateway timeout",
+      "badge": "Sample",
+      "severity": "High (Revenue Path)",
+      "raw_input": "Checkout transactions are dropping intermittently when the payment gateway times out.",
+      "metrics": {
+        "reach": 300,
+        "impact": 3.0,
+        "confidence": 0.9,
+        "effort": 2.0,
+        "rice_score": 405.0
+      },
+      "reproduction_steps": [
+        "1. Initiate a card transaction on the hosted checkout page.",
+        "2. Simulate an upstream 504 Gateway Timeout after 15 seconds via network proxy.",
+        "3. Observe the browser state and order session record."
+      ],
+      "observed_behavior": "Checkout hangs until timeout, clears the entered form state, and fails to log a traceable session error.",
+      "expected_behavior": {
+        "summary": "The checkout service must handle upstream gateway timeouts gracefully without losing cart state or creating duplicate charges.",
+        "technical_requirements": [
+          "Fail over or return a clean retry prompt within 4.5 seconds while preserving cart and billing fields.",
+          "Attach payment_session_id and an idempotency key to every retry attempt to prevent double billing.",
+          "Emit a structured error event to monitoring logs with gateway response code and latency."
+        ]
+      },
+      "clarifying_questions": [
+        "Does the secondary processor endpoint support full idempotency keys on retries?",
+        "How are partial authorizations rolled back if a timeout occurs mid-settlement?",
+        "What error threshold should trigger an automated support alert (e.g., >2% checkout drop-off over 5 minutes)?",
+        "Can we confirm via logs whether timeouts cluster around a specific card network or region?"
+      ],
+      "decision_log": {
+        "changes": [
+          "Before: Client retried automatically every 5 seconds indefinitely. After: Added a single client retry with an idempotency token followed by a user-facing retry button.",
+          "Before: Errors logged as generic 500 internal server exceptions. After: Log entries now require upstream latency timings and payment session IDs."
+        ],
+        "out_of_scope": "Excluded full multi-gateway routing redesign; scoped to timeout handling, idempotency protection, and structured logging first."
+      }
+    },
+    {
+      "id": "SAMPLE-103",
+      "ticket_type": "Tech Spike",
+      "source_channel": "Engineering Discovery",
+      "title": "[SAMPLE-103] Spike: Evaluate Third-Party API Batch Webhook Delivery",
+      "raw_input": "We need to see if the new third-party API supports batch webhooks before committing to the roadmap.",
+      "badge": "Sample",
+      "timebox": "2 working days (16 engineering hours maximum)",
+      "metrics": {
+        "reach": 200,
+        "impact": 2.0,
+        "confidence": 0.7,
+        "effort": 1.0,
+        "rice_score": 280.0
+      },
+      "research_objective": "Determine whether the third-party event API supports reliable batch webhook delivery to eliminate per-event ingestion throttling before committing roadmap capacity.",
+      "acceptance_criteria": [
+        "Document maximum batch size, payload rate limits, signature verification, and retry backoff behavior.",
+        "Build an isolated sandbox listener confirming receipt and parsing of a multi-event batch payload.",
+        "Deliver a one-page Architecture Decision Record (ADR) recommending native batch adoption or an internal queue worker."
+      ],
+      "clarifying_questions": [
+        "If one event inside a batch fails validation, does the provider retry the entire batch or support partial acknowledgments?",
+        "What is the maximum payload size limit before our ingress gateway rejects the request?",
+        "If batch webhooks are unsupported, what is the rough effort to add an internal queue buffer without delaying next sprint's commitments?"
+      ],
+      "decision_log": {
+        "changes": [
+          "Before: Engineering requested a full rewrite of the ingestion worker. After: Scoped research to a 2-day proof of concept evaluating native batch delivery first.",
+          "Before: Evaluated two alternate vendor options simultaneously. After: Locked research focus specifically to current upstream provider API v3."
+        ],
+        "out_of_scope": "No production code changes or schema migrations; output is strictly a timeboxed feasibility decision."
+      }
+    },
+    {
+      "id": "SAMPLE-104",
+      "ticket_type": "User Story",
+      "source_channel": "Sales Request",
+      "title": "[SAMPLE-104] Self-Service SLA Incident Metrics Export to CSV",
+      "raw_input": "Enterprise prospect wants custom SLA alerts exported to CSV by Friday or the deal stalls.",
+      "badge": "Sample",
+      "metrics": {
+        "reach": 50,
+        "impact": 2.0,
+        "confidence": 0.6,
+        "effort": 2.0,
+        "rice_score": 30.0
+      },
+      "story": {
+        "as_a": "enterprise compliance administrator",
+        "i_want": "to export filtered SLA incident records to CSV",
+        "so_that": "I can share audit documentation with internal reviewers"
+      },
+      "dependencies": [
+        "Reporting API read-replica query limits",
+        "Signed temporary download URL storage"
+      ],
+      "acceptance_criteria": [
+        {
+          "scenario_name": "Standard date-range CSV export",
+          "steps": [
+            "a. Given an authenticated compliance administrator is on the SLA reporting page",
+            "b. When the administrator selects a date range of 90 days or less and clicks Export CSV",
+            "c. Then the system generates a signed download link within 10 seconds containing the filtered records."
+          ]
+        },
+        {
+          "scenario_name": "Large export asynchronous fallback",
+          "steps": [
+            "a. Given an authenticated compliance administrator requests more than 50,000 incident rows",
+            "b. When the administrator triggers the export",
+            "c. Then the system queues the job asynchronously and notifies the administrator when the file is ready."
+          ]
+        }
+      ],
+      "clarifying_questions": [
+        "Pragmatic compromise for Friday: Offer an engineering-run ad-hoc SQL CSV export delivered by Thursday afternoon to unblock the sales deal, while scheduling the self-service UI export for normal sprint grooming.",
+        "Which exact SLA columns and timezone format does the prospect's audit team require?",
+        "Does this request represent a repeatable enterprise segment need or a single-account exception?",
+        "What data retention window must exports respect for compliance?"
+      ],
+      "decision_log": {
+        "changes": [
+          "Before: Sales requested an emergency same-sprint release of custom CSV reporting. After: Provided a secure ad-hoc SQL export for the prospect deal and slotted standard productization into the upcoming backlog.",
+          "Before: Synchronous file download that crashed on large data sets. After: Enforced asynchronous export processing for query results exceeding 50,000 rows."
+        ],
+        "out_of_scope": "Rejected rushing an untested self-service UI export into the active sprint; decoupled deal closure via a safe interim SQL export."
+      }
+    }
+  ]
+}
