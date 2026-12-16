@@ -54,8 +54,8 @@
       ],
       "decision_log": {
         "changes": [
-          "Before: Requirement asks for full synchronous verification polling. After: Scope to asynchronous status caching backed by webhook events to reduce database load.",
-          "Before: Escalation path routes partners to general email support. After: Direct failed checks to an in-app document replacement flow."
+          "Before: If built as a live polling view, every status check hits the verification service. After: Scope to asynchronous status caching backed by webhook events to reduce database load.",
+          "Before: If a failed check only offered general email support, partners would leave the portal to get help. After: Direct failed checks to an in-app document replacement flow."
         ],
         "out_of_scope": "Exclude automated email/SMS status notifications and custom partner branding from Phase 1 to protect the Q2 launch window."
       }
@@ -97,8 +97,8 @@
       ],
       "decision_log": {
         "changes": [
-          "Before: Client retries automatically in a tight loop indefinitely. After: Add a single client retry with an idempotency token followed by a user-facing retry button.",
-          "Before: Errors are logged as generic 500 internal server exceptions. After: Log entries require upstream latency timings and payment session IDs."
+          "Before: If the client retried on its own in a tight loop, a timeout could stack duplicate charges. After: Add a single client retry with an idempotency token followed by a user-facing retry button.",
+          "Before: If a timeout were logged only as a generic server error, the failure would be hard to trace. After: Log entries require upstream latency timings and payment session IDs."
         ],
         "out_of_scope": "Exclude full multi-gateway routing redesign; scope to timeout handling, idempotency protection, and structured logging first."
       }
