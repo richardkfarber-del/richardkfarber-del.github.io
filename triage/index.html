@@ -5,66 +5,70 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Triage Sandbox | Richard Farber | Product Owner</title>
   <meta name="description" content="Backlog and Requirements Triage Sandbox and AI Triage Evaluation Explorer by Richard Farber | Product Owner.">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230f172a'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-family='sans-serif' font-size='14' font-weight='600'%3ERF%3C/text%3E%3C/svg%3E">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230d0d0d'/%3E%3Crect x='1' y='1' width='30' height='30' fill='none' stroke='%232a2a2a' stroke-width='2'/%3E%3Crect x='23' y='5' width='4' height='4' fill='%23ff5429'/%3E%3Ctext x='46%25' y='58%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-family='monospace' font-size='13' font-weight='600'%3ERF%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="../assets/styles.css">
 </head>
-<body data-base-path=".." data-page="triage" class="bg-slate-50 text-slate-800 antialiased selection:bg-slate-900 selection:text-white">
-  <header id="site-header" class="sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur-xs"></header>
+<body data-base-path=".." data-page="triage" class="bg-[#0D0D0D] text-white antialiased selection:bg-[#FF5429] selection:text-[#0D0D0D]">
+  <header id="site-header" class="sticky top-0 z-30 border-b border-[#2A2A2A] bg-[#0D0D0D]/95 backdrop-blur-xs"></header>
 
-  <main id="main-content" class="mx-auto w-full max-w-6xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
-    <!-- Hero & 3-Step Strip -->
-    <section aria-labelledby="triage-heading" class="rounded-xl border border-slate-200 bg-white p-6 sm:p-8 shadow-xs">
-      <div class="max-w-3xl">
-        <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Backlog &amp; Requirements Triage Sandbox</p>
-        <h1 id="triage-heading" class="mt-2 text-2xl font-semibold tracking-tight text-slate-900 sm:text-4xl">
-          From a messy request to a ticket a developer can build.
-        </h1>
-        <p class="mt-3 text-sm sm:text-base leading-relaxed text-slate-700">
-          Pick one of four sample stakeholder requests in the inbox. See the ticket I would write, the questions I would ask first, and where it lands on a RICE priority board you can adjust.
-        </p>
-        <p class="mt-2.5 inline-flex items-center gap-2 rounded-md border border-stone-200 bg-stone-50 px-3 py-1.5 text-xs sm:text-sm text-slate-600">
-          <svg class="h-4 w-4 shrink-0 text-slate-500" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-            <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a.75.75 0 000 1.5h.253a.25.25 0 01.244.304l-.459 2.066A1.75 1.75 0 0010.747 15H11a.75.75 0 000-1.5h-.253a.25.25 0 01-.244-.304l.459-2.066A1.75 1.75 0 009.253 9H9z" clip-rule="evenodd" />
-          </svg>
-          <span>All four requests below are invented samples, not real company tickets.</span>
-        </p>
+  <main id="main-content" class="mx-auto w-full max-w-7xl flex-1">
+    <!-- Hero & Collapsible 3-Step Strip -->
+    <section aria-labelledby="triage-heading" class="border-b border-[#2A2A2A] px-4 py-8 sm:px-6 sm:py-10 lg:px-8 swiss-reveal">
+      <div class="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-end">
+        <div class="lg:col-span-8 flex flex-col gap-3">
+          <p class="font-mono text-xs uppercase tracking-wider text-[#FF5429]">Backlog &amp; Requirements Triage Sandbox</p>
+          <h1 id="triage-heading" class="text-2xl sm:text-4xl font-normal tracking-tight text-white">
+            From a messy request to a ticket a developer can build.
+          </h1>
+          <p class="max-w-2xl text-sm sm:text-base leading-relaxed text-[#A1A1AA]">
+            Pick one of four sample stakeholder requests in the inbox. See the ticket I would write, the questions I would ask first, and where it lands on a RICE priority board you can adjust.
+          </p>
+        </div>
+        <div class="lg:col-span-4 flex lg:justify-end">
+          <p class="inline-flex items-start gap-2.5 border border-[#2A2A2A] bg-[#141414] px-3.5 py-2.5 text-xs sm:text-sm leading-relaxed text-[#A1A1AA]">
+            <svg class="mt-0.5 h-4 w-4 shrink-0 text-[#FF5429]" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+              <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a.75.75 0 000 1.5h.253a.25.25 0 01.244.304l-.459 2.066A1.75 1.75 0 0010.747 15H11a.75.75 0 000-1.5h-.253a.25.25 0 01-.244-.304l.459-2.066A1.75 1.75 0 009.253 9H9z" clip-rule="evenodd" />
+            </svg>
+            <span>All four requests below are invented samples, not real company tickets.</span>
+          </p>
+        </div>
       </div>
 
-      <details class="triage-steps mt-6 border-t border-slate-100 pt-4 md:pt-6" open>
-        <summary class="flex cursor-pointer items-center justify-between gap-2 min-h-11 py-1 text-xs font-semibold uppercase tracking-wider text-slate-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 focus-visible:ring-offset-2 rounded-sm md:min-h-0 md:py-0 md:cursor-default md:pointer-events-none">
-          <h2 class="text-xs font-semibold uppercase tracking-wider text-slate-500">
+      <details class="triage-steps mt-7 border-t border-[#2A2A2A] pt-5" open>
+        <summary class="flex cursor-pointer items-center justify-between gap-2 min-h-10 md:min-h-0 md:cursor-default focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF5429]">
+          <h2 class="font-mono text-xs uppercase tracking-wider text-[#A1A1AA]">
             <span class="md:hidden">How I triage (3 steps)</span>
             <span class="hidden md:inline">How I triage</span>
           </h2>
-          <svg class="disclosure-chevron h-4 w-4 shrink-0 text-slate-500 transition-transform md:hidden" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+          <svg class="disclosure-chevron h-4 w-4 shrink-0 text-[#A1A1AA] transition-transform md:hidden" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
             <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
           </svg>
         </summary>
-        <ol class="mt-3 grid grid-cols-1 gap-3.5 md:grid-cols-3">
-          <li class="rounded-lg border border-stone-200 bg-stone-50/70 p-4">
-            <div class="flex items-center gap-2">
-              <span class="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-slate-900 text-xs font-semibold text-white tabular-nums">1</span>
-              <span class="text-sm font-semibold text-slate-900">Classify</span>
+        <ol class="mt-3 grid grid-cols-1 border border-[#2A2A2A] divide-y divide-[#2A2A2A] bg-[#141414] md:grid-cols-3 md:divide-x md:divide-y-0">
+          <li class="p-4 flex flex-col gap-1.5 hover:bg-[#1A1A1A] transition-colors">
+            <div class="flex items-center gap-2.5">
+              <span class="inline-flex h-5 w-5 shrink-0 items-center justify-center bg-[#FF5429] font-mono text-xs font-semibold text-[#0D0D0D] tabular-nums">1</span>
+              <span class="text-sm font-medium text-white">Classify</span>
             </div>
-            <p class="mt-1.5 text-sm leading-relaxed text-slate-700">
+            <p class="text-sm leading-relaxed text-[#A1A1AA]">
               Separate user stories, bugs, and technical spikes instead of forcing every request into one template.
             </p>
           </li>
-          <li class="rounded-lg border border-stone-200 bg-stone-50/70 p-4">
-            <div class="flex items-center gap-2">
-              <span class="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-slate-900 text-xs font-semibold text-white tabular-nums">2</span>
-              <span class="text-sm font-semibold text-slate-900">Clarify</span>
+          <li class="p-4 flex flex-col gap-1.5 hover:bg-[#1A1A1A] transition-colors">
+            <div class="flex items-center gap-2.5">
+              <span class="inline-flex h-5 w-5 shrink-0 items-center justify-center bg-[#FF5429] font-mono text-xs font-semibold text-[#0D0D0D] tabular-nums">2</span>
+              <span class="text-sm font-medium text-white">Clarify</span>
             </div>
-            <p class="mt-1.5 text-sm leading-relaxed text-slate-700">
+            <p class="text-sm leading-relaxed text-[#A1A1AA]">
               Surface edge cases, scope trade-offs, and pragmatic interim workarounds before work enters a sprint.
             </p>
           </li>
-          <li class="rounded-lg border border-stone-200 bg-stone-50/70 p-4">
-            <div class="flex items-center gap-2">
-              <span class="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-slate-900 text-xs font-semibold text-white tabular-nums">3</span>
-              <span class="text-sm font-semibold text-slate-900">Prioritize</span>
+          <li class="p-4 flex flex-col gap-1.5 hover:bg-[#1A1A1A] transition-colors">
+            <div class="flex items-center gap-2.5">
+              <span class="inline-flex h-5 w-5 shrink-0 items-center justify-center bg-[#FF5429] font-mono text-xs font-semibold text-[#0D0D0D] tabular-nums">3</span>
+              <span class="text-sm font-medium text-white">Prioritize</span>
             </div>
-            <p class="mt-1.5 text-sm leading-relaxed text-slate-700">
+            <p class="text-sm leading-relaxed text-[#A1A1AA]">
               Weigh reach, impact, confidence, and effort alongside compliance and dependency blockers.
             </p>
           </li>
@@ -72,13 +76,13 @@
       </details>
     </section>
 
-    <!-- Top-Level View Switcher -->
-    <div class="mt-7">
+    <!-- Top-Level Mode Switcher Bar -->
+    <div class="border-b border-[#2A2A2A] bg-[#141414] px-4 py-3.5 sm:px-6 lg:px-8 flex flex-wrap items-center justify-between gap-3 swiss-reveal swiss-delay-1">
       <div
         id="primary-tablist"
         role="tablist"
         aria-label="Workspace views"
-        class="inline-flex w-full flex-col gap-1.5 rounded-xl border border-slate-200 bg-stone-100/80 p-1.5 sm:w-auto sm:flex-row"
+        class="flex w-full flex-col gap-2 sm:w-auto sm:flex-row"
       >
         <button
           id="tab-sandbox"
@@ -87,7 +91,7 @@
           aria-selected="true"
           aria-controls="panel-sandbox"
           tabindex="0"
-          class="rounded-lg bg-slate-900 px-4 py-2.5 text-left text-sm font-medium text-white shadow-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 focus-visible:ring-offset-2 sm:text-center"
+          class="min-h-11 border border-[#FF5429] bg-[#FF5429] px-4 py-2 text-left font-mono text-xs sm:text-sm font-medium text-[#0D0D0D] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF5429] focus-visible:ring-offset-2 focus-visible:ring-offset-[#141414] sm:text-center"
         >
           Triage Sandbox &amp; RICE Board
         </button>
@@ -98,84 +102,79 @@
           aria-selected="false"
           aria-controls="panel-eval"
           tabindex="-1"
-          class="rounded-lg px-4 py-2.5 text-left text-sm font-medium text-slate-700 hover:bg-white/80 hover:text-slate-900 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 focus-visible:ring-offset-2 sm:text-center"
+          class="min-h-11 border border-[#2A2A2A] bg-[#0D0D0D] px-4 py-2 text-left font-mono text-xs sm:text-sm font-medium text-[#A1A1AA] hover:border-white hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF5429] focus-visible:ring-offset-2 focus-visible:ring-offset-[#141414] sm:text-center"
         >
           AI Triage Eval &amp; Failure Analysis
         </button>
       </div>
+      <p class="hidden sm:block font-mono text-xs uppercase tracking-wider text-[#71717A]">
+        Use Arrow keys or Tab to move across requests
+      </p>
     </div>
 
     <!-- TAB A: Triage Sandbox & RICE Board -->
-    <section id="panel-sandbox" role="tabpanel" aria-labelledby="tab-sandbox" class="mt-6 space-y-8">
-      <!-- Guided Cue -->
-      <div class="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-slate-200 bg-white px-4 py-3 text-sm text-slate-700">
-        <p class="flex items-center gap-2 font-medium text-slate-900">
-          <span class="inline-block h-2 w-2 rounded-full bg-slate-900" aria-hidden="true"></span>
-          <span>Start here: pick a sample request in the inbox.</span>
-        </p>
-        <p class="hidden sm:block text-xs text-slate-500">Use Arrow keys or Tab to move across requests and ticket views.</p>
-      </div>
-
-      <!-- Two-Column Sandbox Workspace (stacks vertically below 1024px) -->
-      <div class="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">
-        <!-- Left Column: Scenario Inbox -->
-        <div class="lg:col-span-5">
-          <div class="rounded-xl border border-slate-200 bg-white p-4 sm:p-5 shadow-xs">
-            <div class="flex items-center justify-between gap-2 pb-3 border-b border-slate-100">
-              <h2 id="inbox-heading" class="text-sm font-semibold text-slate-900">Sample Stakeholder Inbox</h2>
-              <span id="inbox-count" class="text-xs font-medium text-slate-500 tabular-nums"></span>
-            </div>
-            <div
-              id="scenario-inbox"
-              role="listbox"
-              aria-labelledby="inbox-heading"
-              class="mt-3 space-y-2.5"
-            >
-              <p class="text-sm text-slate-500 py-4">Loading sample scenarios...</p>
-            </div>
+    <section id="panel-sandbox" role="tabpanel" aria-labelledby="tab-sandbox" class="swiss-reveal swiss-delay-2">
+      <!-- Split Hairline Workbench: Inbox (Left) + Inspector (Right) -->
+      <div class="grid grid-cols-1 border-b border-[#2A2A2A] lg:grid-cols-12">
+        <!-- Left Column: Sample Stakeholder Inbox -->
+        <div class="border-b border-[#2A2A2A] px-4 py-6 sm:px-6 lg:col-span-5 lg:border-b-0 lg:border-r lg:p-7 bg-[#0D0D0D]">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#2A2A2A] pb-3.5">
+            <h2 id="inbox-heading" class="text-base font-medium text-white">Sample Stakeholder Inbox</h2>
+            <span id="inbox-count" class="font-mono text-xs uppercase tracking-wider text-[#FF5429] tabular-nums"></span>
+          </div>
+          <p class="mt-3 flex items-center gap-2 font-mono text-xs text-[#A1A1AA]">
+            <span class="inline-block h-1.5 w-1.5 shrink-0 bg-[#FF5429]" aria-hidden="true"></span>
+            <span>Start here: pick a sample request in the inbox.</span>
+          </p>
+          <div
+            id="scenario-inbox"
+            role="listbox"
+            aria-labelledby="inbox-heading"
+            class="mt-4 space-y-2.5"
+          >
+            <p class="py-4 text-sm text-[#A1A1AA]">Loading sample scenarios...</p>
           </div>
         </div>
 
-        <!-- Right Column: Raw Request Card + Structured Ticket Panel -->
-        <div class="lg:col-span-7 space-y-4">
-          <!-- Active Raw Request Banner -->
-          <div id="active-raw-card" class="rounded-xl border border-slate-200 bg-white p-5 shadow-xs">
-            <div class="flex flex-wrap items-center justify-between gap-3">
+        <!-- Right Column: Active Raw Request + Ticket Output Panel -->
+        <div class="px-4 py-6 sm:px-6 lg:col-span-7 lg:p-7 bg-[#0D0D0D] flex flex-col gap-6">
+          <!-- Meta Bar & Copy Action -->
+          <div id="active-raw-card" class="flex flex-col gap-4">
+            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[#2A2A2A] pb-4">
               <div class="flex flex-wrap items-center gap-2">
-                <span id="active-id" class="text-xs font-semibold tracking-wide text-slate-900 tabular-nums"></span>
-                <span id="active-sample-badge" class="inline-flex items-center rounded-md border border-stone-300 bg-stone-100 px-2 py-0.5 text-xs font-medium text-slate-700">Sample</span>
-                <span id="active-channel" class="inline-flex items-center rounded-md border border-slate-200 bg-slate-50 px-2 py-0.5 text-xs font-medium text-slate-600"></span>
-                <span id="active-type" class="inline-flex items-center rounded-md bg-slate-900 px-2 py-0.5 text-xs font-medium text-white"></span>
+                <span id="active-id" class="font-mono text-xs sm:text-sm font-medium text-white tabular-nums"></span>
+                <span id="active-sample-badge" class="inline-flex items-center border border-[#2A2A2A] bg-[#141414] px-2 py-0.5 font-mono text-xs uppercase text-[#A1A1AA]">Sample</span>
+                <span id="active-channel" class="inline-flex items-center border border-[#2A2A2A] bg-[#141414] px-2 py-0.5 font-mono text-xs uppercase text-[#A1A1AA]"></span>
+                <span id="active-type" class="inline-flex items-center border px-2 py-0.5 font-mono text-xs uppercase"></span>
               </div>
-              <div class="flex items-center gap-2">
-                <button
-                  id="btn-copy-markdown"
-                  type="button"
-                  class="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs sm:text-sm font-medium text-slate-800 hover:border-slate-400 hover:bg-stone-50 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 focus-visible:ring-offset-2"
-                >
-                  <svg class="h-4 w-4 text-slate-600" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-                    <path d="M7 3.5A1.5 1.5 0 018.5 2h3.879a1.5 1.5 0 011.06.44l3.122 3.12A1.5 1.5 0 0117 6.622V12.5a1.5 1.5 0 01-1.5 1.5h-1v-3.379a3 3 0 00-.879-2.121L10.5 5.379A3 3 0 008.379 4.5H7v-1z" />
-                    <path d="M4.5 6A1.5 1.5 0 003 7.5v9A1.5 1.5 0 004.5 18h7a1.5 1.5 0 001.5-1.5v-5.879a1.5 1.5 0 00-.44-1.06L9.44 6.439A1.5 1.5 0 008.378 6H4.5z" />
-                  </svg>
-                  <span id="copy-btn-label">Copy ticket as Markdown</span>
-                </button>
-              </div>
+              <button
+                id="btn-copy-markdown"
+                type="button"
+                class="inline-flex items-center gap-2 min-h-10 border border-[#2A2A2A] bg-[#141414] px-3.5 py-2 font-mono text-xs font-medium text-white hover:border-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF5429] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0D0D0D]"
+              >
+                <svg class="h-4 w-4 text-[#A1A1AA]" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                  <path d="M7 3.5A1.5 1.5 0 018.5 2h3.879a1.5 1.5 0 011.06.44l3.122 3.12A1.5 1.5 0 0117 6.622V12.5a1.5 1.5 0 01-1.5 1.5h-1v-3.379a3 3 0 00-.879-2.121L10.5 5.379A3 3 0 008.379 4.5H7v-1z" />
+                  <path d="M4.5 6A1.5 1.5 0 003 7.5v9A1.5 1.5 0 004.5 18h7a1.5 1.5 0 001.5-1.5v-5.879a1.5 1.5 0 00-.44-1.06L9.44 6.439A1.5 1.5 0 008.378 6H4.5z" />
+                </svg>
+                <span id="copy-btn-label">Copy ticket as Markdown</span>
+              </button>
             </div>
 
-            <div class="mt-3.5 rounded-lg border border-stone-200 bg-stone-50 p-3.5">
-              <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Raw stakeholder input</p>
-              <blockquote id="active-raw-input" class="mt-1 text-sm sm:text-[15px] leading-relaxed text-slate-900"></blockquote>
+            <!-- Framed Raw Stakeholder Input -->
+            <div class="border border-[#FF5429]/60 bg-[#24120D] p-4">
+              <p class="font-mono text-xs uppercase tracking-wider text-[#FFB8A6]">Raw stakeholder input</p>
+              <blockquote id="active-raw-input" class="mt-1.5 text-sm sm:text-base leading-relaxed text-white"></blockquote>
             </div>
             <p id="copy-status" role="status" aria-live="polite" class="sr-only"></p>
           </div>
 
-          <!-- Ticket Output Sub-Tabs Card -->
-          <div class="rounded-xl border border-slate-200 bg-white shadow-xs overflow-hidden">
+          <!-- Ticket Output Sub-Tabs with Sliding Indicator -->
+          <div class="flex flex-col">
             <div
               id="ticket-subtablist"
               role="tablist"
               aria-label="Ticket detail views"
-              class="flex flex-wrap border-b border-slate-200 bg-stone-50/80 px-3 pt-2.5 gap-1"
+              class="relative flex flex-wrap gap-x-5 gap-y-1 border-b border-[#2A2A2A]"
             >
               <button
                 id="subtab-ticket"
@@ -184,7 +183,7 @@
                 aria-selected="true"
                 aria-controls="subpanel-ticket"
                 tabindex="0"
-                class="rounded-t-lg border border-b-0 border-slate-200 bg-white px-3.5 py-2 text-xs sm:text-sm font-semibold text-slate-900 -mb-px focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 focus-visible:ring-offset-1"
+                class="min-h-11 py-2.5 font-mono text-xs sm:text-sm font-medium text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF5429]"
               >
                 Developer-Ready Ticket
               </button>
@@ -195,7 +194,7 @@
                 aria-selected="false"
                 aria-controls="subpanel-questions"
                 tabindex="-1"
-                class="rounded-t-lg border border-transparent px-3.5 py-2 text-xs sm:text-sm font-medium text-slate-600 hover:text-slate-900 -mb-px focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 focus-visible:ring-offset-1"
+                class="min-h-11 py-2.5 font-mono text-xs sm:text-sm font-medium text-[#A1A1AA] hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF5429]"
               >
                 Clarifying Questions &amp; Pushback
               </button>
@@ -206,49 +205,51 @@
                 aria-selected="false"
                 aria-controls="subpanel-decisions"
                 tabindex="-1"
-                class="rounded-t-lg border border-transparent px-3.5 py-2 text-xs sm:text-sm font-medium text-slate-600 hover:text-slate-900 -mb-px focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 focus-visible:ring-offset-1"
+                class="min-h-11 py-2.5 font-mono text-xs sm:text-sm font-medium text-[#A1A1AA] hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF5429]"
               >
                 How I Would Scope It
               </button>
+              <span id="subtab-indicator" class="tab-indicator" aria-hidden="true"></span>
             </div>
 
-            <div id="subpanel-ticket" role="tabpanel" aria-labelledby="subtab-ticket" class="p-5 sm:p-6"></div>
-            <div id="subpanel-questions" role="tabpanel" aria-labelledby="subtab-questions" hidden class="p-5 sm:p-6"></div>
-            <div id="subpanel-decisions" role="tabpanel" aria-labelledby="subtab-decisions" hidden class="p-5 sm:p-6"></div>
+            <div id="subpanel-ticket" role="tabpanel" aria-labelledby="subtab-ticket" class="pt-5"></div>
+            <div id="subpanel-questions" role="tabpanel" aria-labelledby="subtab-questions" hidden class="pt-5"></div>
+            <div id="subpanel-decisions" role="tabpanel" aria-labelledby="subtab-decisions" hidden class="pt-5"></div>
           </div>
         </div>
       </div>
 
       <!-- Bottom Panel: Live Interactive RICE Priority Board -->
-      <section aria-labelledby="rice-board-heading" class="rounded-xl border border-slate-200 bg-white p-5 sm:p-6 shadow-xs">
-        <div class="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+      <section aria-labelledby="rice-board-heading" class="px-4 py-10 sm:px-6 lg:px-8 bg-[#0D0D0D]">
+        <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <h2 id="rice-board-heading" class="text-lg font-semibold tracking-tight text-slate-900">
+            <p class="font-mono text-xs uppercase tracking-wider text-[#FF5429]">Interactive Prioritization Model</p>
+            <h2 id="rice-board-heading" class="mt-1 text-2xl sm:text-3xl font-normal tracking-tight text-white">
               Live RICE Priority Board
             </h2>
-            <p class="mt-1 text-sm text-slate-600">
-              Adjust Reach, Impact, Confidence, or Effort below. Items re-sort automatically by score:
-              <span class="font-medium text-slate-800">Score = (Reach &times; Impact &times; Confidence) / Effort</span>.
+            <p class="mt-1.5 text-sm text-[#A1A1AA]">
+              Adjust Reach, Impact, Confidence, or Effort below. Items glide automatically into rank order:
+              <span class="font-mono text-xs sm:text-sm text-white">Score = (Reach &times; Impact &times; Confidence) / Effort</span>.
             </p>
           </div>
           <button
             id="btn-reset-rice"
             type="button"
-            class="inline-flex shrink-0 items-center gap-1.5 self-start rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-xs sm:text-sm font-medium text-slate-800 hover:border-slate-400 hover:bg-stone-50 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 focus-visible:ring-offset-2"
+            class="inline-flex shrink-0 items-center gap-2 self-start min-h-11 border border-[#2A2A2A] bg-[#141414] px-4 py-2 font-mono text-xs sm:text-sm font-medium text-white hover:border-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF5429] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0D0D0D]"
           >
-            <svg class="h-4 w-4 text-slate-600" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+            <svg class="h-4 w-4 text-[#A1A1AA]" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
               <path fill-rule="evenodd" d="M15.312 11.424a5.5 5.5 0 01-9.201 2.466l-.312-.311h2.433a.75.75 0 000-1.5H3.989a.75.75 0 00-.75.75v4.242a.75.75 0 001.5 0v-2.43l.31.31a7 7 0 0011.712-3.138.75.75 0 00-1.449-.39zm1.23-3.723a.75.75 0 00.219-.53V2.929a.75.75 0 00-1.5 0V5.36l-.31-.31A7 7 0 003.239 8.188a.75.75 0 101.448.389A5.5 5.5 0 0113.89 6.11l.311.31h-2.432a.75.75 0 000 1.5h4.243a.75.75 0 00.53-.219z" clip-rule="evenodd" />
             </svg>
             <span>Reset Backlog to Defaults</span>
           </button>
         </div>
 
-        <p class="mt-4 rounded-lg border border-stone-200 bg-stone-50 px-4 py-3 text-sm leading-relaxed text-slate-700">
+        <p class="mt-5 border border-[#2A2A2A] bg-[#141414] px-4 py-3 text-sm leading-relaxed text-[#A1A1AA]">
           RICE is one prioritization model, not the whole decision. Compliance mandates, active revenue outages, and hard architectural dependencies override raw score.
         </p>
 
-        <!-- Desktop Column Header (hidden on mobile where cards stack) -->
-        <div class="mt-5 hidden lg:grid lg:grid-cols-12 lg:gap-4 border-b border-slate-200 pb-2.5 text-xs font-semibold uppercase tracking-wider text-slate-500">
+        <!-- Desktop Column Header -->
+        <div class="mt-6 hidden lg:grid lg:grid-cols-12 lg:gap-4 border-b border-[#2A2A2A] px-4 pb-2.5 font-mono text-xs uppercase tracking-wider text-[#71717A]">
           <div class="lg:col-span-4">Rank &amp; Scenario</div>
           <div class="lg:col-span-2">Reach</div>
           <div class="lg:col-span-2">Impact</div>
@@ -257,82 +258,84 @@
           <div class="lg:col-span-1 text-right">Score</div>
         </div>
 
-        <div id="rice-board-list" class="mt-3 space-y-3" aria-live="off"></div>
+        <div id="rice-board-list" class="mt-3 space-y-2.5" aria-live="off"></div>
         <p id="rice-announce" role="status" aria-live="polite" class="sr-only"></p>
       </section>
     </section>
 
-    <!-- TAB B: AI Triage Eval & Failure Analysis -->
-    <section id="panel-eval" role="tabpanel" aria-labelledby="tab-eval" hidden class="mt-6 space-y-6">
-      <!-- Intro & Summary Header (100% computed from eval_results.json) -->
-      <div class="rounded-xl border border-slate-200 bg-white p-5 sm:p-6 shadow-xs">
+    <!-- TAB B: AI Triage Eval & Failure Analysis (100% Dynamic from data/eval_results.json) -->
+    <section id="panel-eval" role="tabpanel" aria-labelledby="tab-eval" hidden class="px-4 py-8 sm:px-6 lg:px-8 space-y-8">
+      <!-- Intro & 4-Metric KPI Strip -->
+      <div class="border border-[#2A2A2A] bg-[#141414] p-5 sm:p-7">
         <div class="max-w-3xl">
-          <h2 class="text-xl font-semibold tracking-tight text-slate-900">AI Triage Eval &amp; Failure Analysis</h2>
-          <p id="eval-intro" class="mt-2 text-sm sm:text-base leading-relaxed text-slate-700"></p>
-          <p id="eval-baseline" class="mt-3 inline-flex items-center rounded-md border border-slate-200 bg-slate-50 px-3 py-1.5 text-sm font-semibold text-slate-900 tabular-nums"></p>
+          <p class="font-mono text-xs uppercase tracking-wider text-[#FF5429]">Offline Evaluation Explorer</p>
+          <h2 class="mt-1.5 text-2xl sm:text-3xl font-normal tracking-tight text-white">AI Triage Eval &amp; Failure Analysis</h2>
+          <p id="eval-intro" class="mt-2.5 text-sm sm:text-base leading-relaxed text-[#A1A1AA]"></p>
+          <p id="eval-baseline" class="mt-4 inline-flex items-center border border-[#FF5429]/60 bg-[#24120D] px-3.5 py-2 font-mono text-xs sm:text-sm font-medium text-[#FFB8A6] tabular-nums"></p>
         </div>
 
-        <!-- 4-Metric Summary Strip -->
-        <div id="eval-metrics-strip" class="mt-6 grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-4"></div>
+        <div id="eval-metrics-strip" class="mt-6 grid grid-cols-1 border border-[#2A2A2A] divide-y divide-[#2A2A2A] bg-[#0D0D0D] sm:grid-cols-2 lg:grid-cols-4 lg:divide-x lg:divide-y-0"></div>
       </div>
 
-      <!-- Diagnostic Failure Analysis Card -->
-      <section aria-labelledby="failure-analysis-heading" class="rounded-xl border border-slate-200 bg-white p-5 sm:p-6 shadow-xs">
-        <h3 id="failure-analysis-heading" class="text-base sm:text-lg font-semibold tracking-tight text-slate-900">
+      <!-- Diagnostic Failure Analysis -->
+      <section aria-labelledby="failure-analysis-heading" class="border border-[#2A2A2A] bg-[#141414] p-5 sm:p-7">
+        <p class="font-mono text-xs uppercase tracking-wider text-[#FF5429]">Failure Mode Breakdown</p>
+        <h3 id="failure-analysis-heading" class="mt-1 text-xl font-medium tracking-tight text-white">
           Diagnostic Failure Analysis
         </h3>
-        <div class="mt-3 space-y-2 text-sm leading-relaxed text-slate-700">
-          <p id="eval-summary-line" class="font-medium text-slate-900"></p>
-          <p id="eval-breakdown-line" class="tabular-nums text-slate-700"></p>
-          <p id="eval-next-steps" class="rounded-lg border border-stone-200 bg-stone-50 px-3.5 py-2.5 text-slate-800"></p>
+        <div class="mt-3 space-y-2.5 text-sm leading-relaxed text-[#A1A1AA]">
+          <p id="eval-summary-line" class="font-medium text-white"></p>
+          <p id="eval-breakdown-line" class="font-mono text-xs sm:text-sm tabular-nums text-[#D4D4D8]"></p>
+          <p id="eval-next-steps" class="border border-[#2A2A2A] bg-[#0D0D0D] px-4 py-3 text-[#E4E4E7]"></p>
         </div>
 
-        <div id="eval-failure-cards" class="mt-5 grid grid-cols-1 gap-4 md:grid-cols-2"></div>
+        <div id="eval-failure-cards" class="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2"></div>
       </section>
 
       <!-- Collapsible System Prompt & Run Notes -->
       <div class="space-y-3">
-        <details id="details-system-prompt" class="group rounded-xl border border-slate-200 bg-white shadow-xs">
-          <summary class="flex cursor-pointer items-center justify-between gap-3 px-5 py-4 text-sm font-semibold text-slate-900 hover:bg-stone-50/70 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 focus-visible:ring-offset-2">
+        <details id="details-system-prompt" class="group border border-[#2A2A2A] bg-[#141414]">
+          <summary class="flex cursor-pointer items-center justify-between gap-3 min-h-12 px-5 py-3.5 font-mono text-xs sm:text-sm font-medium text-white hover:bg-[#1A1A1A] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF5429]">
             <span id="system-prompt-heading">System Prompt</span>
-            <svg class="disclosure-chevron h-5 w-5 shrink-0 text-slate-500 transition-transform" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+            <svg class="disclosure-chevron h-5 w-5 shrink-0 text-[#A1A1AA] transition-transform" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
               <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
             </svg>
           </summary>
-          <div class="border-t border-slate-100 px-5 py-4">
-            <pre class="max-h-96 overflow-auto rounded-lg border border-slate-200 bg-slate-50 p-4 text-xs sm:text-sm leading-relaxed text-slate-800 whitespace-pre-wrap break-words"><code id="eval-system-prompt-code"></code></pre>
+          <div class="border-t border-[#2A2A2A] p-5 bg-[#0D0D0D]">
+            <pre class="max-h-96 overflow-auto border border-[#2A2A2A] bg-[#141414] p-4 font-mono text-xs sm:text-sm leading-relaxed text-[#D4D4D8] whitespace-pre-wrap break-words"><code id="eval-system-prompt-code"></code></pre>
           </div>
         </details>
 
-        <details id="details-run-notes" class="group rounded-xl border border-slate-200 bg-white shadow-xs">
-          <summary class="flex cursor-pointer items-center justify-between gap-3 px-5 py-4 text-sm font-semibold text-slate-900 hover:bg-stone-50/70 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 focus-visible:ring-offset-2">
+        <details id="details-run-notes" class="group border border-[#2A2A2A] bg-[#141414]">
+          <summary class="flex cursor-pointer items-center justify-between gap-3 min-h-12 px-5 py-3.5 font-mono text-xs sm:text-sm font-medium text-white hover:bg-[#1A1A1A] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF5429]">
             <span>How this was run and scored</span>
-            <svg class="disclosure-chevron h-5 w-5 shrink-0 text-slate-500 transition-transform" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+            <svg class="disclosure-chevron h-5 w-5 shrink-0 text-[#A1A1AA] transition-transform" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
               <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
             </svg>
           </summary>
-          <div id="eval-run-notes-body" class="border-t border-slate-100 px-5 py-4 space-y-5 text-sm leading-relaxed text-slate-700"></div>
+          <div id="eval-run-notes-body" class="border-t border-[#2A2A2A] bg-[#0D0D0D] p-5 space-y-5 text-sm leading-relaxed text-[#A1A1AA]"></div>
         </details>
       </div>
 
       <!-- Filterable Evaluation Explorer Table -->
-      <section aria-labelledby="eval-table-heading" class="rounded-xl border border-slate-200 bg-white p-5 sm:p-6 shadow-xs">
-        <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+      <section aria-labelledby="eval-table-heading" class="border border-[#2A2A2A] bg-[#141414] p-5 sm:p-7">
+        <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <h3 id="eval-table-heading" class="text-base sm:text-lg font-semibold tracking-tight text-slate-900">
+            <p class="font-mono text-xs uppercase tracking-wider text-[#FF5429]">Case-by-Case Inspection</p>
+            <h3 id="eval-table-heading" class="mt-1 text-xl font-medium tracking-tight text-white">
               Evaluation Explorer
             </h3>
-            <p class="mt-0.5 text-sm text-slate-600">Select any row to inspect the raw input, drafted markdown output, five rubric checks, and evaluator notes.</p>
+            <p class="mt-1 text-sm text-[#A1A1AA]">Select any row to inspect the raw input, drafted markdown output, five rubric checks, and evaluator notes.</p>
           </div>
-          <p id="eval-visible-count" class="text-xs font-medium text-slate-500 tabular-nums"></p>
+          <p id="eval-visible-count" class="font-mono text-xs uppercase tracking-wider text-[#A1A1AA] tabular-nums"></p>
         </div>
 
         <!-- Filter Pills -->
-        <div id="eval-filter-bar" role="group" aria-label="Filter evaluation cases" class="mt-4 flex flex-wrap gap-2"></div>
+        <div id="eval-filter-bar" role="group" aria-label="Filter evaluation cases" class="mt-5 flex flex-wrap gap-2"></div>
 
         <!-- Responsive Table / Accordion List -->
-        <div class="mt-4 border-t border-slate-200">
-          <div class="hidden md:grid md:grid-cols-12 md:gap-3 border-b border-slate-200 bg-stone-50/70 px-3 py-2.5 text-xs font-semibold uppercase tracking-wider text-slate-500">
+        <div class="mt-5 border border-[#2A2A2A] bg-[#0D0D0D]">
+          <div class="hidden md:grid md:grid-cols-12 md:gap-3 border-b border-[#2A2A2A] bg-[#141414] px-4 py-3 font-mono text-xs uppercase tracking-wider text-[#71717A]">
             <div class="md:col-span-2">Case</div>
             <div class="md:col-span-4">Raw Request</div>
             <div class="md:col-span-2">Expected</div>
@@ -340,13 +343,13 @@
             <div class="md:col-span-1 text-right">Checks</div>
             <div class="md:col-span-1 text-right">Result</div>
           </div>
-          <div id="eval-table-rows" class="divide-y divide-slate-200"></div>
+          <div id="eval-table-rows" class="divide-y divide-[#2A2A2A]"></div>
         </div>
       </section>
     </section>
   </main>
 
-  <footer id="site-footer" class="border-t border-slate-200 bg-white"></footer>
+  <footer id="site-footer" class="border-t border-[#2A2A2A] bg-[#0D0D0D]"></footer>
 
   <script src="../assets/shell.js" defer></script>
   <script>
@@ -372,14 +375,20 @@
       const state = {
         scenarios: [],
         activeScenarioId: null,
-        activeSubTab: 'ticket',
         riceMetrics: {},
         defaultRiceMetrics: {},
+        displayedScores: {},
+        scoreAnimFrames: {},
         riceCardNodes: new Map(),
+        topRankId: null,
         evalData: null,
         evalFilter: 'all',
         expandedEvalIds: new Set()
       };
+
+      function prefersReducedMotion() {
+        return Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+      }
 
       function esc(str) {
         return String(str == null ? '' : str)
@@ -401,17 +410,31 @@
 
       function ticketTypeChipClass(type) {
         if (type === 'Bug Ticket') {
-          return 'border-amber-200 bg-amber-50 text-amber-900';
+          return 'border-[#FDE68A]/50 bg-[#27210D] text-[#FDE68A]';
         }
         if (type === 'Tech Spike') {
-          return 'border-slate-300 bg-slate-100 text-slate-800';
+          return 'border-[#93C5FD]/50 bg-[#0F1E33] text-[#93C5FD]';
         }
-        return 'border-stone-300 bg-stone-100 text-slate-800';
+        return 'border-[#FF5429]/60 bg-[#24120D] text-[#FFB8A6]';
+      }
+
+      function triggerPanelSnap(el) {
+        if (!el || prefersReducedMotion()) return;
+        el.classList.remove('panel-snap');
+        void el.offsetWidth;
+        el.classList.add('panel-snap');
       }
 
       /* -------------------------------------------------------------
-         Keyboard & ARIA Tab Helpers
+         Keyboard, ARIA Tab Helpers & Sliding Accent Indicator
       ------------------------------------------------------------- */
+      function positionSubtabIndicator(activeTab) {
+        const indicator = document.getElementById('subtab-indicator');
+        if (!indicator || !activeTab) return;
+        indicator.style.width = activeTab.offsetWidth + 'px';
+        indicator.style.transform = 'translateX(' + activeTab.offsetLeft + 'px)';
+      }
+
       function setupTablist(tablistEl, onSelect) {
         const tabs = Array.from(tablistEl.querySelectorAll('[role="tab"]'));
         function activate(tab, moveFocus) {
@@ -423,6 +446,9 @@
             const panel = panelId ? document.getElementById(panelId) : null;
             if (panel) {
               panel.hidden = !isSelected;
+              if (isSelected) {
+                triggerPanelSnap(panel);
+              }
             }
           });
           if (moveFocus) {
@@ -458,9 +484,15 @@
         tabs.forEach(function (t) {
           const selected = t === activeTab;
           t.className = selected
-            ? 'rounded-lg bg-slate-900 px-4 py-2.5 text-left text-sm font-medium text-white shadow-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 focus-visible:ring-offset-2 sm:text-center'
-            : 'rounded-lg px-4 py-2.5 text-left text-sm font-medium text-slate-700 hover:bg-white/80 hover:text-slate-900 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 focus-visible:ring-offset-2 sm:text-center';
+            ? 'min-h-11 border border-[#FF5429] bg-[#FF5429] px-4 py-2 text-left font-mono text-xs sm:text-sm font-medium text-[#0D0D0D] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF5429] focus-visible:ring-offset-2 focus-visible:ring-offset-[#141414] sm:text-center'
+            : 'min-h-11 border border-[#2A2A2A] bg-[#0D0D0D] px-4 py-2 text-left font-mono text-xs sm:text-sm font-medium text-[#A1A1AA] hover:border-white hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF5429] focus-visible:ring-offset-2 focus-visible:ring-offset-[#141414] sm:text-center';
         });
+        if (activeTab && activeTab.id === 'tab-sandbox') {
+          const currentSub = document.querySelector('#ticket-subtablist [aria-selected="true"]');
+          window.requestAnimationFrame(function () {
+            positionSubtabIndicator(currentSub);
+          });
+        }
       }
 
       function styleSubTabs(activeTab) {
@@ -468,9 +500,10 @@
         tabs.forEach(function (t) {
           const selected = t === activeTab;
           t.className = selected
-            ? 'rounded-t-lg border border-b-0 border-slate-200 bg-white px-3.5 py-2 text-xs sm:text-sm font-semibold text-slate-900 -mb-px focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 focus-visible:ring-offset-1'
-            : 'rounded-t-lg border border-transparent px-3.5 py-2 text-xs sm:text-sm font-medium text-slate-600 hover:text-slate-900 -mb-px focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 focus-visible:ring-offset-1';
+            ? 'min-h-11 py-2.5 font-mono text-xs sm:text-sm font-medium text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF5429]'
+            : 'min-h-11 py-2.5 font-mono text-xs sm:text-sm font-medium text-[#A1A1AA] hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF5429]';
         });
+        positionSubtabIndicator(activeTab);
       }
 
       /* -------------------------------------------------------------
@@ -496,8 +529,8 @@
           const m = state.riceMetrics[item.id] || item.metrics;
           const scoreStr = formatRice(computeRice(m));
           const cardClass = isSelected
-            ? 'w-full text-left rounded-lg border-2 border-slate-900 bg-slate-50/90 p-3.5 shadow-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 focus-visible:ring-offset-2'
-            : 'w-full text-left rounded-lg border border-slate-200 bg-white p-3.5 hover:border-slate-300 hover:bg-stone-50/60 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 focus-visible:ring-offset-2';
+            ? 'relative w-full text-left border border-[#FF5429] bg-[#1A1A1A] p-4 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF5429] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0D0D0D]'
+            : 'relative w-full text-left border border-[#2A2A2A] bg-[#141414] p-4 hover:border-[#52525B] hover:bg-[#1A1A1A] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF5429] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0D0D0D]';
 
           return [
             '<button',
@@ -508,16 +541,17 @@
             '  tabindex="' + (isSelected ? '0' : '-1') + '"',
             '  class="' + cardClass + '"',
             '>',
+            isSelected ? '  <span class="absolute inset-y-0 left-0 w-0.5 bg-[#FF5429]" aria-hidden="true"></span>' : '',
             '  <div class="flex flex-wrap items-center justify-between gap-2">',
             '    <div class="flex flex-wrap items-center gap-1.5">',
-            '      <span class="text-xs font-semibold text-slate-900 tabular-nums">' + esc(item.id) + '</span>',
-            '      <span class="inline-flex items-center rounded border border-stone-300 bg-stone-100 px-1.5 py-0.5 text-xs font-medium text-slate-700">' + esc(item.badge || 'Sample') + '</span>',
-            '      <span class="inline-flex items-center rounded border px-1.5 py-0.5 text-xs font-medium ' + ticketTypeChipClass(item.ticket_type) + '">' + esc(item.ticket_type) + '</span>',
+            '      <span class="font-mono text-xs font-medium text-white tabular-nums">' + esc(item.id) + '</span>',
+            '      <span class="inline-flex items-center border border-[#2A2A2A] bg-[#0D0D0D] px-1.5 py-0.5 font-mono text-xs uppercase text-[#A1A1AA]">' + esc(item.badge || 'Sample') + '</span>',
+            '      <span class="inline-flex items-center border px-1.5 py-0.5 font-mono text-xs uppercase ' + ticketTypeChipClass(item.ticket_type) + '">' + esc(item.ticket_type) + '</span>',
             '    </div>',
-            '    <span data-inbox-score="' + esc(item.id) + '" class="text-xs font-semibold text-slate-900 tabular-nums">RICE ' + esc(scoreStr) + '</span>',
+            '    <span data-inbox-score="' + esc(item.id) + '" class="font-mono text-xs font-medium tabular-nums ' + (isSelected ? 'text-[#FF5429]' : 'text-white') + '">RICE ' + esc(scoreStr) + '</span>',
             '  </div>',
-            '  <p class="mt-1.5 text-xs font-medium text-slate-500">' + esc(item.source_channel) + '</p>',
-            '  <p class="mt-1.5 text-sm leading-snug text-slate-800">&ldquo;' + esc(item.raw_input) + '&rdquo;</p>',
+            '  <p class="mt-2 font-mono text-xs uppercase tracking-wider text-[#71717A]">' + esc(item.source_channel) + '</p>',
+            '  <p class="mt-1.5 text-sm leading-snug text-[#D4D4D8]">&ldquo;' + esc(item.raw_input) + '&rdquo;</p>',
             '</button>'
           ].join('\n');
         }).join('\n');
@@ -560,7 +594,9 @@
         document.getElementById('active-id').textContent = s.id;
         document.getElementById('active-sample-badge').textContent = s.badge || 'Sample';
         document.getElementById('active-channel').textContent = s.source_channel;
-        document.getElementById('active-type').textContent = s.ticket_type;
+        const activeTypeEl = document.getElementById('active-type');
+        activeTypeEl.textContent = s.ticket_type;
+        activeTypeEl.className = 'inline-flex items-center border px-2 py-0.5 font-mono text-xs uppercase ' + ticketTypeChipClass(s.ticket_type);
         document.getElementById('active-raw-input').textContent = s.raw_input;
 
         const copyBtnLabel = document.getElementById('copy-btn-label');
@@ -571,22 +607,25 @@
         renderTicketPanel(s);
         renderQuestionsPanel(s);
         renderDecisionsPanel(s);
+
+        const visibleSubPanel = document.querySelector('#subpanel-ticket:not([hidden]), #subpanel-questions:not([hidden]), #subpanel-decisions:not([hidden])');
+        triggerPanelSnap(visibleSubPanel);
       }
 
       function renderTicketPanel(s) {
         const panel = document.getElementById('subpanel-ticket');
         if (!panel) return;
 
-        const noteHtml = '<p class="mb-4 rounded-md border border-slate-200 bg-slate-50 px-3 py-2 text-xs leading-relaxed text-slate-500">Targets such as response times and row limits are left open on purpose. I would confirm them with Engineering in the Clarifying Questions step.</p>';
+        const noteHtml = '<p class="mb-5 border border-[#2A2A2A] bg-[#141414] px-3.5 py-2.5 text-xs leading-relaxed text-[#A1A1AA]">Targets such as response times and row limits are left open on purpose. I would confirm them with Engineering in the Clarifying Questions step.</p>';
 
         const headerHtml = noteHtml + '\n' + [
-          '<div class="border-b border-slate-100 pb-4">',
+          '<div class="border-b border-[#2A2A2A] pb-4">',
           '  <div class="flex flex-wrap items-center gap-2">',
-          '    <span class="text-xs font-semibold text-slate-600 tabular-nums">' + esc(s.id) + '</span>',
-          '    <span class="inline-flex items-center rounded border border-stone-300 bg-stone-100 px-2 py-0.5 text-xs font-medium text-slate-700">' + esc(s.badge || 'Sample') + '</span>',
-          '    <span class="inline-flex items-center rounded border px-2 py-0.5 text-xs font-medium ' + ticketTypeChipClass(s.ticket_type) + '">' + esc(s.ticket_type) + '</span>',
+          '    <span class="font-mono text-xs text-[#A1A1AA] tabular-nums">' + esc(s.id) + '</span>',
+          '    <span class="inline-flex items-center border border-[#2A2A2A] bg-[#141414] px-2 py-0.5 font-mono text-xs uppercase text-[#A1A1AA]">' + esc(s.badge || 'Sample') + '</span>',
+          '    <span class="inline-flex items-center border px-2 py-0.5 font-mono text-xs uppercase ' + ticketTypeChipClass(s.ticket_type) + '">' + esc(s.ticket_type) + '</span>',
           '  </div>',
-          '  <h3 class="mt-2.5 text-lg font-semibold tracking-tight text-slate-900">' + esc(s.title) + '</h3>',
+          '  <h3 class="mt-2.5 text-lg sm:text-xl font-medium tracking-tight text-white">' + esc(s.title) + '</h3>',
           '</div>'
         ].join('\n');
 
@@ -595,16 +634,16 @@
         if (s.ticket_type === 'User Story') {
           const story = s.story || {};
           const depsHtml = (s.dependencies || []).map(function (dep) {
-            return '<li class="flex items-start gap-2 text-sm leading-relaxed text-slate-800"><span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-slate-400" aria-hidden="true"></span><span>' + esc(dep) + '</span></li>';
+            return '<li class="flex items-start gap-2.5 text-sm leading-relaxed text-[#D4D4D8]"><span class="mt-2 h-1 w-1 shrink-0 bg-[#FF5429]" aria-hidden="true"></span><span>' + esc(dep) + '</span></li>';
           }).join('');
 
           /* Strict User Story AC rule: native numbered list of Scenarios with NO heading tags and NO bold on Scenario lines, nested lettered third-person Gherkin steps */
           const acHtml = (s.acceptance_criteria || []).map(function (ac) {
             const stepsHtml = (ac.steps || []).map(function (step) {
-              return '<li class="text-sm leading-relaxed text-slate-700">' + esc(step) + '</li>';
+              return '<li class="text-sm leading-relaxed text-[#A1A1AA]">' + esc(step) + '</li>';
             }).join('');
             return [
-              '<li class="text-sm font-normal leading-relaxed text-slate-900">',
+              '<li class="text-sm font-normal leading-relaxed text-white">',
               '  <span>Scenario: ' + esc(ac.scenario_name) + '</span>',
               '  <ol class="mt-1.5 list-none space-y-1 pl-5">' + stepsHtml + '</ol>',
               '</li>'
@@ -613,52 +652,52 @@
 
           const asArticle = /^[aeiou]/i.test(String(story.as_a || '').trim()) ? 'As an' : 'As a';
           bodyHtml = [
-            '<div class="mt-5 space-y-6 text-sm leading-relaxed text-slate-800">',
+            '<div class="mt-5 space-y-6 text-sm leading-relaxed text-[#D4D4D8]">',
             '  <div>',
-            '    <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">User Story</p>',
-            '    <div class="mt-2 rounded-lg border border-stone-200 bg-stone-50/70 p-4 space-y-1 text-sm leading-relaxed text-slate-800">',
-            '      <p><span class="font-medium text-slate-900">' + asArticle + '</span> ' + esc(story.as_a) + ',</p>',
-            '      <p><span class="font-medium text-slate-900">I want</span> ' + esc(story.i_want) + ',</p>',
-            '      <p><span class="font-medium text-slate-900">So that</span> ' + esc(story.so_that) + '.</p>',
+            '    <p class="font-mono text-xs uppercase tracking-wider text-[#71717A]">User Story</p>',
+            '    <div class="mt-2 border border-[#2A2A2A] bg-[#141414] p-4 space-y-1 text-sm leading-relaxed text-[#D4D4D8]">',
+            '      <p><span class="font-medium text-white">' + asArticle + '</span> ' + esc(story.as_a) + ',</p>',
+            '      <p><span class="font-medium text-white">I want</span> ' + esc(story.i_want) + ',</p>',
+            '      <p><span class="font-medium text-white">So that</span> ' + esc(story.so_that) + '.</p>',
             '    </div>',
             '  </div>',
             '  <div>',
-            '    <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Dependencies</p>',
-            '    <ul class="mt-2 space-y-1.5">' + depsHtml + '</ul>',
+            '    <p class="font-mono text-xs uppercase tracking-wider text-[#71717A]">Dependencies</p>',
+            '    <ul class="mt-2.5 space-y-1.5">' + depsHtml + '</ul>',
             '  </div>',
             '  <div>',
-            '    <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Acceptance Criteria</p>',
+            '    <p class="font-mono text-xs uppercase tracking-wider text-[#71717A]">Acceptance Criteria</p>',
             '    <ol class="mt-2.5 list-decimal space-y-4 pl-5">' + acHtml + '</ol>',
             '  </div>',
             '</div>'
           ].join('\n');
         } else if (s.ticket_type === 'Bug Ticket') {
-          /* Strict Bug Ticket rule: Severity, Reproduction Steps, Observed Behavior, Expected Behavior (1 summary sentence + bulleted technical list). Zero Acceptance Criteria, zero Gherkin. */
+          /* Strict Bug Ticket rule: Severity, Reproduction Steps, Observed Behavior, Expected Behavior (1 summary sentence + technical bullets). Zero Acceptance Criteria, zero Gherkin. */
           const reproHtml = (s.reproduction_steps || []).map(function (step) {
-            return '<li class="text-sm leading-relaxed text-slate-800">' + esc(step) + '</li>';
+            return '<li class="text-sm leading-relaxed text-[#D4D4D8]">' + esc(step) + '</li>';
           }).join('');
           const expected = s.expected_behavior || {};
           const techReqHtml = (expected.technical_requirements || []).map(function (req) {
-            return '<li class="text-sm leading-relaxed text-slate-800">' + esc(req) + '</li>';
+            return '<li class="text-sm leading-relaxed text-[#D4D4D8]">' + esc(req) + '</li>';
           }).join('');
 
           bodyHtml = [
-            '<div class="mt-5 space-y-6 text-sm leading-relaxed text-slate-800">',
-            '  <div class="rounded-lg border border-amber-200 bg-amber-50/70 px-4 py-3">',
-            '    <p class="text-xs font-semibold uppercase tracking-wider text-amber-900">Severity / Impact</p>',
-            '    <p class="mt-1 text-sm font-medium text-amber-950">' + esc(s.severity) + '</p>',
+            '<div class="mt-5 space-y-6 text-sm leading-relaxed text-[#D4D4D8]">',
+            '  <div class="border border-[#FDE68A]/50 bg-[#27210D] px-4 py-3">',
+            '    <p class="font-mono text-xs uppercase tracking-wider text-[#FDE68A]">Severity / Impact</p>',
+            '    <p class="mt-1 text-sm font-medium text-white">' + esc(s.severity) + '</p>',
             '  </div>',
             '  <div>',
-            '    <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Reproduction Steps</p>',
+            '    <p class="font-mono text-xs uppercase tracking-wider text-[#71717A]">Reproduction Steps</p>',
             '    <ol class="mt-2 list-none space-y-1.5">' + reproHtml + '</ol>',
             '  </div>',
             '  <div>',
-            '    <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Observed Behavior</p>',
-            '    <p class="mt-2 text-sm leading-relaxed text-slate-800">' + esc(s.observed_behavior) + '</p>',
+            '    <p class="font-mono text-xs uppercase tracking-wider text-[#71717A]">Observed Behavior</p>',
+            '    <p class="mt-2 text-sm leading-relaxed text-[#D4D4D8]">' + esc(s.observed_behavior) + '</p>',
             '  </div>',
             '  <div>',
-            '    <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Expected Behavior</p>',
-            '    <p class="mt-2 text-sm leading-relaxed text-slate-900">' + esc(expected.summary) + '</p>',
+            '    <p class="font-mono text-xs uppercase tracking-wider text-[#71717A]">Expected Behavior</p>',
+            '    <p class="mt-2 text-sm leading-relaxed text-white">' + esc(expected.summary) + '</p>',
             '    <ul class="mt-2.5 list-disc space-y-1.5 pl-5">' + techReqHtml + '</ul>',
             '  </div>',
             '</div>'
@@ -666,21 +705,21 @@
         } else if (s.ticket_type === 'Tech Spike') {
           /* Strict Tech Spike rule: Timebox, Research Objective, bulleted Verification / Acceptance Criteria. Zero Gherkin. */
           const deliverablesHtml = (s.acceptance_criteria || []).map(function (item) {
-            return '<li class="text-sm leading-relaxed text-slate-800">' + esc(item) + '</li>';
+            return '<li class="text-sm leading-relaxed text-[#D4D4D8]">' + esc(item) + '</li>';
           }).join('');
 
           bodyHtml = [
-            '<div class="mt-5 space-y-6 text-sm leading-relaxed text-slate-800">',
-            '  <div class="rounded-lg border border-slate-200 bg-slate-50 px-4 py-3">',
-            '    <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Timebox</p>',
-            '    <p class="mt-1 text-sm font-semibold text-slate-900">' + esc(s.timebox) + '</p>',
+            '<div class="mt-5 space-y-6 text-sm leading-relaxed text-[#D4D4D8]">',
+            '  <div class="border border-[#93C5FD]/50 bg-[#0F1E33] px-4 py-3">',
+            '    <p class="font-mono text-xs uppercase tracking-wider text-[#93C5FD]">Timebox</p>',
+            '    <p class="mt-1 text-sm font-medium text-white">' + esc(s.timebox) + '</p>',
             '  </div>',
             '  <div>',
-            '    <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Research Objective</p>',
-            '    <p class="mt-2 text-sm leading-relaxed text-slate-800">' + esc(s.research_objective) + '</p>',
+            '    <p class="font-mono text-xs uppercase tracking-wider text-[#71717A]">Research Objective</p>',
+            '    <p class="mt-2 text-sm leading-relaxed text-[#D4D4D8]">' + esc(s.research_objective) + '</p>',
             '  </div>',
             '  <div>',
-            '    <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Verification / Acceptance Criteria</p>',
+            '    <p class="font-mono text-xs uppercase tracking-wider text-[#71717A]">Verification / Acceptance Criteria</p>',
             '    <ul class="mt-2.5 list-disc space-y-1.5 pl-5">' + deliverablesHtml + '</ul>',
             '  </div>',
             '</div>'
@@ -698,20 +737,20 @@
           const isWorkaround = /^Pragmatic compromise/i.test(q);
           if (isWorkaround) {
             return [
-              '<li class="rounded-lg border-2 border-slate-300 bg-slate-50 p-4">',
-              '  <div class="flex items-center gap-2">',
-              '    <span class="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-slate-900 text-xs font-semibold text-white tabular-nums">' + (idx + 1) + '</span>',
-              '    <span class="text-xs font-semibold uppercase tracking-wider text-slate-700">Scope Pushback &amp; Interim Workaround</span>',
+              '<li class="border border-[#FF5429]/60 bg-[#24120D] p-4">',
+              '  <div class="flex items-center gap-2.5">',
+              '    <span class="inline-flex h-5 px-1.5 shrink-0 items-center justify-center bg-[#FF5429] font-mono text-xs font-semibold text-[#0D0D0D] tabular-nums">Q' + (idx + 1) + '</span>',
+              '    <span class="font-mono text-xs uppercase tracking-wider text-[#FFB8A6]">Scope Pushback &amp; Interim Workaround</span>',
               '  </div>',
-              '  <p class="mt-2 text-sm leading-relaxed text-slate-900">' + esc(q) + '</p>',
+              '  <p class="mt-2 text-sm leading-relaxed text-white">' + esc(q) + '</p>',
               '</li>'
             ].join('\n');
           }
           return [
-            '<li class="rounded-lg border border-stone-200 bg-white p-4">',
+            '<li class="border border-[#2A2A2A] bg-[#141414] p-4">',
             '  <div class="flex items-start gap-3">',
-            '    <span class="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-stone-200 text-xs font-semibold text-slate-800 tabular-nums">' + (idx + 1) + '</span>',
-            '    <p class="text-sm leading-relaxed text-slate-800">' + esc(q) + '</p>',
+            '    <span class="mt-0.5 inline-flex shrink-0 font-mono text-xs font-semibold text-[#FF5429] tabular-nums">Q' + (idx + 1) + '</span>',
+            '    <p class="text-sm leading-relaxed text-[#D4D4D8]">' + esc(q) + '</p>',
             '  </div>',
             '</li>'
           ].join('\n');
@@ -719,8 +758,8 @@
 
         panel.innerHTML = [
           '<div>',
-          '  <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Questions I would ask before sprint commitment</p>',
-          '  <ol class="mt-3.5 space-y-3 list-none">' + itemsHtml + '</ol>',
+          '  <p class="font-mono text-xs uppercase tracking-wider text-[#71717A]">Questions I would ask before sprint commitment</p>',
+          '  <ol class="mt-3.5 space-y-2.5 list-none">' + itemsHtml + '</ol>',
           '</div>'
         ].join('\n');
       }
@@ -734,30 +773,30 @@
           const match = entry.match(/^Before:\s*(.*?)\s*After:\s*(.*)$/);
           if (match) {
             return [
-              '<div class="rounded-lg border border-slate-200 bg-white overflow-hidden">',
-              '  <div class="border-b border-slate-100 bg-stone-50/70 px-4 py-3">',
-              '    <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">As requested</p>',
-              '    <p class="mt-1 text-sm leading-relaxed text-slate-700">' + esc(match[1]) + '</p>',
+              '<div class="border border-[#2A2A2A] bg-[#141414] overflow-hidden">',
+              '  <div class="border-b border-[#2A2A2A] bg-[#0D0D0D] px-4 py-3">',
+              '    <p class="font-mono text-xs uppercase tracking-wider text-[#71717A]">As requested</p>',
+              '    <p class="mt-1 text-sm leading-relaxed text-[#A1A1AA]">' + esc(match[1]) + '</p>',
               '  </div>',
               '  <div class="px-4 py-3">',
-              '    <p class="text-xs font-semibold uppercase tracking-wider text-slate-900">As I would scope it</p>',
-              '    <p class="mt-1 text-sm leading-relaxed text-slate-900">' + esc(match[2]) + '</p>',
+              '    <p class="font-mono text-xs uppercase tracking-wider text-[#A6F4C5]">As I would scope it</p>',
+              '    <p class="mt-1 text-sm leading-relaxed text-white">' + esc(match[2]) + '</p>',
               '  </div>',
               '</div>'
             ].join('\n');
           }
-          return '<div class="rounded-lg border border-slate-200 bg-white p-4 text-sm leading-relaxed text-slate-800">' + esc(entry) + '</div>';
+          return '<div class="border border-[#2A2A2A] bg-[#141414] p-4 text-sm leading-relaxed text-[#D4D4D8]">' + esc(entry) + '</div>';
         }).join('\n');
 
         panel.innerHTML = [
           '<div class="space-y-6">',
           '  <div>',
-          '    <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">How I would scope it (illustrative, invented sample)</p>',
+          '    <p class="font-mono text-xs uppercase tracking-wider text-[#71717A]">How I would scope it (illustrative, invented sample)</p>',
           '    <div class="mt-3 space-y-3">' + changesHtml + '</div>',
           '  </div>',
-          '  <div class="rounded-lg border border-stone-300 bg-stone-50 p-4">',
-          '    <p class="text-xs font-semibold uppercase tracking-wider text-slate-700">Out of Scope</p>',
-          '    <p class="mt-1.5 text-sm leading-relaxed text-slate-800">' + esc(log.out_of_scope || '') + '</p>',
+          '  <div class="border border-[#2A2A2A] bg-[#141414] p-4">',
+          '    <p class="font-mono text-xs uppercase tracking-wider text-[#FF5429]">Out of Scope</p>',
+          '    <p class="mt-1.5 text-sm leading-relaxed text-[#D4D4D8]">' + esc(log.out_of_scope || '') + '</p>',
           '  </div>',
           '</div>'
         ].join('\n');
@@ -880,12 +919,17 @@
           document.body.removeChild(ta);
         }
 
+        const btn = document.getElementById('btn-copy-markdown');
         const labelEl = document.getElementById('copy-btn-label');
         const statusEl = document.getElementById('copy-status');
         if (labelEl) {
           labelEl.textContent = copied ? 'Copied Markdown' : 'Copy failed';
+          if (btn && copied) {
+            btn.classList.add('border-[#FF5429]', 'text-[#FF5429]');
+          }
           window.setTimeout(function () {
             if (labelEl) labelEl.textContent = 'Copy ticket as Markdown';
+            if (btn) btn.classList.remove('border-[#FF5429]', 'text-[#FF5429]');
           }, 2200);
         }
         if (statusEl) {
@@ -896,7 +940,7 @@
       }
 
       /* -------------------------------------------------------------
-         Live Interactive RICE Priority Board
+         Live Interactive RICE Priority Board with FLIP + Score Easing
       ------------------------------------------------------------- */
       function getSortedScenarios() {
         return state.scenarios.slice().sort(function (a, b) {
@@ -909,11 +953,54 @@
         });
       }
 
+      function animateScoreDisplay(id, targetScore, card) {
+        const prev = state.displayedScores[id];
+        const mobileEl = card.querySelector('[data-score-mobile]');
+        const desktopEl = card.querySelector('[data-score-desktop]');
+        const inboxScore = document.querySelector('[data-inbox-score="' + id + '"]');
+
+        if (state.scoreAnimFrames[id]) {
+          window.cancelAnimationFrame(state.scoreAnimFrames[id]);
+          state.scoreAnimFrames[id] = null;
+        }
+
+        if (prefersReducedMotion() || prev == null || Math.abs(targetScore - prev) < 0.05) {
+          state.displayedScores[id] = targetScore;
+          const exactStr = formatRice(targetScore);
+          if (mobileEl) mobileEl.textContent = exactStr;
+          if (desktopEl) desktopEl.textContent = exactStr;
+          if (inboxScore) inboxScore.textContent = 'RICE ' + exactStr;
+          return;
+        }
+
+        const start = performance.now();
+        const duration = 170;
+        const from = prev;
+
+        function tick(now) {
+          const t = Math.min(1, (now - start) / duration);
+          const eased = 1 - Math.pow(1 - t, 3);
+          const cur = from + (targetScore - from) * eased;
+          const str = formatRice(t >= 1 ? targetScore : cur);
+          if (mobileEl) mobileEl.textContent = str;
+          if (desktopEl) desktopEl.textContent = str;
+          if (inboxScore) inboxScore.textContent = 'RICE ' + str;
+          if (t < 1) {
+            state.scoreAnimFrames[id] = window.requestAnimationFrame(tick);
+          } else {
+            state.displayedScores[id] = targetScore;
+            state.scoreAnimFrames[id] = null;
+          }
+        }
+
+        state.scoreAnimFrames[id] = window.requestAnimationFrame(tick);
+      }
+
       function createRiceCard(s) {
         const m = state.riceMetrics[s.id];
         const card = document.createElement('article');
         card.dataset.riceId = s.id;
-        card.className = 'rounded-xl border border-slate-200 bg-white p-4 transition-colors';
+        card.className = 'border border-[#2A2A2A] bg-[#141414] p-4 transition-colors';
 
         const impactOptionsHtml = IMPACT_OPTIONS.map(function (opt) {
           const selected = Math.abs(opt.value - m.impact) < 1e-6 ? ' selected' : '';
@@ -925,71 +1012,73 @@
         const impactId = 'rice-impact-' + s.id;
         const confId = 'rice-conf-' + s.id;
         const effortId = 'rice-effort-' + s.id;
+        const scoreStr = formatRice(computeRice(m));
+        state.displayedScores[s.id] = computeRice(m);
 
         card.innerHTML = [
           '<div class="grid grid-cols-1 gap-4 lg:grid-cols-12 lg:items-center">',
           '  <!-- Rank & Meta -->',
           '  <div class="lg:col-span-4">',
           '    <div class="flex items-start justify-between gap-3">',
-          '      <div class="flex items-start gap-2.5 min-w-0">',
-          '        <span data-rank-badge class="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-slate-900 text-xs font-semibold text-white tabular-nums">#1</span>',
+          '      <div class="flex items-start gap-3 min-w-0">',
+          '        <span data-rank-badge class="mt-0.5 inline-flex h-6 min-w-7 px-1.5 shrink-0 items-center justify-center bg-white font-mono text-xs font-semibold text-[#0D0D0D] tabular-nums">#1</span>',
           '        <div class="min-w-0">',
           '          <div class="flex flex-wrap items-center gap-1.5">',
-          '            <span class="text-xs font-semibold text-slate-900 tabular-nums">' + esc(s.id) + '</span>',
-          '            <span class="inline-flex items-center rounded border border-stone-300 bg-stone-100 px-1.5 py-0.5 text-xs font-medium text-slate-700">' + esc(s.badge || 'Sample') + '</span>',
-          '            <span class="inline-flex items-center rounded border px-1.5 py-0.5 text-xs font-medium ' + ticketTypeChipClass(s.ticket_type) + '">' + esc(s.ticket_type) + '</span>',
+          '            <span class="font-mono text-xs font-medium text-white tabular-nums">' + esc(s.id) + '</span>',
+          '            <span class="inline-flex items-center border border-[#2A2A2A] bg-[#0D0D0D] px-1.5 py-0.5 font-mono text-xs uppercase text-[#A1A1AA]">' + esc(s.badge || 'Sample') + '</span>',
+          '            <span class="inline-flex items-center border px-1.5 py-0.5 font-mono text-xs uppercase ' + ticketTypeChipClass(s.ticket_type) + '">' + esc(s.ticket_type) + '</span>',
           '          </div>',
-          '          <button type="button" data-select-from-rice="' + esc(s.id) + '" class="mt-1 text-left text-sm font-medium text-slate-900 hover:underline underline-offset-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 focus-visible:ring-offset-2 rounded-sm">',
+          '          <button type="button" data-select-from-rice="' + esc(s.id) + '" class="mt-1.5 text-left text-sm font-medium text-white hover:text-[#FF5429] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF5429]">',
           '            ' + esc(s.title.replace(/^\[SAMPLE-\d+\]\s*/, '')),
           '          </button>',
           '        </div>',
           '      </div>',
           '      <!-- Mobile Score Badge -->',
           '      <div class="text-right lg:hidden shrink-0">',
-          '        <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">RICE</p>',
-          '        <p data-score-mobile class="text-lg font-semibold text-slate-900 tabular-nums">' + esc(formatRice(computeRice(m))) + '</p>',
+          '        <p class="font-mono text-xs uppercase tracking-wider text-[#71717A]">RICE</p>',
+          '        <p data-score-mobile class="font-mono text-xl font-medium text-white tabular-nums">' + esc(scoreStr) + '</p>',
           '      </div>',
           '    </div>',
           '  </div>',
           '',
           '  <!-- Reach Slider -->',
           '  <div class="lg:col-span-2">',
-          '    <div class="flex items-center justify-between text-xs">',
-          '      <label for="' + reachId + '" class="font-medium text-slate-600">Reach</label>',
-          '      <span data-reach-val class="font-semibold text-slate-900 tabular-nums">' + esc(m.reach) + ' / qtr</span>',
+          '    <div class="flex items-center justify-between font-mono text-xs">',
+          '      <label for="' + reachId + '" class="uppercase text-[#71717A]">Reach</label>',
+          '      <span data-reach-val class="text-white tabular-nums">' + esc(m.reach) + ' / qtr</span>',
           '    </div>',
-          '    <input id="' + reachId + '" data-metric="reach" type="range" min="50" max="1000" step="25" value="' + esc(m.reach) + '" class="rice-slider mt-1.5">',
+          '    <input id="' + reachId + '" data-metric="reach" type="range" min="50" max="1000" step="25" value="' + esc(m.reach) + '" class="rice-slider">',
           '  </div>',
           '',
           '  <!-- Impact Select -->',
           '  <div class="lg:col-span-2">',
-          '    <label for="' + impactId + '" class="block text-xs font-medium text-slate-600">Impact</label>',
-          '    <select id="' + impactId + '" data-metric="impact" class="mt-1 w-full rounded-md border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-900 tabular-nums focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 focus-visible:ring-offset-1">',
+          '    <label for="' + impactId + '" class="block font-mono text-xs uppercase text-[#71717A]">Impact</label>',
+          '    <select id="' + impactId + '" data-metric="impact" class="swiss-select mt-1.5 w-full min-h-10 px-2.5 py-1.5 font-mono text-xs tabular-nums">',
           '      ' + impactOptionsHtml,
           '    </select>',
           '  </div>',
           '',
           '  <!-- Confidence Slider -->',
           '  <div class="lg:col-span-1">',
-          '    <div class="flex items-center justify-between text-xs">',
-          '      <label for="' + confId + '" class="font-medium text-slate-600">Conf.</label>',
-          '      <span data-conf-val class="font-semibold text-slate-900 tabular-nums">' + esc(confPct) + '%</span>',
+          '    <div class="flex items-center justify-between font-mono text-xs">',
+          '      <label for="' + confId + '" class="uppercase text-[#71717A]">Conf.</label>',
+          '      <span data-conf-val class="text-white tabular-nums">' + esc(confPct) + '%</span>',
           '    </div>',
-          '    <input id="' + confId + '" data-metric="confidence" type="range" min="50" max="100" step="5" value="' + esc(confPct) + '" class="rice-slider mt-1.5">',
+          '    <input id="' + confId + '" data-metric="confidence" type="range" min="50" max="100" step="5" value="' + esc(confPct) + '" class="rice-slider">',
           '  </div>',
           '',
           '  <!-- Effort Slider -->',
           '  <div class="lg:col-span-2">',
-          '    <div class="flex items-center justify-between text-xs">',
-          '      <label for="' + effortId + '" class="font-medium text-slate-600">Effort</label>',
-          '      <span data-effort-val class="font-semibold text-slate-900 tabular-nums">' + esc(m.effort.toFixed(1)) + ' wk</span>',
+          '    <div class="flex items-center justify-between font-mono text-xs">',
+          '      <label for="' + effortId + '" class="uppercase text-[#71717A]">Effort</label>',
+          '      <span data-effort-val class="text-white tabular-nums">' + esc(m.effort.toFixed(1)) + ' wk</span>',
           '    </div>',
-          '    <input id="' + effortId + '" data-metric="effort" type="range" min="0.5" max="5" step="0.5" value="' + esc(m.effort) + '" class="rice-slider mt-1.5">',
+          '    <input id="' + effortId + '" data-metric="effort" type="range" min="0.5" max="5" step="0.5" value="' + esc(m.effort) + '" class="rice-slider">',
           '  </div>',
           '',
           '  <!-- Desktop Score -->',
           '  <div class="hidden lg:block lg:col-span-1 text-right">',
-          '    <p data-score-desktop class="text-lg font-semibold text-slate-900 tabular-nums">' + esc(formatRice(computeRice(m))) + '</p>',
+          '    <p data-score-desktop class="font-mono text-xl font-medium text-white tabular-nums">' + esc(scoreStr) + '</p>',
           '  </div>',
           '</div>'
         ].join('\n');
@@ -997,7 +1086,7 @@
         card.querySelector('[data-select-from-rice]').addEventListener('click', function () {
           selectScenario(s.id, false);
           const rawCard = document.getElementById('active-raw-card');
-          if (rawCard) rawCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          if (rawCard) rawCard.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'nearest' });
         });
 
         card.querySelectorAll('[data-metric]').forEach(function (control) {
@@ -1020,10 +1109,10 @@
       function highlightActiveRiceRow() {
         state.riceCardNodes.forEach(function (card, id) {
           const isActive = id === state.activeScenarioId;
-          card.classList.toggle('border-slate-900', isActive);
-          card.classList.toggle('bg-slate-50/70', isActive);
-          card.classList.toggle('border-slate-200', !isActive);
-          card.classList.toggle('bg-white', !isActive);
+          card.classList.toggle('border-[#FF5429]', isActive);
+          card.classList.toggle('bg-[#1A1A1A]', isActive);
+          card.classList.toggle('border-[#2A2A2A]', !isActive);
+          card.classList.toggle('bg-[#141414]', !isActive);
         });
       }
 
@@ -1057,21 +1146,48 @@
         const orderChanged = currentOrder.length !== nextOrder.length ||
           nextOrder.some(function (id, i) { return currentOrder[i] !== id; });
 
+        const prevTopId = state.topRankId;
+        const newTopId = sorted.length > 0 ? sorted[0].id : null;
+        state.topRankId = newTopId;
+
+        // First (capture positions for FLIP)
+        const firstRects = new Map();
+        if (orderChanged && !prefersReducedMotion()) {
+          state.riceCardNodes.forEach(function (card, id) {
+            firstRects.set(id, card.getBoundingClientRect().top);
+          });
+        }
+
         sorted.forEach(function (s, idx) {
           const m = state.riceMetrics[s.id];
-          const scoreStr = formatRice(computeRice(m));
+          const score = computeRice(m);
           const card = state.riceCardNodes.get(s.id);
+          const isRankOne = idx === 0;
           if (card) {
-            card.querySelector('[data-rank-badge]').textContent = '#' + (idx + 1);
+            const rankBadge = card.querySelector('[data-rank-badge]');
+            rankBadge.textContent = '#' + (idx + 1);
+            rankBadge.className = isRankOne
+              ? 'mt-0.5 inline-flex h-6 min-w-7 px-1.5 shrink-0 items-center justify-center bg-[#FF5429] font-mono text-xs font-semibold text-[#0D0D0D] tabular-nums'
+              : 'mt-0.5 inline-flex h-6 min-w-7 px-1.5 shrink-0 items-center justify-center bg-white font-mono text-xs font-semibold text-[#0D0D0D] tabular-nums';
+
             card.querySelector('[data-reach-val]').textContent = m.reach + ' / qtr';
             card.querySelector('[data-conf-val]').textContent = Math.round(m.confidence * 100) + '%';
             card.querySelector('[data-effort-val]').textContent = m.effort.toFixed(1) + ' wk';
-            card.querySelector('[data-score-mobile]').textContent = scoreStr;
-            card.querySelector('[data-score-desktop]').textContent = scoreStr;
-          }
-          const inboxScore = document.querySelector('[data-inbox-score="' + s.id + '"]');
-          if (inboxScore) {
-            inboxScore.textContent = 'RICE ' + scoreStr;
+
+            const scoreDesktop = card.querySelector('[data-score-desktop]');
+            const scoreMobile = card.querySelector('[data-score-mobile]');
+            scoreDesktop.className = 'font-mono text-xl font-medium tabular-nums ' + (isRankOne ? 'text-[#FF5429]' : 'text-white');
+            scoreMobile.className = 'font-mono text-xl font-medium tabular-nums ' + (isRankOne ? 'text-[#FF5429]' : 'text-white');
+
+            if (isRankOne && prevTopId && prevTopId !== newTopId && !prefersReducedMotion()) {
+              scoreDesktop.classList.remove('score-flash');
+              scoreMobile.classList.remove('score-flash');
+              void scoreDesktop.offsetWidth;
+              scoreDesktop.classList.add('score-flash');
+              scoreMobile.classList.add('score-flash');
+            }
+
+            animateScoreDisplay(s.id, score, card);
           }
         });
 
@@ -1081,9 +1197,31 @@
             const card = state.riceCardNodes.get(s.id);
             if (card) listEl.appendChild(card);
           });
+
+          // Last, Invert, Play (smooth FLIP glide)
+          if (firstRects.size > 0 && !prefersReducedMotion()) {
+            state.riceCardNodes.forEach(function (card, id) {
+              const oldTop = firstRects.get(id);
+              const newTop = card.getBoundingClientRect().top;
+              const deltaY = oldTop - newTop;
+              if (Math.abs(deltaY) > 1) {
+                card.style.transition = 'none';
+                card.style.transform = 'translateY(' + deltaY + 'px)';
+              }
+            });
+            void listEl.offsetHeight;
+            state.riceCardNodes.forEach(function (card) {
+              if (card.style.transform) {
+                card.style.transition = 'transform 320ms cubic-bezier(0.22, 1, 0.36, 1), border-color 180ms ease, background-color 180ms ease';
+                card.style.transform = 'translateY(0)';
+              }
+            });
+          }
+
           if (focused && typeof focused.focus === 'function') {
             focused.focus({ preventScroll: true });
           }
+
           const announceEl = document.getElementById('rice-announce');
           if (announceEl && sorted.length > 0) {
             announceEl.textContent = 'Backlog re-ranked. Top priority is ' + sorted[0].id + ' with score ' + formatRice(computeRice(state.riceMetrics[sorted[0].id])) + '.';
@@ -1154,46 +1292,42 @@
         state.evalData = data;
         const stats = computeEvalStats(data);
 
-        // Update Tab B button label dynamically with total case count
         const tabEvalBtn = document.getElementById('tab-eval');
         if (tabEvalBtn) {
           tabEvalBtn.textContent = 'AI Triage Eval & Failure Analysis (' + stats.total + ' sample requests)';
         }
 
-        // Intro & Baseline Strip (all figures computed dynamically)
         document.getElementById('eval-intro').textContent =
           'I ran ' + stats.total + ' sample requests, fictional composites modeled on common triage patterns, through a local model with my ticket prompt. Each draft was checked against five rules. Here are the results and what I would change next.';
 
         document.getElementById('eval-baseline').textContent =
           'Baseline run: ' + stats.passed + ' of ' + stats.total + ' drafts passed all five checks (' + stats.passPct + '%).';
 
-        // 4-Metric Summary Strip
         const modelFull = String(data.model_tested || '');
         const modelShort = modelFull.split(' (')[0] || modelFull;
         const promptLabel = 'prompt ' + String(data.prompt_version || '');
 
         const metricsStrip = document.getElementById('eval-metrics-strip');
         metricsStrip.innerHTML = [
-          '<div class="rounded-lg border border-stone-200 bg-stone-50/70 p-4">',
-          '  <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Total cases</p>',
-          '  <p class="mt-1.5 text-2xl font-semibold text-slate-900 tabular-nums">' + esc(stats.total) + '</p>',
+          '<div class="p-4 sm:p-5">',
+          '  <p class="font-mono text-xs uppercase tracking-wider text-[#71717A]">Total cases</p>',
+          '  <p class="mt-2 font-mono text-2xl sm:text-3xl font-normal text-white tabular-nums">' + esc(stats.total) + '</p>',
           '</div>',
-          '<div class="rounded-lg border border-stone-200 bg-stone-50/70 p-4">',
-          '  <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Overall pass rate</p>',
-          '  <p class="mt-1.5 text-lg sm:text-xl font-semibold text-slate-900 tabular-nums">' + esc(stats.passed + ' of ' + stats.total + ' passed (' + stats.passPct + '%)') + '</p>',
+          '<div class="p-4 sm:p-5 border-t-2 border-t-[#FF5429] lg:border-t-0">',
+          '  <p class="font-mono text-xs uppercase tracking-wider text-[#FF5429]">Overall pass rate</p>',
+          '  <p class="mt-2 font-mono text-lg sm:text-xl font-medium text-white tabular-nums">' + esc(stats.passed + ' of ' + stats.total + ' passed (' + stats.passPct + '%)') + '</p>',
           '</div>',
-          '<div class="rounded-lg border border-stone-200 bg-stone-50/70 p-4">',
-          '  <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Checks per case</p>',
-          '  <p class="mt-1.5 text-2xl font-semibold text-slate-900 tabular-nums">' + esc(stats.checkCount) + '</p>',
+          '<div class="p-4 sm:p-5">',
+          '  <p class="font-mono text-xs uppercase tracking-wider text-[#71717A]">Checks per case</p>',
+          '  <p class="mt-2 font-mono text-2xl sm:text-3xl font-normal text-white tabular-nums">' + esc(stats.checkCount) + '</p>',
           '</div>',
-          '<div class="rounded-lg border border-stone-200 bg-stone-50/70 p-4" title="' + esc(modelFull) + '">',
-          '  <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Model and prompt</p>',
-          '  <p class="mt-1.5 text-base font-semibold text-slate-900">' + esc(modelShort) + '</p>',
-          '  <p class="mt-0.5 text-xs font-medium text-slate-600">' + esc(promptLabel) + '</p>',
+          '<div class="p-4 sm:p-5" title="' + esc(modelFull) + '">',
+          '  <p class="font-mono text-xs uppercase tracking-wider text-[#71717A]">Model and prompt</p>',
+          '  <p class="mt-2 font-mono text-base font-medium text-white">' + esc(modelShort) + '</p>',
+          '  <p class="mt-0.5 font-mono text-xs text-[#A1A1AA]">' + esc(promptLabel) + '</p>',
           '</div>'
         ].join('\n');
 
-        // Diagnostic Failure Analysis Copy (summary, dynamic by-type breakdown, next steps)
         document.getElementById('eval-summary-line').textContent =
           'A low pass rate shows where an AI draft still needs a product owner\'s review: invented details, bug format and ticket type.';
 
@@ -1206,29 +1340,26 @@
         document.getElementById('eval-next-steps').textContent =
           'Add a bug format example, turn unknowns into questions, route unknown-cause issues to a spike, then rerun the same ' + stats.total + ' cases.';
 
-        // Failure Pattern Cards (rendered directly from data.failure_patterns in file order)
         const failureCardsEl = document.getElementById('eval-failure-cards');
         const patterns = Array.isArray(data.failure_patterns) ? data.failure_patterns : [];
         failureCardsEl.innerHTML = patterns.map(function (fp) {
           return [
-            '<article class="rounded-lg border border-slate-200 bg-stone-50/50 p-4 flex flex-col justify-between gap-3">',
+            '<article class="border border-[#2A2A2A] bg-[#0D0D0D] p-4 sm:p-5 flex flex-col justify-between gap-3 hover:border-[#404040] transition-colors">',
             '  <div>',
             '    <div class="flex flex-wrap items-center justify-between gap-2">',
-            '      <span class="text-xs font-semibold text-slate-500 tabular-nums">' + esc(fp.pattern_id) + '</span>',
-            '      <span class="inline-flex items-center rounded-md border border-slate-200 bg-white px-2 py-0.5 text-xs font-medium text-slate-700">' + esc(fp.target_metric) + '</span>',
+            '      <span class="font-mono text-xs font-medium text-[#FF5429] tabular-nums">' + esc(fp.pattern_id) + '</span>',
+            '      <span class="inline-flex items-center border border-[#2A2A2A] bg-[#141414] px-2 py-0.5 font-mono text-xs text-[#D4D4D8]">' + esc(fp.target_metric) + '</span>',
             '    </div>',
-            '    <h4 class="mt-2 text-sm font-semibold text-slate-900">' + esc(fp.name) + '</h4>',
-            '    <p class="mt-1.5 text-sm leading-relaxed text-slate-700">' + esc(fp.description) + '</p>',
+            '    <h4 class="mt-2.5 text-sm sm:text-base font-medium text-white">' + esc(fp.name) + '</h4>',
+            '    <p class="mt-1.5 text-sm leading-relaxed text-[#A1A1AA]">' + esc(fp.description) + '</p>',
             '  </div>',
             '</article>'
           ].join('\n');
         }).join('\n');
 
-        // Collapsible System Prompt
         document.getElementById('system-prompt-heading').textContent = 'System Prompt (' + promptLabel + ')';
         document.getElementById('eval-system-prompt-code').textContent = data.system_prompt || '';
 
-        // Collapsible "How this was run and scored" (all strings from sources, scoring_rules, model_tested)
         const runNotesBody = document.getElementById('eval-run-notes-body');
         const sourcesHtml = (Array.isArray(data.sources) ? data.sources : []).map(function (line) {
           return '<li>' + esc(line) + '</li>';
@@ -1241,24 +1372,24 @@
         const sections = [];
         sections.push([
           '<div>',
-          '  <h4 class="text-xs font-semibold uppercase tracking-wider text-slate-500">Sources &amp; Provenance</h4>',
-          '  <ul class="mt-2 list-disc space-y-1.5 pl-5">' + sourcesHtml + '</ul>',
+          '  <h4 class="font-mono text-xs uppercase tracking-wider text-[#FF5429]">Sources &amp; Provenance</h4>',
+          '  <ul class="mt-2 list-disc space-y-1.5 pl-5 text-[#D4D4D8]">' + sourcesHtml + '</ul>',
           '</div>'
         ].join('\n'));
 
         if (rulesArr.length > 0) {
           sections.push([
             '<div>',
-            '  <h4 class="text-xs font-semibold uppercase tracking-wider text-slate-500">Scoring Rules</h4>',
-            '  <ul class="mt-2 list-disc space-y-1.5 pl-5">' + rulesHtml + '</ul>',
+            '  <h4 class="font-mono text-xs uppercase tracking-wider text-[#FF5429]">Scoring Rules</h4>',
+            '  <ul class="mt-2 list-disc space-y-1.5 pl-5 text-[#D4D4D8]">' + rulesHtml + '</ul>',
             '</div>'
           ].join('\n'));
         }
 
         sections.push([
           '<div>',
-          '  <h4 class="text-xs font-semibold uppercase tracking-wider text-slate-500">Model Tested</h4>',
-          '  <p class="mt-1.5 rounded-lg border border-stone-200 bg-stone-50 px-3.5 py-2.5 text-sm text-slate-800">' + esc(modelFull) + '</p>',
+          '  <h4 class="font-mono text-xs uppercase tracking-wider text-[#FF5429]">Model Tested</h4>',
+          '  <p class="mt-2 border border-[#2A2A2A] bg-[#141414] px-3.5 py-2.5 font-mono text-xs sm:text-sm text-[#D4D4D8]">' + esc(modelFull) + '</p>',
           '</div>'
         ].join('\n'));
 
@@ -1284,13 +1415,13 @@
         bar.innerHTML = filters.map(function (f) {
           const active = state.evalFilter === f.key;
           const cls = active
-            ? 'inline-flex items-center gap-1.5 rounded-full bg-slate-900 px-3.5 py-2 sm:py-1.5 min-h-11 sm:min-h-9 text-xs sm:text-sm font-medium text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 focus-visible:ring-offset-2'
-            : 'inline-flex items-center gap-1.5 rounded-full border border-slate-300 bg-white px-3.5 py-2 sm:py-1.5 min-h-11 sm:min-h-9 text-xs sm:text-sm font-medium text-slate-700 hover:border-slate-400 hover:bg-stone-50 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 focus-visible:ring-offset-2';
+            ? 'inline-flex items-center gap-1.5 min-h-11 sm:min-h-9 border border-[#FF5429] bg-[#FF5429] px-3.5 py-2 sm:py-1.5 font-mono text-xs sm:text-sm font-medium text-[#0D0D0D] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF5429] focus-visible:ring-offset-2 focus-visible:ring-offset-[#141414]'
+            : 'inline-flex items-center gap-1.5 min-h-11 sm:min-h-9 border border-[#2A2A2A] bg-[#0D0D0D] px-3.5 py-2 sm:py-1.5 font-mono text-xs sm:text-sm font-medium text-[#A1A1AA] hover:border-white hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF5429] focus-visible:ring-offset-2 focus-visible:ring-offset-[#141414]';
 
           return [
             '<button type="button" data-eval-filter="' + esc(f.key) + '" aria-pressed="' + (active ? 'true' : 'false') + '" class="' + cls + '">',
             '  <span>' + esc(f.label) + '</span>',
-            '  <span class="tabular-nums opacity-80">(' + esc(f.count) + ')</span>',
+            '  <span class="tabular-nums opacity-85">(' + esc(f.count) + ')</span>',
             '</button>'
           ].join('');
         }).join('\n');
@@ -1335,7 +1466,7 @@
         }
 
         if (filtered.length === 0) {
-          container.innerHTML = '<p class="py-6 text-center text-sm text-slate-500">No cases match this filter.</p>';
+          container.innerHTML = '<p class="py-6 text-center text-sm text-[#A1A1AA]">No cases match this filter.</p>';
           return;
         }
 
@@ -1346,8 +1477,8 @@
             return acc + (rec.scores[k] === 1 ? 1 : 0);
           }, 0);
           const passBadgeClass = rec.overall_pass
-            ? 'border-emerald-200 bg-emerald-50 text-emerald-900'
-            : 'border-stone-300 bg-stone-100 text-slate-700';
+            ? 'border-[#A6F4C5]/50 bg-[#0B2618] text-[#A6F4C5]'
+            : 'border-[#FCA5A5]/45 bg-[#2A1215] text-[#FCA5A5]';
           const passLabel = rec.overall_pass ? 'Pass' : 'Fail';
           const typeMismatch = rec.expected_type !== rec.predicted_type;
 
@@ -1355,76 +1486,80 @@
             const val = rec.scores[k];
             const ok = val === 1;
             const chipCls = ok
-              ? 'border-emerald-200 bg-emerald-50 text-emerald-900'
-              : 'border-amber-200 bg-amber-50 text-amber-900';
+              ? 'border-[#A6F4C5]/50 bg-[#0B2618] text-[#A6F4C5]'
+              : 'border-[#FDE68A]/50 bg-[#27210D] text-[#FDE68A]';
             return [
-              '<div class="rounded-lg border border-slate-200 bg-white p-2.5">',
-              '  <p class="text-xs font-medium text-slate-500">' + esc(CHECK_LABELS[k] || k) + '</p>',
-              '  <div class="mt-1 flex items-center justify-between">',
-              '    <span class="text-xs font-mono text-slate-600">' + esc(k) + '</span>',
-              '    <span class="inline-flex items-center rounded border px-1.5 py-0.5 text-xs font-semibold tabular-nums ' + chipCls + '">' + esc(val) + '</span>',
+              '<div class="border border-[#2A2A2A] bg-[#0D0D0D] p-2.5">',
+              '  <p class="text-xs font-medium text-[#A1A1AA]">' + esc(CHECK_LABELS[k] || k) + '</p>',
+              '  <div class="mt-1.5 flex items-center justify-between gap-2">',
+              '    <span class="font-mono text-xs text-[#71717A] truncate">' + esc(k) + '</span>',
+              '    <span class="inline-flex items-center border px-1.5 py-0.5 font-mono text-xs font-semibold tabular-nums ' + chipCls + '">' + esc(val) + '</span>',
               '  </div>',
               '</div>'
             ].join('\n');
           }).join('\n');
 
           return [
-            '<div class="bg-white">',
+            '<div class="bg-[#0D0D0D]">',
             '  <button',
             '    type="button"',
             '    data-eval-toggle="' + esc(rec.eval_id) + '"',
             '    aria-expanded="' + (expanded ? 'true' : 'false') + '"',
             '    aria-controls="drawer-' + esc(rec.eval_id) + '"',
-            '    class="w-full px-3 py-3.5 text-left hover:bg-stone-50/80 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-slate-900"',
+            '    class="w-full px-4 py-3.5 text-left hover:bg-[#141414] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#FF5429]"',
             '  >',
             '    <div class="grid grid-cols-1 gap-2 md:grid-cols-12 md:items-center md:gap-3">',
             '      <div class="flex items-center justify-between md:col-span-2 md:justify-start md:gap-2">',
             '        <div class="flex items-center gap-2">',
-            '          <svg class="h-4 w-4 shrink-0 text-slate-400 transition-transform ' + (expanded ? 'rotate-90 text-slate-900' : '') + '" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M7.21 14.77a.75.75 0 01.02-1.06L11.168 10 7.23 6.29a.75.75 0 111.04-1.08l4.5 4.25a.75.75 0 010 1.08l-4.5 4.25a.75.75 0 01-1.06-.02z" clip-rule="evenodd" /></svg>',
-            '          <span class="text-sm font-semibold text-slate-900 tabular-nums">' + esc(rec.eval_id) + '</span>',
+            '          <svg data-chevron class="h-4 w-4 shrink-0 transition-transform ' + (expanded ? 'rotate-90 text-[#FF5429]' : 'text-[#71717A]') + '" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M7.21 14.77a.75.75 0 01.02-1.06L11.168 10 7.23 6.29a.75.75 0 111.04-1.08l4.5 4.25a.75.75 0 010 1.08l-4.5 4.25a.75.75 0 01-1.06-.02z" clip-rule="evenodd" /></svg>',
+            '          <span class="font-mono text-sm font-medium text-white tabular-nums">' + esc(rec.eval_id) + '</span>',
             '        </div>',
             '        <div class="flex items-center gap-2 md:hidden">',
-            '          <span class="text-xs font-medium text-slate-600 tabular-nums">' + esc(passedChecks + '/' + scoreKeys.length) + '</span>',
-            '          <span class="inline-flex items-center rounded-full border px-2 py-0.5 text-xs font-semibold ' + passBadgeClass + '">' + esc(passLabel) + '</span>',
+            '          <span class="font-mono text-xs text-[#A1A1AA] tabular-nums">' + esc(passedChecks + '/' + scoreKeys.length) + '</span>',
+            '          <span class="inline-flex items-center border px-2 py-0.5 font-mono text-xs uppercase ' + passBadgeClass + '">' + esc(passLabel) + '</span>',
             '        </div>',
             '      </div>',
             '      <div class="md:col-span-4">',
-            '        <p class="text-sm text-slate-700 line-clamp-2">' + esc(rec.raw_input) + '</p>',
+            '        <p class="text-sm text-[#D4D4D8] line-clamp-2">' + esc(rec.raw_input) + '</p>',
             '      </div>',
             '      <div class="flex flex-wrap items-center gap-2 text-xs md:contents">',
             '        <div class="md:col-span-2">',
-            '          <span class="md:hidden font-medium text-slate-500">Expected: </span>',
-            '          <span class="inline-flex items-center rounded border px-2 py-0.5 text-xs font-medium ' + ticketTypeChipClass(rec.expected_type) + '">' + esc(rec.expected_type) + '</span>',
+            '          <span class="md:hidden font-mono text-[#71717A]">Expected: </span>',
+            '          <span class="inline-flex items-center border px-2 py-0.5 font-mono text-xs uppercase ' + ticketTypeChipClass(rec.expected_type) + '">' + esc(rec.expected_type) + '</span>',
             '        </div>',
             '        <div class="md:col-span-2">',
-            '          <span class="md:hidden font-medium text-slate-500">Predicted: </span>',
-            '          <span class="inline-flex items-center rounded border px-2 py-0.5 text-xs font-medium ' + (typeMismatch ? 'border-amber-300 bg-amber-50 text-amber-900' : ticketTypeChipClass(rec.predicted_type)) + '">' + esc(rec.predicted_type) + '</span>',
+            '          <span class="md:hidden font-mono text-[#71717A]">Predicted: </span>',
+            '          <span class="inline-flex items-center border px-2 py-0.5 font-mono text-xs uppercase ' + (typeMismatch ? 'border-[#FDE68A]/50 bg-[#27210D] text-[#FDE68A]' : ticketTypeChipClass(rec.predicted_type)) + '">' + esc(rec.predicted_type) + '</span>',
             '        </div>',
             '      </div>',
             '      <div class="hidden md:block md:col-span-1 text-right">',
-            '        <span class="text-sm font-medium text-slate-800 tabular-nums">' + esc(passedChecks + '/' + scoreKeys.length) + '</span>',
+            '        <span class="font-mono text-sm text-[#D4D4D8] tabular-nums">' + esc(passedChecks + '/' + scoreKeys.length) + '</span>',
             '      </div>',
             '      <div class="hidden md:block md:col-span-1 text-right">',
-            '        <span class="inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold ' + passBadgeClass + '">' + esc(passLabel) + '</span>',
+            '        <span class="inline-flex items-center border px-2 py-0.5 font-mono text-xs uppercase ' + passBadgeClass + '">' + esc(passLabel) + '</span>',
             '      </div>',
             '    </div>',
             '  </button>',
-            '  <div id="drawer-' + esc(rec.eval_id) + '"' + (expanded ? '' : ' hidden') + ' class="border-t border-slate-100 bg-stone-50/70 px-4 py-5 sm:px-6 space-y-5">',
-            '    <div>',
-            '      <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Raw Input</p>',
-            '      <p class="mt-1.5 rounded-lg border border-stone-200 bg-white p-3.5 text-sm leading-relaxed text-slate-900">' + esc(rec.raw_input) + '</p>',
-            '    </div>',
-            '    <div>',
-            '      <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Five Binary Rubric Scores</p>',
-            '      <div class="mt-2 grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-5">' + scoresGridHtml + '</div>',
-            '    </div>',
-            '    <div>',
-            '      <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Evaluator Notes</p>',
-            '      <p class="mt-1.5 rounded-lg border border-stone-200 bg-white p-3.5 text-sm leading-relaxed text-slate-800">' + esc(rec.evaluator_notes) + '</p>',
-            '    </div>',
-            '    <div>',
-            '      <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Model Output</p>',
-            '      <pre class="mt-1.5 max-h-96 overflow-auto rounded-lg border border-slate-200 bg-white p-4 text-xs sm:text-sm leading-relaxed text-slate-800 whitespace-pre-wrap break-words">' + esc(rec.model_output) + '</pre>',
+            '  <div id="drawer-' + esc(rec.eval_id) + '" class="drawer-shell" data-open="' + (expanded ? 'true' : 'false') + '">',
+            '    <div class="drawer-inner">',
+            '      <div class="border-t border-[#2A2A2A] bg-[#141414] px-4 py-5 sm:px-6 space-y-5">',
+            '        <div>',
+            '          <p class="font-mono text-xs uppercase tracking-wider text-[#FF5429]">Raw Input</p>',
+            '          <p class="mt-1.5 border border-[#2A2A2A] bg-[#0D0D0D] p-3.5 text-sm leading-relaxed text-white">' + esc(rec.raw_input) + '</p>',
+            '        </div>',
+            '        <div>',
+            '          <p class="font-mono text-xs uppercase tracking-wider text-[#FF5429]">Five Binary Rubric Scores</p>',
+            '          <div class="mt-2 grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-5">' + scoresGridHtml + '</div>',
+            '        </div>',
+            '        <div>',
+            '          <p class="font-mono text-xs uppercase tracking-wider text-[#FF5429]">Evaluator Notes</p>',
+            '          <p class="mt-1.5 border border-[#2A2A2A] bg-[#0D0D0D] p-3.5 text-sm leading-relaxed text-[#D4D4D8]">' + esc(rec.evaluator_notes) + '</p>',
+            '        </div>',
+            '        <div>',
+            '          <p class="font-mono text-xs uppercase tracking-wider text-[#FF5429]">Model Output</p>',
+            '          <pre class="mt-1.5 max-h-96 overflow-auto border border-[#2A2A2A] bg-[#0D0D0D] p-4 font-mono text-xs sm:text-sm leading-relaxed text-[#D4D4D8] whitespace-pre-wrap break-words">' + esc(rec.model_output) + '</pre>',
+            '        </div>',
+            '      </div>',
             '    </div>',
             '  </div>',
             '</div>'
@@ -1434,14 +1569,23 @@
         container.querySelectorAll('[data-eval-toggle]').forEach(function (btn) {
           btn.addEventListener('click', function () {
             const id = btn.dataset.evalToggle;
-            if (state.expandedEvalIds.has(id)) {
-              state.expandedEvalIds.delete(id);
-            } else {
+            const willOpen = !state.expandedEvalIds.has(id);
+            if (willOpen) {
               state.expandedEvalIds.add(id);
+            } else {
+              state.expandedEvalIds.delete(id);
             }
-            renderEvalRows();
-            const updatedBtn = container.querySelector('[data-eval-toggle="' + id + '"]');
-            if (updatedBtn) updatedBtn.focus();
+            btn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+            const chevron = btn.querySelector('[data-chevron]');
+            if (chevron) {
+              chevron.classList.toggle('rotate-90', willOpen);
+              chevron.classList.toggle('text-[#FF5429]', willOpen);
+              chevron.classList.toggle('text-[#71717A]', !willOpen);
+            }
+            const drawer = document.getElementById('drawer-' + id);
+            if (drawer) {
+              drawer.setAttribute('data-open', willOpen ? 'true' : 'false');
+            }
           });
         });
       }
@@ -1472,6 +1616,15 @@
         syncTriageSteps();
         setupTablist(document.getElementById('primary-tablist'), stylePrimaryTabs);
         setupTablist(document.getElementById('ticket-subtablist'), styleSubTabs);
+
+        const initialSubTab = document.querySelector('#ticket-subtablist [aria-selected="true"]');
+        window.requestAnimationFrame(function () {
+          positionSubtabIndicator(initialSubTab);
+        });
+        window.addEventListener('resize', function () {
+          const cur = document.querySelector('#ticket-subtablist [aria-selected="true"]');
+          positionSubtabIndicator(cur);
+        });
 
         document.getElementById('btn-copy-markdown').addEventListener('click', copyActiveTicketMarkdown);
         document.getElementById('btn-reset-rice').addEventListener('click', resetRiceDefaults);
@@ -1509,7 +1662,6 @@
             };
           });
 
-          // Preselect SAMPLE-101 on initial page load
           const defaultScenario = state.scenarios.find(function (s) { return s.id === 'SAMPLE-101'; }) || state.scenarios[0];
           state.activeScenarioId = defaultScenario ? defaultScenario.id : null;
 
@@ -1521,7 +1673,7 @@
           console.error('Error initializing Triage Sandbox:', err);
           const inbox = document.getElementById('scenario-inbox');
           if (inbox) {
-            inbox.innerHTML = '<p class="text-sm text-amber-900">Unable to load triage data. Please verify local static server paths.</p>';
+            inbox.innerHTML = '<p class="text-sm text-[#FDE68A]">Unable to load triage data. Please verify local static server paths.</p>';
           }
         }
       }

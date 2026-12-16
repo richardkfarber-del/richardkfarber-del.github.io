@@ -39,22 +39,25 @@
 
     const navLinkClass = function (isActive) {
       return isActive
-        ? 'inline-flex items-center rounded-md bg-slate-900 px-3 py-1.5 text-sm font-medium text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 focus-visible:ring-offset-2'
-        : 'inline-flex items-center rounded-md px-3 py-1.5 text-sm font-medium text-slate-700 hover:bg-stone-100 hover:text-slate-900 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 focus-visible:ring-offset-2';
+        ? 'inline-flex items-center min-h-10 border border-white bg-white px-4 py-1.5 font-mono text-xs font-medium text-[#0D0D0D] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF5429] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0D0D0D]'
+        : 'inline-flex items-center min-h-10 border border-[#2A2A2A] bg-[#0D0D0D] px-4 py-1.5 font-mono text-xs font-medium text-[#E4E4E7] hover:border-white hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF5429] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0D0D0D]';
     };
 
     header.innerHTML = [
-      '<a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-50 focus:rounded-md focus:bg-slate-900 focus:px-3 focus:py-2 focus:text-sm focus:font-medium focus:text-white focus:outline-none focus:ring-2 focus:ring-slate-900 focus:ring-offset-2">Skip to main content</a>',
-      '<div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3.5 sm:px-6 lg:px-8">',
-      '  <a href="' + escapeHtml(homeUrl) + '" class="text-sm sm:text-base font-semibold tracking-tight text-slate-900 hover:text-slate-700 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 focus-visible:ring-offset-2 rounded-sm">',
-      '    ' + escapeHtml(site.display_title),
-      '  </a>',
-      '  <nav aria-label="Primary navigation" class="flex flex-wrap items-center gap-1.5 sm:gap-2">',
+      '<a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-50 focus:border focus:border-[#FF5429] focus:bg-[#FF5429] focus:px-3 focus:py-2 focus:font-mono focus:text-xs focus:font-medium focus:text-[#0D0D0D] focus:outline-none">Skip to main content</a>',
+      '<div class="mx-auto grid max-w-7xl grid-cols-1 items-center gap-3 px-4 py-3.5 sm:px-6 md:grid-cols-12 lg:px-8">',
+      '  <div class="flex items-center justify-between gap-4 md:col-span-5">',
+      '    <a href="' + escapeHtml(homeUrl) + '" class="text-sm sm:text-base font-medium tracking-tight text-white hover:text-[#FF5429] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF5429] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0D0D0D]">',
+      '      ' + escapeHtml(site.display_title),
+      '    </a>',
+      '    <span class="hidden sm:inline-block font-mono text-xs uppercase tracking-widest text-[#71717A] tabular-nums">INDEX // 2026</span>',
+      '  </div>',
+      '  <nav aria-label="Primary navigation" class="flex flex-wrap items-center gap-2 md:col-span-7 md:justify-end">',
       '    <a href="' + escapeHtml(homeUrl) + '" class="' + navLinkClass(currentPage === 'home') + '"' + (currentPage === 'home' ? ' aria-current="page"' : '') + '>Home</a>',
       '    <a href="' + escapeHtml(triageUrl) + '" class="' + navLinkClass(currentPage === 'triage') + '"' + (currentPage === 'triage' ? ' aria-current="page"' : '') + '>Triage Sandbox</a>',
-      '    <a href="' + escapeHtml(resumeUrl) + '" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 rounded-md border border-slate-300 bg-white px-3 py-1.5 text-sm font-medium text-slate-800 hover:border-slate-400 hover:bg-stone-50 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 focus-visible:ring-offset-2">',
+      '    <a href="' + escapeHtml(resumeUrl) + '" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 min-h-10 border border-[#2A2A2A] bg-[#0D0D0D] px-4 py-1.5 font-mono text-xs font-medium text-[#E4E4E7] hover:border-white hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF5429] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0D0D0D]">',
       '      <span>Resume (PDF)</span>',
-      '      <svg class="h-3.5 w-3.5 text-slate-500" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.22 14.78a.75.75 0 001.06 0l7.22-7.22v5.69a.75.75 0 001.5 0v-7.5a.75.75 0 00-.75-.75h-7.5a.75.75 0 000 1.5h5.69l-7.22 7.22a.75.75 0 000 1.06z" clip-rule="evenodd" /></svg>',
+      '      <svg class="h-3.5 w-3.5 text-[#A1A1AA]" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.22 14.78a.75.75 0 001.06 0l7.22-7.22v5.69a.75.75 0 001.5 0v-7.5a.75.75 0 00-.75-.75h-7.5a.75.75 0 000 1.5h5.69l-7.22 7.22a.75.75 0 000 1.06z" clip-rule="evenodd" /></svg>',
       '    </a>',
       '  </nav>',
       '</div>'
@@ -67,16 +70,16 @@
 
     const links = site.links || {};
     const resumeUrl = resolvePath(links.resume_pdf);
-    const linkClass = 'inline-flex items-center min-h-11 text-sm font-medium text-slate-700 underline decoration-slate-300 underline-offset-4 hover:text-slate-900 hover:decoration-slate-900 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 focus-visible:ring-offset-2 rounded-sm';
+    const linkClass = 'inline-flex items-center min-h-11 font-mono text-xs sm:text-sm font-medium text-white underline decoration-[#52525B] underline-offset-4 hover:text-[#FF5429] hover:decoration-[#FF5429] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF5429] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0D0D0D]';
 
     footer.innerHTML = [
-      '<div class="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8">',
-      '  <div class="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">',
-      '    <div>',
-      '      <p class="text-sm font-semibold text-slate-900">' + escapeHtml(site.display_title) + '</p>',
-      '      <p class="mt-1 text-sm text-slate-600">' + escapeHtml(site.provenance) + '</p>',
+      '<div class="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">',
+      '  <div class="grid grid-cols-1 gap-6 md:grid-cols-12 md:items-center">',
+      '    <div class="md:col-span-6">',
+      '      <p class="text-sm font-medium text-white">' + escapeHtml(site.display_title) + '</p>',
+      '      <p class="mt-1.5 text-sm leading-relaxed text-[#A1A1AA]">' + escapeHtml(site.provenance) + '</p>',
       '    </div>',
-      '    <nav aria-label="Footer links" class="flex flex-wrap items-center gap-x-5 gap-y-2">',
+      '    <nav aria-label="Footer links" class="flex flex-wrap items-center gap-x-6 gap-y-1 md:col-span-6 md:justify-end">',
       '      <a href="' + escapeHtml(links.linkedin || '#') + '" target="_blank" rel="noopener noreferrer" class="' + linkClass + '">LinkedIn</a>',
       '      <a href="' + escapeHtml(links.github || '#') + '" target="_blank" rel="noopener noreferrer" class="' + linkClass + '">GitHub</a>',
       '      <a href="' + escapeHtml(resumeUrl) + '" target="_blank" rel="noopener noreferrer" class="' + linkClass + '">Resume (PDF)</a>',
@@ -94,8 +97,8 @@
     const sandboxBtn = document.getElementById('hero-sandbox-link');
     const projectsGrid = document.getElementById('projects-grid');
 
-    if (titleEl && site.display_title) {
-      titleEl.textContent = site.display_title;
+    if (titleEl && site.owner_name) {
+      titleEl.textContent = site.owner_name;
     }
     if (taglineEl && site.tagline) {
       taglineEl.textContent = site.tagline;
@@ -111,31 +114,71 @@
       projectsGrid.innerHTML = site.projects.map(function (project) {
         const projectUrl = resolvePath(project.path);
         const tagsHtml = (project.tags || []).map(function (tag) {
-          return '<span class="inline-flex items-center rounded-md border border-stone-200 bg-stone-50 px-2.5 py-1 text-xs font-medium text-slate-700">' + escapeHtml(tag) + '</span>';
+          return '<span class="inline-flex items-center border border-[#2A2A2A] bg-[#1A1A1A] px-2.5 py-1 font-mono text-xs text-[#A1A1AA]">' + escapeHtml(tag) + '</span>';
         }).join('');
 
         return [
-          '<article class="rounded-xl border border-slate-200 bg-white p-6 sm:p-8 shadow-xs transition-shadow hover:shadow-sm">',
-          '  <div class="flex flex-wrap items-center justify-between gap-3">',
-          '    <span class="inline-flex items-center rounded-full border border-slate-200 bg-slate-100 px-2.5 py-0.5 text-xs font-medium text-slate-700 capitalize">' + escapeHtml(project.status || 'active') + '</span>',
-          '    <span class="text-xs font-medium text-slate-500">Interactive Static App</span>',
+          '<article data-tilt-surface class="tilt-card border border-[#2A2A2A] bg-[#141414] p-6 sm:p-7 flex flex-col gap-5 hover:border-[#404040]">',
+          '  <header class="relative z-10 flex flex-wrap items-center justify-between gap-3 border-b border-[#2A2A2A] pb-3.5">',
+          '    <span role="status" class="inline-flex items-center gap-1.5 border border-[#A6F4C5]/50 bg-[#0B2618] px-2.5 py-1 font-mono text-xs uppercase tracking-wider text-[#A6F4C5]">',
+          '      <span class="h-1.5 w-1.5 bg-[#A6F4C5]" aria-hidden="true"></span>',
+          '      <span>' + escapeHtml(project.status || 'active') + '</span>',
+          '    </span>',
+          '    <span class="font-mono text-xs uppercase tracking-wider text-[#A1A1AA]">Interactive Static App</span>',
+          '  </header>',
+          '  <div class="relative z-10 flex flex-col gap-2.5">',
+          '    <h3 class="text-xl sm:text-2xl font-medium tracking-tight text-white">',
+          '      <a href="' + escapeHtml(projectUrl) + '" class="hover:text-[#FF5429] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF5429] focus-visible:ring-offset-2 focus-visible:ring-offset-[#141414]">' + escapeHtml(project.title) + '</a>',
+          '    </h3>',
+          '    <p class="max-w-prose text-sm sm:text-base leading-relaxed text-[#A1A1AA]">' + escapeHtml(project.summary) + '</p>',
           '  </div>',
-          '  <h3 class="mt-4 text-xl font-semibold tracking-tight text-slate-900">',
-          '    <a href="' + escapeHtml(projectUrl) + '" class="hover:underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 focus-visible:ring-offset-2 rounded-sm">' + escapeHtml(project.title) + '</a>',
-          '  </h3>',
-          '  <p class="mt-3 text-sm sm:text-base leading-relaxed text-slate-700">' + escapeHtml(project.summary) + '</p>',
-          '  <div class="mt-5 flex flex-wrap gap-2">' + tagsHtml + '</div>',
-          '  <div class="mt-6 pt-5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-4">',
-          '    <p class="text-sm text-slate-600">Includes four triage scenarios, a live RICE priority board, and an offline AI evaluation explorer.</p>',
-          '    <a href="' + escapeHtml(projectUrl) + '" class="inline-flex items-center gap-2 rounded-lg bg-slate-900 px-4 py-2.5 text-sm font-medium text-white hover:bg-slate-800 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 focus-visible:ring-offset-2">',
+          '  <div class="relative z-10 flex flex-wrap gap-2">' + tagsHtml + '</div>',
+          '  <footer class="relative z-10 flex flex-wrap items-center justify-between gap-4 border-t border-[#2A2A2A] pt-5">',
+          '    <span class="text-sm text-[#A1A1AA]">Includes four triage scenarios, a live RICE priority board, and an offline AI evaluation explorer.</span>',
+          '    <a href="' + escapeHtml(projectUrl) + '" class="inline-flex items-center gap-2 min-h-11 border border-[#FF5429] bg-[#FF5429] px-5 py-2.5 font-mono text-xs sm:text-sm font-medium text-[#0D0D0D] hover:bg-[#FF6B45] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF5429] focus-visible:ring-offset-2 focus-visible:ring-offset-[#141414]">',
           '      <span>Open the triage sandbox</span>',
           '      <svg class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M3 10a.75.75 0 01.75-.75h10.638L10.23 5.29a.75.75 0 111.04-1.08l5.5 5.25a.75.75 0 010 1.08l-5.5 5.25a.75.75 0 11-1.04-1.08l4.158-3.96H3.75A.75.75 0 013 10z" clip-rule="evenodd" /></svg>',
           '    </a>',
-          '  </div>',
+          '  </footer>',
           '</article>'
         ].join('\n');
       }).join('\n');
     }
+  }
+
+  /* Restrained 2.5D tilt + cursor hairline sheen for cards marked [data-tilt-surface] */
+  function attachTiltListeners() {
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      return;
+    }
+    if (window.matchMedia && window.matchMedia('(pointer: coarse)').matches) {
+      return;
+    }
+    document.querySelectorAll('[data-tilt-surface]').forEach(function (card) {
+      if (card.dataset.tiltBound === '1') return;
+      card.dataset.tiltBound = '1';
+      const maxDeg = Number(card.dataset.tiltMax || 3.2);
+
+      card.addEventListener('pointermove', function (e) {
+        const rect = card.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        const px = (e.clientX - rect.left) / rect.width;
+        const py = (e.clientY - rect.top) / rect.height;
+        const ry = (px - 0.5) * (maxDeg * 2);
+        const rx = (0.5 - py) * (maxDeg * 2);
+        card.style.setProperty('--rx', rx.toFixed(2) + 'deg');
+        card.style.setProperty('--ry', ry.toFixed(2) + 'deg');
+        card.style.setProperty('--mx', Math.round(px * 100) + '%');
+        card.style.setProperty('--my', Math.round(py * 100) + '%');
+        card.style.setProperty('--glow-opacity', '1');
+      });
+
+      card.addEventListener('pointerleave', function () {
+        card.style.setProperty('--rx', '0deg');
+        card.style.setProperty('--ry', '0deg');
+        card.style.setProperty('--glow-opacity', '0');
+      });
+    });
   }
 
   async function initShell() {
@@ -151,16 +194,19 @@
       if (currentPage === 'home') {
         hydrateLanding(site);
       }
+      attachTiltListeners();
       window.PortfolioSite = site;
       document.dispatchEvent(new CustomEvent('portfolio:site-loaded', { detail: site }));
     } catch (err) {
       console.error('Shell initialization error:', err);
+      attachTiltListeners();
     }
   }
 
   window.PortfolioShell = {
     resolvePath: resolvePath,
-    escapeHtml: escapeHtml
+    escapeHtml: escapeHtml,
+    attachTiltListeners: attachTiltListeners
   };
 
   if (document.readyState === 'loading') {

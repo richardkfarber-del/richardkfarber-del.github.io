@@ -5,116 +5,378 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Richard Farber | Product Owner</title>
   <meta name="description" content="Richard Farber | Product Owner. I turn messy stakeholder requests into clear tickets, and I test where AI drafts fall short.">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230f172a'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-family='sans-serif' font-size='14' font-weight='600'%3ERF%3C/text%3E%3C/svg%3E">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230d0d0d'/%3E%3Crect x='1' y='1' width='30' height='30' fill='none' stroke='%232a2a2a' stroke-width='2'/%3E%3Crect x='23' y='5' width='4' height='4' fill='%23ff5429'/%3E%3Ctext x='46%25' y='58%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-family='monospace' font-size='13' font-weight='600'%3ERF%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="./assets/styles.css">
 </head>
-<body data-base-path="." data-page="home" class="bg-slate-50 text-slate-800 antialiased selection:bg-slate-900 selection:text-white">
-  <header id="site-header" class="sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur-xs"></header>
+<body data-base-path="." data-page="home" class="bg-[#0D0D0D] text-white antialiased selection:bg-[#FF5429] selection:text-[#0D0D0D]">
+  <header id="site-header" class="sticky top-0 z-30 border-b border-[#2A2A2A] bg-[#0D0D0D]/95 backdrop-blur-xs"></header>
 
-  <main id="main-content">
-    <section class="border-b border-slate-200 bg-white">
-      <div class="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
-        <div class="max-w-3xl">
-          <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Product Ownership Portfolio</p>
-          <h1 id="hero-title" class="mt-3 text-3xl font-semibold tracking-tight text-slate-900 sm:text-5xl">
-            Richard Farber | Product Owner
+  <main id="main-content" class="mx-auto w-full max-w-7xl flex-1">
+    <div class="grid grid-cols-1 lg:grid-cols-12 min-h-[calc(100vh-140px)]">
+
+      <!-- Left Pinned Editorial Pane (45%) -->
+      <aside class="lg:col-span-5 border-b lg:border-b-0 lg:border-r border-[#2A2A2A] px-4 py-8 sm:px-6 lg:p-8 flex flex-col justify-between gap-8 bg-[#0D0D0D]">
+        <div class="flex flex-col gap-6 swiss-reveal">
+          <div class="flex items-center justify-between border-b border-[#2A2A2A] pb-3">
+            <span class="font-mono text-xs uppercase tracking-wider text-[#A1A1AA]">Product Ownership Portfolio</span>
+            <span class="font-mono text-xs uppercase tracking-wider text-[#FF5429] tabular-nums">01 / Dossier</span>
+          </div>
+
+          <!-- Interactive 2.5D Layered Triage Schematic -->
+          <div class="tilt-stage">
+            <div
+              id="hero-schematic"
+              data-tilt-surface
+              data-tilt-max="3.2"
+              class="tilt-card border border-[#2A2A2A] bg-[#141414] p-5 flex flex-col gap-4 hover:border-[#404040]"
+            >
+              <!-- Schematic Top Bar & Type Selector -->
+              <div class="relative z-10 flex flex-wrap items-center justify-between gap-2 border-b border-[#2A2A2A] pb-3">
+                <span class="font-mono text-xs uppercase tracking-wider text-[#A1A1AA]">Live Triage Flow</span>
+                <div role="tablist" aria-label="Preview ticket type" class="flex items-center gap-1">
+                  <button
+                    type="button"
+                    role="tab"
+                    data-schematic-mode="story"
+                    aria-selected="true"
+                    class="min-h-8 border border-[#FF5429] bg-[#FF5429] px-2.5 py-1 font-mono text-xs font-medium text-[#0D0D0D] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF5429]"
+                  >Story</button>
+                  <button
+                    type="button"
+                    role="tab"
+                    data-schematic-mode="bug"
+                    aria-selected="false"
+                    class="min-h-8 border border-[#2A2A2A] bg-[#0D0D0D] px-2.5 py-1 font-mono text-xs font-medium text-[#A1A1AA] hover:border-[#52525B] hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF5429]"
+                  >Bug</button>
+                  <button
+                    type="button"
+                    role="tab"
+                    data-schematic-mode="spike"
+                    aria-selected="false"
+                    class="min-h-8 border border-[#2A2A2A] bg-[#0D0D0D] px-2.5 py-1 font-mono text-xs font-medium text-[#A1A1AA] hover:border-[#52525B] hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF5429]"
+                  >Spike</button>
+                </div>
+              </div>
+
+              <!-- Layer 1: Raw Stakeholder Input -->
+              <div class="relative z-10 tilt-layer-1 border border-[#FF5429]/60 bg-[#24120D] p-3.5">
+                <div class="flex items-center justify-between gap-2">
+                  <span id="schematic-channel" class="font-mono text-xs uppercase tracking-wider text-[#FFB8A6]">Executive Email</span>
+                  <span id="schematic-id" class="font-mono text-xs text-[#FFB8A6] tabular-nums">SAMPLE-101 · Sample</span>
+                </div>
+                <p id="schematic-raw" class="mt-2 text-sm leading-snug text-white">
+                  &ldquo;Can we add a quick partner self-service status tracker to the onboarding portal before Q2?&rdquo;
+                </p>
+              </div>
+
+              <!-- Routing Conduit -->
+              <div class="relative z-10 flex items-center gap-3 px-1">
+                <div class="relative h-9 w-px bg-[#2A2A2A] ml-4 overflow-hidden" aria-hidden="true">
+                  <span class="signal-beam absolute inset-x-0 top-0 h-4 bg-[#FF5429]"></span>
+                </div>
+                <div class="flex flex-wrap items-center gap-2 font-mono text-xs text-[#A1A1AA]">
+                  <span class="border border-[#2A2A2A] bg-[#0D0D0D] px-2 py-0.5 text-white">01 Classify</span>
+                  <span aria-hidden="true" class="text-[#52525B]">/</span>
+                  <span class="border border-[#2A2A2A] bg-[#0D0D0D] px-2 py-0.5 text-white">02 Clarify</span>
+                  <span aria-hidden="true" class="text-[#52525B]">/</span>
+                  <span class="border border-[#2A2A2A] bg-[#0D0D0D] px-2 py-0.5 text-white">03 Prioritize</span>
+                </div>
+              </div>
+
+              <!-- Layer 2: Structured Developer-Ready Ticket -->
+              <div id="schematic-output" class="relative z-10 tilt-layer-2 border border-[#2A2A2A] bg-[#1A1A1A] p-4 flex flex-col gap-3">
+                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#2A2A2A] pb-2.5">
+                  <span id="schematic-type-badge" class="inline-flex items-center border border-[#FF5429]/60 bg-[#24120D] px-2 py-0.5 font-mono text-xs uppercase text-[#FFB8A6]">User Story</span>
+                  <span class="font-mono text-xs text-[#A1A1AA]">RICE <strong id="schematic-rice" class="font-medium text-[#FF5429] tabular-nums">266.7</strong></span>
+                </div>
+                <p id="schematic-title" class="text-sm font-medium text-white">Partner Self-Service Onboarding Status Tracker</p>
+                <div id="schematic-body" class="space-y-1.5 font-mono text-xs leading-relaxed text-[#A1A1AA]">
+                  <p class="text-white">1. Scenario: Completed verification display</p>
+                  <p class="pl-3">a. Given a partner user is logged in</p>
+                  <p class="pl-3">b. When compliance docs are verified</p>
+                  <p class="pl-3">c. Then status shows Complete state</p>
+                </div>
+                <div class="flex items-center justify-between gap-2 border-t border-[#2A2A2A] pt-2.5">
+                  <span id="schematic-rule" class="font-mono text-xs text-[#A6F4C5]">Third-person Gherkin · No invented SLAs</span>
+                  <a href="./triage/" class="font-mono text-xs text-white underline decoration-[#FF5429] underline-offset-4 hover:text-[#FF5429] transition-colors">Inspect</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Identity Lockup -->
+        <div class="flex flex-col gap-4 border-t border-[#2A2A2A] pt-5 swiss-reveal swiss-delay-1">
+          <h1 id="hero-title" class="text-4xl sm:text-5xl lg:text-6xl font-normal tracking-tight text-white">
+            Richard Farber
           </h1>
-          <p id="hero-tagline" class="mt-5 text-lg leading-relaxed text-slate-700 sm:text-xl">
+          <div class="grid grid-cols-2 gap-4 border-t border-[#2A2A2A] pt-4">
+            <div class="flex flex-col gap-1">
+              <span class="font-mono text-xs uppercase tracking-wider text-[#FF5429]">Role</span>
+              <span class="font-mono text-sm text-white">Product Owner</span>
+            </div>
+            <div class="flex flex-col gap-1">
+              <span class="font-mono text-xs uppercase tracking-wider text-[#FF5429]">Core Focus</span>
+              <span class="font-mono text-sm text-white">Triage &amp; AI Eval</span>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Right Scrolling Dossier Pane (55%) -->
+      <div class="lg:col-span-7 px-4 py-8 sm:px-6 lg:p-8 flex flex-col gap-12 bg-[#0D0D0D]">
+
+        <!-- Statement of Practice -->
+        <section aria-label="Introduction" class="flex flex-col gap-6 border-b border-[#2A2A2A] pb-12 swiss-reveal swiss-delay-1">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="font-mono text-xs uppercase tracking-wider text-[#FF5429]">Statement of Practice</span>
+            <span class="font-mono text-xs uppercase tracking-wider text-[#71717A]">Portfolio // V2</span>
+          </div>
+
+          <p id="hero-tagline" class="max-w-2xl text-2xl sm:text-4xl font-normal leading-tight tracking-tight text-white">
             I turn messy stakeholder requests into clear tickets, and I test where AI drafts fall short.
           </p>
-          <div class="mt-8 flex flex-wrap items-center gap-3.5">
-            <a id="hero-sandbox-link" href="./triage/" class="inline-flex items-center gap-2 rounded-lg bg-slate-900 px-5 py-3 text-sm font-medium text-white shadow-xs hover:bg-slate-800 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 focus-visible:ring-offset-2">
+
+          <div class="flex flex-wrap items-center gap-3.5 pt-2">
+            <a id="hero-sandbox-link" href="./triage/" class="inline-flex items-center justify-center gap-2 min-h-12 border border-[#FF5429] bg-[#FF5429] px-6 py-3 font-mono text-xs sm:text-sm font-medium text-[#0D0D0D] hover:bg-[#FF6B45] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF5429] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0D0D0D]">
               <span>Open the triage sandbox</span>
               <svg class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
                 <path fill-rule="evenodd" d="M3 10a.75.75 0 01.75-.75h10.638L10.23 5.29a.75.75 0 111.04-1.08l5.5 5.25a.75.75 0 010 1.08l-5.5 5.25a.75.75 0 11-1.04-1.08l4.158-3.96H3.75A.75.75 0 013 10z" clip-rule="evenodd" />
               </svg>
             </a>
-            <a id="hero-resume-link" href="./assets/Richard_Farber_Resume.pdf" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-5 py-3 text-sm font-medium text-slate-800 hover:border-slate-400 hover:bg-stone-50 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 focus-visible:ring-offset-2">
+            <a id="hero-resume-link" href="./assets/Richard_Farber_Resume.pdf" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 min-h-12 border border-[#2A2A2A] bg-[#0D0D0D] px-6 py-3 font-mono text-xs sm:text-sm font-medium text-white hover:border-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF5429] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0D0D0D]">
               <span>Resume (PDF)</span>
-              <svg class="h-4 w-4 text-slate-500" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+              <svg class="h-4 w-4 text-[#A1A1AA]" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
                 <path fill-rule="evenodd" d="M5.22 14.78a.75.75 0 001.06 0l7.22-7.22v5.69a.75.75 0 001.5 0v-7.5a.75.75 0 00-.75-.75h-7.5a.75.75 0 000 1.5h5.69l-7.22 7.22a.75.75 0 000 1.06z" clip-rule="evenodd" />
               </svg>
             </a>
           </div>
-        </div>
-      </div>
-    </section>
+        </section>
 
-    <section aria-labelledby="featured-work-heading" class="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
-      <div class="flex flex-col gap-1">
-        <h2 id="featured-work-heading" class="text-xs font-semibold uppercase tracking-wider text-slate-500">Featured Work</h2>
-        <p class="text-2xl font-semibold tracking-tight text-slate-900">Backlog Triage and AI Evaluation</p>
-      </div>
+        <!-- 01 / Featured Work -->
+        <section aria-labelledby="featured-work-heading" class="flex flex-col gap-5 border-b border-[#2A2A2A] pb-12 swiss-reveal swiss-delay-2">
+          <div class="flex flex-col gap-1">
+            <span class="font-mono text-xs uppercase tracking-wider text-[#FF5429]">01 / Featured Work</span>
+            <h2 id="featured-work-heading" class="text-2xl sm:text-3xl font-normal tracking-tight text-white">Backlog Triage and AI Evaluation</h2>
+          </div>
 
-      <div id="projects-grid" class="mt-6 grid grid-cols-1 gap-6">
-        <article class="rounded-xl border border-slate-200 bg-white p-6 sm:p-8 shadow-xs">
-          <div class="flex flex-wrap items-center justify-between gap-3">
-            <span class="inline-flex items-center rounded-full border border-slate-200 bg-slate-100 px-2.5 py-0.5 text-xs font-medium text-slate-700">Active</span>
-            <span class="text-xs font-medium text-slate-500">Interactive Static App</span>
+          <div id="projects-grid" class="tilt-stage grid grid-cols-1 gap-6">
+            <article data-tilt-surface class="tilt-card border border-[#2A2A2A] bg-[#141414] p-6 sm:p-7 flex flex-col gap-5 hover:border-[#404040]">
+              <header class="relative z-10 flex flex-wrap items-center justify-between gap-3 border-b border-[#2A2A2A] pb-3.5">
+                <span role="status" class="inline-flex items-center gap-1.5 border border-[#A6F4C5]/50 bg-[#0B2618] px-2.5 py-1 font-mono text-xs uppercase tracking-wider text-[#A6F4C5]">
+                  <span class="h-1.5 w-1.5 bg-[#A6F4C5]" aria-hidden="true"></span>
+                  <span>Active</span>
+                </span>
+                <span class="font-mono text-xs uppercase tracking-wider text-[#A1A1AA]">Interactive Static App</span>
+              </header>
+              <div class="relative z-10 flex flex-col gap-2.5">
+                <h3 class="text-xl sm:text-2xl font-medium tracking-tight text-white">
+                  <a href="./triage/" class="hover:text-[#FF5429] transition-colors">Backlog &amp; Requirements Triage Sandbox</a>
+                </h3>
+                <p class="max-w-prose text-sm sm:text-base leading-relaxed text-[#A1A1AA]">
+                  An interactive demo of how I triage requests: ticket drafting, clarifying questions, RICE prioritization, and a check of how well an AI draft holds up.
+                </p>
+              </div>
+              <div class="relative z-10 flex flex-wrap gap-2">
+                <span class="inline-flex items-center border border-[#2A2A2A] bg-[#1A1A1A] px-2.5 py-1 font-mono text-xs text-[#A1A1AA]">Requirements</span>
+                <span class="inline-flex items-center border border-[#2A2A2A] bg-[#1A1A1A] px-2.5 py-1 font-mono text-xs text-[#A1A1AA]">RICE Scoring</span>
+                <span class="inline-flex items-center border border-[#2A2A2A] bg-[#1A1A1A] px-2.5 py-1 font-mono text-xs text-[#A1A1AA]">Acceptance Criteria</span>
+                <span class="inline-flex items-center border border-[#2A2A2A] bg-[#1A1A1A] px-2.5 py-1 font-mono text-xs text-[#A1A1AA]">AI Evaluation</span>
+              </div>
+              <footer class="relative z-10 flex flex-wrap items-center justify-between gap-4 border-t border-[#2A2A2A] pt-5">
+                <span class="text-sm text-[#A1A1AA]">Includes four triage scenarios, a live RICE priority board, and an offline AI evaluation explorer.</span>
+                <a href="./triage/" class="inline-flex items-center gap-2 min-h-11 border border-[#FF5429] bg-[#FF5429] px-5 py-2.5 font-mono text-xs sm:text-sm font-medium text-[#0D0D0D] hover:bg-[#FF6B45] transition-colors">
+                  <span>Open the triage sandbox</span>
+                  <svg class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                    <path fill-rule="evenodd" d="M3 10a.75.75 0 01.75-.75h10.638L10.23 5.29a.75.75 0 111.04-1.08l5.5 5.25a.75.75 0 010 1.08l-5.5 5.25a.75.75 0 11-1.04-1.08l4.158-3.96H3.75A.75.75 0 013 10z" clip-rule="evenodd" />
+                  </svg>
+                </a>
+              </footer>
+            </article>
           </div>
-          <h3 class="mt-4 text-xl font-semibold tracking-tight text-slate-900">
-            <a href="./triage/" class="hover:underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 focus-visible:ring-offset-2 rounded-sm">Backlog &amp; Requirements Triage Sandbox</a>
-          </h3>
-          <p class="mt-3 text-sm sm:text-base leading-relaxed text-slate-700">
-            An interactive demo of how I triage requests: ticket drafting, clarifying questions, RICE prioritization, and a check of how well an AI draft holds up.
-          </p>
-          <div class="mt-5 flex flex-wrap gap-2">
-            <span class="inline-flex items-center rounded-md border border-stone-200 bg-stone-50 px-2.5 py-1 text-xs font-medium text-slate-700">Requirements</span>
-            <span class="inline-flex items-center rounded-md border border-stone-200 bg-stone-50 px-2.5 py-1 text-xs font-medium text-slate-700">RICE Scoring</span>
-            <span class="inline-flex items-center rounded-md border border-stone-200 bg-stone-50 px-2.5 py-1 text-xs font-medium text-slate-700">Acceptance Criteria</span>
-            <span class="inline-flex items-center rounded-md border border-stone-200 bg-stone-50 px-2.5 py-1 text-xs font-medium text-slate-700">AI Evaluation</span>
-          </div>
-          <div class="mt-6 pt-5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-4">
-            <p class="text-sm text-slate-600">Includes four triage scenarios, a live RICE priority board, and an offline AI evaluation explorer.</p>
-            <a href="./triage/" class="inline-flex items-center gap-2 rounded-lg bg-slate-900 px-4 py-2.5 text-sm font-medium text-white hover:bg-slate-800 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 focus-visible:ring-offset-2">
-              <span>Open the triage sandbox</span>
-              <svg class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-                <path fill-rule="evenodd" d="M3 10a.75.75 0 01.75-.75h10.638L10.23 5.29a.75.75 0 111.04-1.08l5.5 5.25a.75.75 0 010 1.08l-5.5 5.25a.75.75 0 11-1.04-1.08l4.158-3.96H3.75A.75.75 0 013 10z" clip-rule="evenodd" />
-              </svg>
-            </a>
-          </div>
-        </article>
-      </div>
-    </section>
+        </section>
 
-    <section aria-labelledby="how-i-work-heading" class="border-t border-slate-200 bg-stone-50/70">
-      <div class="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
-        <h2 id="how-i-work-heading" class="text-xs font-semibold uppercase tracking-wider text-slate-500">How I triage</h2>
-        <div class="mt-5 grid grid-cols-1 gap-5 md:grid-cols-3">
-          <div class="rounded-xl border border-stone-200 bg-white p-5">
-            <div class="flex items-center gap-2.5">
-              <span class="inline-flex h-6 w-6 items-center justify-center rounded-full bg-slate-900 text-xs font-semibold text-white tabular-nums">1</span>
-              <h3 class="text-base font-semibold text-slate-900">Classify</h3>
-            </div>
-            <p class="mt-2.5 text-sm leading-relaxed text-slate-700">
-              Separate user stories, bugs, and technical spikes instead of forcing every request into one template.
-            </p>
+        <!-- 02 / Methodology -->
+        <section aria-labelledby="how-i-work-heading" class="flex flex-col gap-5 swiss-reveal swiss-delay-3">
+          <div class="flex flex-col gap-1">
+            <span class="font-mono text-xs uppercase tracking-wider text-[#FF5429]">02 / Methodology</span>
+            <h2 id="how-i-work-heading" class="text-2xl sm:text-3xl font-normal tracking-tight text-white">How I Triage</h2>
           </div>
-          <div class="rounded-xl border border-stone-200 bg-white p-5">
-            <div class="flex items-center gap-2.5">
-              <span class="inline-flex h-6 w-6 items-center justify-center rounded-full bg-slate-900 text-xs font-semibold text-white tabular-nums">2</span>
-              <h3 class="text-base font-semibold text-slate-900">Clarify</h3>
-            </div>
-            <p class="mt-2.5 text-sm leading-relaxed text-slate-700">
-              Surface edge cases, scope trade-offs, and pragmatic interim workarounds before work enters a sprint.
-            </p>
+
+          <div class="grid grid-cols-1 border border-[#2A2A2A] divide-y divide-[#2A2A2A] bg-[#141414] md:grid-cols-3 md:divide-x md:divide-y-0">
+            <article class="group p-6 flex flex-col gap-3 hover:bg-[#1A1A1A] transition-colors">
+              <div class="flex items-center justify-between gap-2">
+                <span class="inline-flex items-center justify-center bg-[#FF5429] px-2 py-0.5 font-mono text-xs font-semibold text-[#0D0D0D] tabular-nums">01</span>
+                <span class="font-mono text-xs uppercase tracking-wider text-[#71717A] group-hover:text-[#A1A1AA] transition-colors">Intake</span>
+              </div>
+              <h3 class="text-base font-medium text-white">Classify</h3>
+              <p class="text-sm leading-relaxed text-[#A1A1AA]">
+                Separate user stories, bugs, and technical spikes instead of forcing every request into one template.
+              </p>
+            </article>
+
+            <article class="group p-6 flex flex-col gap-3 hover:bg-[#1A1A1A] transition-colors">
+              <div class="flex items-center justify-between gap-2">
+                <span class="inline-flex items-center justify-center bg-[#FF5429] px-2 py-0.5 font-mono text-xs font-semibold text-[#0D0D0D] tabular-nums">02</span>
+                <span class="font-mono text-xs uppercase tracking-wider text-[#71717A] group-hover:text-[#A1A1AA] transition-colors">Pushback</span>
+              </div>
+              <h3 class="text-base font-medium text-white">Clarify</h3>
+              <p class="text-sm leading-relaxed text-[#A1A1AA]">
+                Surface edge cases, scope trade-offs, and pragmatic interim workarounds before work enters a sprint.
+              </p>
+            </article>
+
+            <article class="group p-6 flex flex-col gap-3 hover:bg-[#1A1A1A] transition-colors">
+              <div class="flex items-center justify-between gap-2">
+                <span class="inline-flex items-center justify-center bg-[#FF5429] px-2 py-0.5 font-mono text-xs font-semibold text-[#0D0D0D] tabular-nums">03</span>
+                <span class="font-mono text-xs uppercase tracking-wider text-[#71717A] group-hover:text-[#A1A1AA] transition-colors">Ranking</span>
+              </div>
+              <h3 class="text-base font-medium text-white">Prioritize</h3>
+              <p class="text-sm leading-relaxed text-[#A1A1AA]">
+                Weigh reach, impact, confidence, and effort alongside compliance and dependency blockers.
+              </p>
+            </article>
           </div>
-          <div class="rounded-xl border border-stone-200 bg-white p-5">
-            <div class="flex items-center gap-2.5">
-              <span class="inline-flex h-6 w-6 items-center justify-center rounded-full bg-slate-900 text-xs font-semibold text-white tabular-nums">3</span>
-              <h3 class="text-base font-semibold text-slate-900">Prioritize</h3>
-            </div>
-            <p class="mt-2.5 text-sm leading-relaxed text-slate-700">
-              Weigh reach, impact, confidence, and effort alongside compliance and dependency blockers.
-            </p>
-          </div>
-        </div>
+        </section>
+
       </div>
-    </section>
+    </div>
   </main>
 
-  <footer id="site-footer" class="border-t border-slate-200 bg-white"></footer>
+  <footer id="site-footer" class="border-t border-[#2A2A2A] bg-[#0D0D0D]"></footer>
 
   <script src="./assets/shell.js" defer></script>
+  <script>
+    (function () {
+      'use strict';
+
+      const SCHEMATIC_STATES = {
+        story: {
+          channel: 'Executive Email',
+          id: 'SAMPLE-101 · Sample',
+          raw: '"Can we add a quick partner self-service status tracker to the onboarding portal before Q2?"',
+          type: 'User Story',
+          badgeClass: 'border-[#FF5429]/60 bg-[#24120D] text-[#FFB8A6]',
+          rice: '266.7',
+          title: 'Partner Self-Service Onboarding Status Tracker',
+          lines: [
+            { text: '1. Scenario: Completed verification display', primary: true },
+            { text: 'a. Given a partner user is logged in', indent: true },
+            { text: 'b. When compliance docs are verified', indent: true },
+            { text: 'c. Then status shows Complete state', indent: true }
+          ],
+          rule: 'Third-person Gherkin · No invented SLAs'
+        },
+        bug: {
+          channel: 'Support Escalation',
+          id: 'SAMPLE-102 · Sample',
+          raw: '"Checkout transactions are dropping intermittently when the payment gateway times out."',
+          type: 'Bug Ticket',
+          badgeClass: 'border-[#FDE68A]/50 bg-[#27210D] text-[#FDE68A]',
+          rice: '405.0',
+          title: 'Intermittent checkout drop-off on gateway timeout',
+          lines: [
+            { text: 'Severity: High (Revenue Path)', primary: true },
+            { text: 'Repro: 1. Initiate card payment -> 2. Proxy 504', indent: false },
+            { text: 'Expected: Graceful retry + idempotency key', indent: false },
+            { text: 'Emit structured latency & session logs', indent: false }
+          ],
+          rule: 'Expected Behavior + bullets · Zero Gherkin'
+        },
+        spike: {
+          channel: 'Engineering Discovery',
+          id: 'SAMPLE-103 · Sample',
+          raw: '"We need to see if the new third-party API supports batch webhooks before committing to the roadmap."',
+          type: 'Tech Spike',
+          badgeClass: 'border-[#93C5FD]/50 bg-[#0F1E33] text-[#93C5FD]',
+          rice: '280.0',
+          title: 'Evaluate Third-Party API Batch Webhook Delivery',
+          lines: [
+            { text: 'Timebox: 2 working days (16 eng hrs max)', primary: true },
+            { text: 'Verify max batch size, signatures, backoff', indent: false },
+            { text: 'Build isolated sandbox webhook listener', indent: false },
+            { text: 'Deliver 1-page ADR: native batch vs queue', indent: false }
+          ],
+          rule: 'Timeboxed feasibility · Zero production code'
+        }
+      };
+
+      const order = ['story', 'bug', 'spike'];
+      let activeIndex = 0;
+      let timerId = null;
+      let paused = false;
+
+      function applySchematic(mode) {
+        const data = SCHEMATIC_STATES[mode];
+        if (!data) return;
+        activeIndex = order.indexOf(mode);
+
+        const buttons = document.querySelectorAll('[data-schematic-mode]');
+        buttons.forEach(function (btn) {
+          const isSelected = btn.dataset.schematicMode === mode;
+          btn.setAttribute('aria-selected', isSelected ? 'true' : 'false');
+          btn.className = isSelected
+            ? 'min-h-8 border border-[#FF5429] bg-[#FF5429] px-2.5 py-1 font-mono text-xs font-medium text-[#0D0D0D] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF5429]'
+            : 'min-h-8 border border-[#2A2A2A] bg-[#0D0D0D] px-2.5 py-1 font-mono text-xs font-medium text-[#A1A1AA] hover:border-[#52525B] hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF5429]';
+        });
+
+        document.getElementById('schematic-channel').textContent = data.channel;
+        document.getElementById('schematic-id').textContent = data.id;
+        document.getElementById('schematic-raw').textContent = data.raw;
+
+        const badge = document.getElementById('schematic-type-badge');
+        badge.textContent = data.type;
+        badge.className = 'inline-flex items-center border px-2 py-0.5 font-mono text-xs uppercase ' + data.badgeClass;
+
+        document.getElementById('schematic-rice').textContent = data.rice;
+        document.getElementById('schematic-title').textContent = data.title;
+        document.getElementById('schematic-rule').textContent = data.rule;
+
+        const bodyEl = document.getElementById('schematic-body');
+        bodyEl.innerHTML = data.lines.map(function (line) {
+          const cls = line.primary ? 'text-white' : (line.indent ? 'pl-3' : '');
+          return '<p class="' + cls + '">' + line.text + '</p>';
+        }).join('');
+
+        const outputCard = document.getElementById('schematic-output');
+        outputCard.classList.remove('panel-snap');
+        void outputCard.offsetWidth;
+        outputCard.classList.add('panel-snap');
+      }
+
+      function initSchematic() {
+        const container = document.getElementById('hero-schematic');
+        if (!container) return;
+
+        document.querySelectorAll('[data-schematic-mode]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            paused = true;
+            if (timerId) window.clearInterval(timerId);
+            applySchematic(btn.dataset.schematicMode);
+          });
+        });
+
+        container.addEventListener('pointerenter', function () { paused = true; });
+        container.addEventListener('pointerleave', function () { paused = false; });
+        container.addEventListener('focusin', function () { paused = true; });
+        container.addEventListener('focusout', function () { paused = false; });
+
+        const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (!prefersReduced) {
+          timerId = window.setInterval(function () {
+            if (paused) return;
+            const nextMode = order[(activeIndex + 1) % order.length];
+            applySchematic(nextMode);
+          }, 4800);
+        }
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initSchematic);
+      } else {
+        initSchematic();
+      }
+    })();
+  </script>
 </body>
 </html>
