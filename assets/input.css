@@ -287,6 +287,24 @@ details[open] .disclosure-chevron {
   overflow: hidden;
 }
 
+/* Desktop hero: keep the name directly under the demo instead of pinning it to the column bottom. */
+@media (min-width: 64rem) {
+  .hero-identity-pane {
+    justify-content: flex-start;
+    gap: 1.5rem;
+  }
+}
+
+.min-w-11 {
+  min-width: 2.75rem;
+}
+
+@media (hover: hover) {
+  .group:hover .group-hover\:text-white {
+    color: #fff;
+  }
+}
+
 /* Respect user motion preferences */
 @media (prefers-reduced-motion: reduce) {
   *,

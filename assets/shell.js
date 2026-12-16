@@ -39,8 +39,8 @@
 
     const navLinkClass = function (isActive) {
       return isActive
-        ? 'inline-flex items-center min-h-10 border border-white bg-white px-4 py-1.5 font-mono text-xs font-medium text-[#0D0D0D] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF5429] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0D0D0D]'
-        : 'inline-flex items-center min-h-10 border border-[#2A2A2A] bg-[#0D0D0D] px-4 py-1.5 font-mono text-xs font-medium text-[#E4E4E7] hover:border-white hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF5429] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0D0D0D]';
+        ? 'inline-flex items-center justify-center min-h-11 min-w-11 border border-white bg-white px-4 py-1.5 font-mono text-xs font-medium text-[#0D0D0D] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF5429] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0D0D0D]'
+        : 'inline-flex items-center justify-center min-h-11 min-w-11 border border-[#2A2A2A] bg-[#0D0D0D] px-4 py-1.5 font-mono text-xs font-medium text-[#E4E4E7] hover:border-white hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF5429] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0D0D0D]';
     };
 
     header.innerHTML = [
@@ -50,12 +50,12 @@
       '    <a href="' + escapeHtml(homeUrl) + '" class="text-sm sm:text-base font-medium tracking-tight text-white hover:text-[#FF5429] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF5429] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0D0D0D]">',
       '      ' + escapeHtml(site.display_title),
       '    </a>',
-      '    <span class="hidden sm:inline-block font-mono text-xs uppercase tracking-widest text-[#71717A] tabular-nums">INDEX // 2026</span>',
+      '    <span class="hidden sm:inline-block font-mono text-xs uppercase tracking-widest text-[#A1A1AA] tabular-nums">INDEX // 2026</span>',
       '  </div>',
       '  <nav aria-label="Primary navigation" class="flex flex-wrap items-center gap-2 md:col-span-7 md:justify-end">',
       '    <a href="' + escapeHtml(homeUrl) + '" class="' + navLinkClass(currentPage === 'home') + '"' + (currentPage === 'home' ? ' aria-current="page"' : '') + '>Home</a>',
       '    <a href="' + escapeHtml(triageUrl) + '" class="' + navLinkClass(currentPage === 'triage') + '"' + (currentPage === 'triage' ? ' aria-current="page"' : '') + '>Triage Sandbox</a>',
-      '    <a href="' + escapeHtml(resumeUrl) + '" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 min-h-10 border border-[#2A2A2A] bg-[#0D0D0D] px-4 py-1.5 font-mono text-xs font-medium text-[#E4E4E7] hover:border-white hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF5429] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0D0D0D]">',
+      '    <a href="' + escapeHtml(resumeUrl) + '" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 min-h-11 min-w-11 border border-[#2A2A2A] bg-[#0D0D0D] px-4 py-1.5 font-mono text-xs font-medium text-[#E4E4E7] hover:border-white hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF5429] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0D0D0D]">',
       '      <span>Resume (PDF)</span>',
       '      <svg class="h-3.5 w-3.5 text-[#A1A1AA]" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.22 14.78a.75.75 0 001.06 0l7.22-7.22v5.69a.75.75 0 001.5 0v-7.5a.75.75 0 00-.75-.75h-7.5a.75.75 0 000 1.5h5.69l-7.22 7.22a.75.75 0 000 1.06z" clip-rule="evenodd" /></svg>',
       '    </a>',
@@ -124,7 +124,7 @@
           '      <span class="h-1.5 w-1.5 bg-[#A6F4C5]" aria-hidden="true"></span>',
           '      <span>' + escapeHtml(project.status || 'active') + '</span>',
           '    </span>',
-          '    <span class="font-mono text-xs uppercase tracking-wider text-[#A1A1AA]">Interactive Static App</span>',
+          '    <span class="font-mono text-xs uppercase tracking-wider text-[#A1A1AA]">Interactive Demo</span>',
           '  </header>',
           '  <div class="relative z-10 flex flex-col gap-2.5">',
           '    <h3 class="text-xl sm:text-2xl font-medium tracking-tight text-white">',
@@ -182,7 +182,7 @@
   }
 
   async function initShell() {
-    const siteJsonUrl = resolvePath('./assets/site.json');
+    const siteJsonUrl = resolvePath('./assets/site.json') + '?v=5';
     try {
       const response = await fetch(siteJsonUrl);
       if (!response.ok) {
